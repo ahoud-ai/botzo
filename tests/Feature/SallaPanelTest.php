@@ -205,6 +205,22 @@ class SallaPanelTest extends TestCase
         $this->assertStringNotContainsString('متجر آخر', $response->getContent());
     }
 
+    public function test_the_overview_gives_the_store_link_and_support_email_for_getting_started(): void
+    {
+        $this->store->forceFill(['store_domain' => 'http://demostore.salla.sa/dev-abc'])->save();
+
+        $this->overview($this->signIn())
+            ->assertOk()
+            ->assertJsonPath('store_url', 'https://demostore.salla.sa/dev-abc')
+            ->assertJsonPath('support_email', 'support@botzo.sa');
+
+        $this->store->forceFill(['store_domain' => 'shop.example.com'])->save();
+        $this->overview($this->signIn())->assertJsonPath('store_url', 'https://shop.example.com');
+
+        $this->store->forceFill(['store_domain' => null])->save();
+        $this->overview($this->signIn())->assertJsonPath('store_url', null);
+    }
+
     private function settingsPayload(array $changes = []): array
     {
         return array_replace([

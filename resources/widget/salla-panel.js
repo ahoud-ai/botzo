@@ -71,6 +71,19 @@ const TEXT = AR ? {
     saveFailed: 'ما قدرنا نحفظ. راجع الخانات وحاول مرة ثانية.',
     expired: 'انتهت الجلسة. حدّث الصفحة ثم احفظ مرة ثانية.',
     left_chars: (left) => `باقي ${left} حرف`,
+    startTitle: 'ابدأ هنا',
+    startHint: 'أربع خطوات بسيطة، وموتشي يصير جاهز يرد على عملائك.',
+    stepOn: 'موتشي شغال في متجرك',
+    stepOnOff: 'شغّل موتشي من «شكل موتشي»',
+    stepPolicy: 'اكتب سياسة الاسترجاع',
+    stepLook: 'خصّص اسم موتشي وشكله',
+    stepTry: 'جرّب موتشي في متجرك',
+    stepDone: 'تم',
+    goPolicy: 'اكتبها الآن',
+    goLook: 'خصّصه',
+    goOn: 'شغّله',
+    tryStore: 'افتح متجري',
+    help: 'تحتاج مساعدة؟ راسلنا على',
 } : {
     title: 'Mochi panel',
     running: 'Mochi is running in your store',
@@ -137,6 +150,19 @@ const TEXT = AR ? {
     saveFailed: 'We could not save. Check the fields and try again.',
     expired: 'Your session ended. Reload the page, then save again.',
     left_chars: (left) => `${left} characters left`,
+    startTitle: 'Start here',
+    startHint: 'Four simple steps and Mochi is ready to answer your customers.',
+    stepOn: 'Mochi is running in your store',
+    stepOnOff: 'Turn Mochi on from "Mochi\'s look"',
+    stepPolicy: 'Write your return policy',
+    stepLook: 'Choose Mochi\'s name and look',
+    stepTry: 'Try Mochi in your store',
+    stepDone: 'Done',
+    goPolicy: 'Write it now',
+    goLook: 'Customize',
+    goOn: 'Turn on',
+    tryStore: 'Open my store',
+    help: 'Need help? Write to us at',
 };
 
 const API = '/api/salla/panel';
@@ -519,8 +545,46 @@ function nav() {
     })));
 }
 
+function goTo(tab) {
+    state.tab = tab;
+    draw();
+    window.scrollTo(0, 0);
+}
+
+// Getting started: each step ticks itself from the saved settings; hidden once all are done.
+function startCard(data) {
+    const s = state.settings || {};
+    const steps = [
+        { done: data.assistant.running, label: data.assistant.running ? TEXT.stepOn : TEXT.stepOnOff, action: data.assistant.running ? null : el('button', { type: 'button', text: TEXT.goOn, onclick: () => goTo('look') }) },
+        { done: Boolean((s.return_policy || '').trim()), label: TEXT.stepPolicy, action: el('button', { type: 'button', text: TEXT.goPolicy, onclick: () => goTo('info') }) },
+        { done: Boolean((s.assistant_name || '').trim() || (s.welcome_text || '').trim() || !s.use_store_color || s.position === 'right'), label: TEXT.stepLook, action: el('button', { type: 'button', text: TEXT.goLook, onclick: () => goTo('look') }) },
+        { done: data.conversations_last_7_days > 0, label: TEXT.stepTry, action: data.store_url ? el('a', { class: 'button-link', href: data.store_url, target: '_blank', rel: 'noopener', text: TEXT.tryStore }) : null },
+    ];
+    if (steps.every((step) => step.done)) {
+        return null;
+    }
+
+    return el('section', { class: 'card start' }, [
+        el('h2', { text: TEXT.startTitle }),
+        el('p', { class: 'hint', text: TEXT.startHint }),
+        el('ol', { class: 'steps' }, steps.map((step, index) => el('li', { class: step.done ? 'step is-done' : 'step' }, [
+            el('span', { class: 'step-num', 'aria-hidden': 'true', text: step.done ? '✓' : number(index + 1) }),
+            el('span', { class: 'step-label', text: step.label }),
+            step.done ? el('span', { class: 'step-done', text: TEXT.stepDone }) : step.action,
+        ]))),
+    ]);
+}
+
+function helpLine(data) {
+    return el('p', { class: 'help' }, [
+        `${TEXT.help} `,
+        el('a', { href: `mailto:${data.support_email}`, text: data.support_email, dir: 'ltr' }),
+    ]);
+}
+
 function homeTab(data) {
     return el('div', { class: 'stack' }, [
+        startCard(data),
         statusCard(data),
         el('div', { class: 'grid' }, [
             repliesCard(data.replies),
@@ -531,6 +595,7 @@ function homeTab(data) {
                 data.products.synced_at ? `${TEXT.syncedAt}: ${date(data.products.synced_at, true)}` : TEXT.productsWaiting,
             ),
         ]),
+        data.support_email ? helpLine(data) : null,
     ]);
 }
 
@@ -589,6 +654,20 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 button[disabled]{opacity:.6;cursor:default}
 button.primary{background:var(--text);color:var(--surface)}
 .stack{display:flex;flex-direction:column;gap:16px}
+.start h2{font-size:17px;font-weight:700}
+.start>.hint{margin-top:4px}
+.steps{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.step{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 12px;border:1px solid var(--line);border-radius:10px}
+.step-num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;flex-shrink:0;border-radius:50%;background:var(--track);font-weight:700;font-size:14px}
+.step.is-done .step-num{background:var(--fill);color:var(--surface)}
+.step-label{flex:1;font-weight:600}
+.step.is-done .step-label{color:var(--muted);font-weight:500}
+.step-done{font-size:14px;font-weight:600;color:var(--on)}
+.step button,.button-link{min-height:40px;flex-shrink:0}
+.button-link{display:inline-flex;align-items:center;padding:0 18px;border:1px solid var(--text);border-radius:10px;background:var(--text);color:var(--surface);font-weight:600;text-decoration:none}
+.button-link:focus-visible,.help a:focus-visible{outline:3px solid var(--fill);outline-offset:2px}
+.help{font-size:14px;color:var(--muted);text-align:center}
+.help a{color:var(--text);font-weight:600}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--line);padding-bottom:12px}
 .tab{border:0;border-radius:10px}
 .tab:hover{background:var(--track)}

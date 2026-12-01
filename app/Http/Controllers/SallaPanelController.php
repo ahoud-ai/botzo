@@ -22,8 +22,23 @@ use Illuminate\Http\Response;
  */
 class SallaPanelController extends Controller
 {
+    private const SUPPORT_EMAIL = 'support@botzo.sa';
+
     public function __construct(private readonly SallaPanelAuth $auth)
     {
+    }
+
+    /** The storefront link for "try Mochi in your store": https only, or null. */
+    private function storeUrl(string $domain): ?string
+    {
+        $domain = trim($domain);
+        if ($domain === '') {
+            return null;
+        }
+        $url = preg_match('#^https?://#i', $domain) ? $domain : 'https://'.$domain;
+        $url = preg_replace('#^http://#i', 'https://', $url);
+
+        return filter_var($url, FILTER_VALIDATE_URL) ? $url : null;
     }
 
     public function page(Request $request): Response
@@ -65,6 +80,8 @@ class SallaPanelController extends Controller
 
         return response()->json([
             'store_name' => (string) $store->store_name,
+            'store_url' => $this->storeUrl((string) $store->store_domain),
+            'support_email' => self::SUPPORT_EMAIL,
             'assistant' => [
                 'running' => (bool) $widget?->is_enabled && $access->assistantAllowed($organizationId),
                 'widget_enabled' => (bool) $widget?->is_enabled,
