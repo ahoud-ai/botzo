@@ -3,6 +3,7 @@
 namespace App\Services\Salla;
 
 use App\Exceptions\SallaAuthorizeWithoutTokens;
+use App\Mail\SallaWelcomeMail;
 use App\Models\Organization;
 use App\Models\SallaStore;
 use App\Models\User;
@@ -13,6 +14,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Throwable;
 
@@ -78,6 +80,7 @@ class SallaStoreInstaller
         }
 
         $this->widgets->ensure($store);
+        $this->welcome($store);
 
         return $store;
     }
@@ -122,6 +125,27 @@ class SallaStoreInstaller
         }
 
         $this->widgets->ensure($store);
+        $this->welcome($store);
+    }
+
+    /**
+     * Sends the merchant's welcome email once per store. A mail failure must not undo the install:
+     * it is reported and tried again on the store's next authorize event or details backfill.
+     */
+    private function welcome(SallaStore $store): void
+    {
+        $email = trim((string) $store->store_email);
+
+        if ($store->welcome_sent_at || ! filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            return;
+        }
+
+        try {
+            Mail::to($email)->send(new SallaWelcomeMail($store));
+            $store->forceFill(['welcome_sent_at' => now()])->save();
+        } catch (Throwable $exception) {
+            Log::warning('salla.welcome_mail.failed', ['merchant_id' => $store->merchant_id, 'error' => $exception::class]);
+        }
     }
 
     /**

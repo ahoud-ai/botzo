@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Exceptions\SallaAuthorizeWithoutTokens;
+use App\Mail\SallaWelcomeMail;
 use App\Models\ChatMedia;
 use App\Models\Contact;
 use App\Models\Organization;
@@ -15,6 +16,7 @@ use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Http\Client\Request as HttpRequest;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Tests\Concerns\CreatesOrganizationContext;
@@ -303,6 +305,49 @@ class SallaAppInstallTest extends TestCase
         } finally {
             date_default_timezone_set('Asia/Riyadh');
         }
+    }
+
+    public function test_the_merchant_gets_one_welcome_email_even_after_a_reinstall(): void
+    {
+        Mail::fake();
+
+        $this->send($this->authorizeEvent('Wed Nov 04 2026 10:00:00 GMT+0300'))->assertOk();
+        $this->send($this->uninstallEvent('Wed Nov 04 2026 11:00:00 GMT+0300'))->assertOk();
+        $this->send($this->authorizeEvent('Wed Nov 04 2026 12:00:00 GMT+0300'))->assertOk();
+
+        Mail::assertSent(SallaWelcomeMail::class, 1);
+        Mail::assertSent(SallaWelcomeMail::class, fn (SallaWelcomeMail $mail) => $mail->hasTo('owner@shop.test'));
+        $this->assertNotNull(SallaStore::where('merchant_id', self::MERCHANT)->sole()->welcome_sent_at);
+    }
+
+    public function test_the_welcome_email_names_the_store_and_its_first_steps(): void
+    {
+        Mail::fake();
+        $this->send($this->authorizeEvent())->assertOk();
+
+        $html = (new SallaWelcomeMail(SallaStore::where('merchant_id', self::MERCHANT)->sole()))->render();
+
+        $this->assertStringContainsString('أهلًا متجر الاختبار', $html);
+        $this->assertStringContainsString('سياسة الاسترجاع', $html);
+        $this->assertStringContainsString('href="https://shop.test"', $html);
+        $this->assertStringContainsString('support@botzo.sa', $html);
+    }
+
+    public function test_a_mail_failure_keeps_the_install_and_the_welcome_is_sent_on_a_later_event(): void
+    {
+        // Nothing listens on this port, so sending fails at once.
+        config(['mail.default' => 'smtp', 'mail.mailers.smtp.host' => '127.0.0.1', 'mail.mailers.smtp.port' => 1, 'mail.mailers.smtp.timeout' => 2]);
+        $this->send($this->authorizeEvent())->assertOk();
+
+        $store = SallaStore::where('merchant_id', self::MERCHANT)->sole();
+        $this->assertSame(SallaStore::STATUS_INSTALLED, $store->status);
+        $this->assertNull($store->welcome_sent_at);
+
+        Mail::fake();
+        $this->send($this->authorizeEvent('Wed Nov 04 2026 10:30:00 GMT+0300'))->assertOk();
+
+        Mail::assertSent(SallaWelcomeMail::class, 1);
+        $this->assertNotNull($store->fresh()->welcome_sent_at);
     }
 
     public function test_reinstalling_returns_to_the_same_account(): void

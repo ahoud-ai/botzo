@@ -28,6 +28,7 @@ class SallaStore extends Model
         'refresh_token' => 'encrypted',
         'token_expires_at' => 'datetime',
         'installed_at' => 'datetime',
+        'welcome_sent_at' => 'datetime',
         'uninstalled_at' => 'datetime',
         'purge_after' => 'datetime',
         'products_synced_at' => 'datetime',
