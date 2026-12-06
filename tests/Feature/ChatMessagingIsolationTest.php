@@ -256,6 +256,31 @@ class ChatMessagingIsolationTest extends TestCase
         Event::assertNotDispatched(NewChatEvent::class);
     }
 
+    public function test_inbound_message_from_sender_without_profile_name_is_stored(): void
+    {
+        Event::fake([NewChatEvent::class]);
+        Queue::fake([ProcessWebhookMediaJob::class]);
+
+        [, $organization] = $this->createOwnerContext($this->whatsappMetadata('own'), true);
+
+        $payload = $this->imagePayload('no-name-wam');
+        $value = &$payload['entry'][0]['changes'][0]['value'];
+        $value['contacts'][0]['profile'] = ['username' => 'sender_handle'];
+        $value['messages'][0] = [
+            'from' => '15551234567',
+            'id' => 'no-name-wam',
+            'timestamp' => (string) now()->timestamp,
+            'type' => 'text',
+            'text' => ['body' => 'Hello'],
+        ];
+        unset($value);
+
+        (new ProcessWebhookJob($payload, $organization->id))->handle();
+
+        $this->assertTrue(Chat::where('organization_id', $organization->id)->where('wam_id', 'no-name-wam')->exists());
+        $this->assertNull(Contact::where('organization_id', $organization->id)->where('phone', '+15551234567')->value('first_name'));
+    }
+
     public function test_media_webhook_defers_realtime_broadcast_until_media_job_completes(): void
     {
         Event::fake([NewChatEvent::class]);

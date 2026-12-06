@@ -222,9 +222,12 @@ class ProcessWebhookJob implements ShouldQueue
 
         $contactData = $this->contactProfileForMessage($res, $response);
 
-        if ($contact->first_name == NULL && $contactData) {
+        // A sender may have no profile name; the message must still be stored.
+        $profileName = trim((string) ($contactData['name'] ?? ''));
+
+        if ($contact->first_name == NULL && $profileName !== '') {
             $contact->update([
-                'first_name' => $contactData['name'],
+                'first_name' => $profileName,
             ]);
         }
 
