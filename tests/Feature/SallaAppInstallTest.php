@@ -350,6 +350,19 @@ class SallaAppInstallTest extends TestCase
         $this->assertNotNull($store->fresh()->welcome_sent_at);
     }
 
+    public function test_the_show_store_command_proves_encryption_without_revealing_tokens(): void
+    {
+        Mail::fake();
+        $this->send($this->authorizeEvent())->assertOk();
+
+        $this->artisan('salla:show-store', ['merchant' => self::MERCHANT])
+            ->expectsOutputToContain('AES-256 encrypted')
+            ->doesntExpectOutputToContain('access-1')
+            ->doesntExpectOutputToContain('refresh-1')
+            ->doesntExpectOutputToContain('owner@shop.test')
+            ->assertSuccessful();
+    }
+
     public function test_reinstalling_returns_to_the_same_account(): void
     {
         $this->send($this->authorizeEvent('Wed Nov 04 2026 10:00:00 GMT+0300'))->assertOk();
