@@ -236,23 +236,25 @@ class SallaWidgetTest extends TestCase
 
     public function test_no_key_after_uninstall_or_when_the_subscription_ended_or_the_widget_is_off(): void
     {
-        $this->fakeSalla();
+        // A live store: demo stores start on the trial plan.
+        $origin = 'https://www.my-shop.example';
+        $this->fakeSalla($origin);
         $store = $this->install();
 
-        $this->key()->assertForbidden();
+        $this->key($origin)->assertForbidden();
 
         $this->subscribe($store, now()->subMinute());
-        $this->key()->assertForbidden();
+        $this->key($origin)->assertForbidden();
 
         $this->subscribe($store);
-        $this->key()->assertOk();
+        $this->key($origin)->assertOk();
 
         $this->widget($store)->update(['is_enabled' => false]);
-        $this->key()->assertForbidden();
+        $this->key($origin)->assertForbidden();
         $this->widget($store)->update(['is_enabled' => true]);
 
         app(SallaStoreInstaller::class)->uninstall(self::MERCHANT, now()->addMinute());
-        $this->key()->assertForbidden();
+        $this->key($origin)->assertForbidden();
     }
 
     public function test_a_store_that_moved_to_a_new_domain_keeps_working(): void

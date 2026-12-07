@@ -30,6 +30,8 @@ class SallaSubscriptions
 
     private const TRIAL_FALLBACK_DAYS = 7;
 
+    private const DEMO_DAYS = 30;
+
     public function __construct(private readonly SallaPlans $plans)
     {
     }
@@ -61,6 +63,22 @@ class SallaSubscriptions
         }
 
         return $applied;
+    }
+
+    /**
+     * Salla sends no trial or subscription event for its demo stores, so without this the assistant
+     * would stay off for app reviewers. A demo store with no plan gets the trial plan; later events
+     * still apply on top of it.
+     */
+    public function startDemo(SallaStore $store): bool
+    {
+        if ($this->current($store)) {
+            return false;
+        }
+
+        $this->save($store, $this->plans->trial(), now(), now()->addDays(self::DEMO_DAYS));
+
+        return true;
     }
 
     private function startTrial(SallaStore $store, array $data): bool

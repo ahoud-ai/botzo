@@ -10,10 +10,14 @@ use App\Models\Organization;
 use App\Models\OrganizationRole;
 use App\Models\SallaStore;
 use App\Models\SallaWebhookEvent;
+use App\Models\Subscription;
+use App\Models\SubscriptionPlan;
 use App\Models\Team;
 use App\Models\User;
+use App\Services\Salla\SallaPlans;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Http\Client\Request as HttpRequest;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
@@ -363,6 +367,42 @@ class SallaAppInstallTest extends TestCase
             ->assertSuccessful();
     }
 
+    public function test_a_demo_store_gets_the_trial_plan_so_reviewers_see_the_assistant_running(): void
+    {
+        $this->sallaPlans();
+        $this->send(['event' => 'app.installed', 'merchant' => self::MERCHANT, 'created_at' => 'Wed Nov 04 2026 09:59:59 GMT+0300', 'data' => ['id' => 896353331, 'store_type' => 'demo']])->assertOk();
+        $this->send($this->authorizeEvent())->assertOk();
+
+        $subscription = Subscription::where('organization_id', SallaStore::where('merchant_id', self::MERCHANT)->sole()->organization_id)->sole();
+        $this->assertSame(SallaPlans::TRIAL, $subscription->plan->metadataValue('salla_plan_key'));
+        $this->assertSame('active', $subscription->status);
+        $this->assertEqualsWithDelta(now()->addDays(30)->timestamp, Carbon::parse($subscription->getRawOriginal('valid_until'))->timestamp, 60);
+
+        // A reinstall keeps the plan the store already has.
+        $subscription->update(['plan_id' => $this->sallaPlan('growth')->id]);
+        $this->send($this->uninstallEvent())->assertOk();
+        $this->send($this->authorizeEvent('Wed Nov 04 2026 12:00:00 GMT+0300'))->assertOk();
+        $this->assertSame('growth', $subscription->fresh()->plan->metadataValue('salla_plan_key'));
+    }
+
+    public function test_a_demo_store_is_also_known_by_its_domain(): void
+    {
+        $this->sallaPlans();
+        $this->fakeSalla(domain: 'https://demostore.salla.sa/dev-abc123');
+        $this->send($this->authorizeEvent())->assertOk();
+
+        $this->assertTrue(Subscription::where('organization_id', SallaStore::where('merchant_id', self::MERCHANT)->sole()->organization_id)->exists());
+    }
+
+    public function test_a_real_store_waits_for_salla_to_report_its_plan(): void
+    {
+        $this->sallaPlans();
+        $this->send(['event' => 'app.installed', 'merchant' => self::MERCHANT, 'created_at' => 'Wed Nov 04 2026 09:59:59 GMT+0300', 'data' => ['id' => 896353331, 'store_type' => 'live']])->assertOk();
+        $this->send($this->authorizeEvent())->assertOk();
+
+        $this->assertFalse(Subscription::where('organization_id', SallaStore::where('merchant_id', self::MERCHANT)->sole()->organization_id)->exists());
+    }
+
     public function test_reinstalling_returns_to_the_same_account(): void
     {
         $this->send($this->authorizeEvent('Wed Nov 04 2026 10:00:00 GMT+0300'))->assertOk();
@@ -506,7 +546,18 @@ class SallaAppInstallTest extends TestCase
         return [$contact, $chat, $media];
     }
 
-    private function fakeSalla(int $userInfoStatus = 200, int $refreshStatus = 200, string $email = 'owner@shop.test'): void
+    private function sallaPlans(): void
+    {
+        SubscriptionPlan::query()->where('metadata', 'like', '%"salla_plan_key"%')->forceDelete();
+        app(SallaPlans::class)->setup();
+    }
+
+    private function sallaPlan(string $key): SubscriptionPlan
+    {
+        return SubscriptionPlan::query()->where('metadata', 'like', '%"salla_plan_key":"'.$key.'"%')->sole();
+    }
+
+    private function fakeSalla(int $userInfoStatus = 200, int $refreshStatus = 200, string $email = 'owner@shop.test', string $domain = 'https://shop.test'): void
     {
         // Replaces earlier fakes and their recorded requests.
         $this->app->forgetInstance(\Illuminate\Http\Client\Factory::class);
@@ -516,7 +567,7 @@ class SallaAppInstallTest extends TestCase
             'accounts.salla.sa/oauth2/user/info' => Http::response($userInfoStatus === 200 ? ['data' => [
                 'id' => 1,
                 'email' => $email,
-                'merchant' => ['id' => self::MERCHANT, 'name' => 'متجر الاختبار', 'domain' => 'https://shop.test'],
+                'merchant' => ['id' => self::MERCHANT, 'name' => 'متجر الاختبار', 'domain' => $domain],
             ]] : [], $userInfoStatus),
             'accounts.salla.sa/oauth2/token' => Http::response($refreshStatus === 200 ? [
                 'access_token' => 'access-2',

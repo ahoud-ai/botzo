@@ -6,6 +6,7 @@ use App\Exceptions\SallaAuthorizeWithoutTokens;
 use App\Mail\SallaWelcomeMail;
 use App\Models\Organization;
 use App\Models\SallaStore;
+use App\Models\SallaWebhookEvent;
 use App\Models\User;
 use App\Services\OrganizationService;
 use Carbon\CarbonInterface;
@@ -29,6 +30,7 @@ class SallaStoreInstaller
     public function __construct(
         private readonly OrganizationService $organizations,
         private readonly SallaWidgetProvisioner $widgets,
+        private readonly SallaSubscriptions $subscriptions,
     ) {
     }
 
@@ -80,6 +82,7 @@ class SallaStoreInstaller
         }
 
         $this->widgets->ensure($store);
+        $this->startDemo($store);
         $this->welcome($store);
 
         return $store;
@@ -125,7 +128,39 @@ class SallaStoreInstaller
         }
 
         $this->widgets->ensure($store);
+        $this->startDemo($store);
         $this->welcome($store);
+    }
+
+    private function startDemo(SallaStore $store): void
+    {
+        // The plan is a convenience for reviewers: a failure must not undo the install.
+        try {
+            if ($this->isDemo($store)) {
+                $this->subscriptions->startDemo($store);
+            }
+        } catch (Throwable $exception) {
+            Log::warning('salla.demo_plan.failed', ['merchant_id' => $store->merchant_id, 'error' => $exception::class]);
+        }
+    }
+
+    /**
+     * Salla marks demo stores with store_type "demo" on app.installed, which arrives just before
+     * app.store.authorize. Their domain on demostore.salla.sa is the fallback.
+     */
+    private function isDemo(SallaStore $store): bool
+    {
+        $installed = SallaWebhookEvent::query()
+            ->where('merchant_id', $store->merchant_id)
+            ->where('event', 'app.installed')
+            ->latest('id')
+            ->first();
+
+        if (data_get($installed?->payload, 'data.store_type') === 'demo') {
+            return true;
+        }
+
+        return parse_url((string) $store->store_domain, PHP_URL_HOST) === 'demostore.salla.sa';
     }
 
     /**
