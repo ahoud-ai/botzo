@@ -53,6 +53,10 @@ return [
         'user_info_url' => env('SALLA_USER_INFO_URL', 'https://accounts.salla.sa/oauth2/user/info'),
         'api_url' => env('SALLA_API_URL', 'https://api.salla.dev/admin/v2'),
         'app_id' => env('SALLA_APP_ID'),
+        // Where the /salla page sends merchants to install; empty builds it from app_id.
+        'app_store_url' => env('SALLA_APP_STORE_URL', ''),
+        // Until Salla approves the listing, /salla says "coming soon" instead of "install".
+        'listed' => (bool) env('SALLA_APP_LISTED', false),
         'introspect_url' => env('SALLA_INTROSPECT_URL', 'https://api.salla.dev/exchange-authority/v1/introspect'),
     ],
 ];

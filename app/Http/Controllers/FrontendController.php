@@ -16,6 +16,7 @@ use App\Support\SaClientPlanProfile;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Redirect;
+use App\Services\Salla\SallaPlans;
 use Inertia\Inertia;
 
 class FrontendController extends BaseController
@@ -256,6 +257,39 @@ class FrontendController extends BaseController
         }
 
         return Inertia::render($component, $data);
+    }
+
+    /** The page Salla's app listing links to: only what a Salla merchant gets. */
+    public function salla(Request $request)
+    {
+        $ar = str_starts_with(strtolower((string) app()->getLocale()), 'ar');
+        $plans = collect(['basic', 'growth', 'pro'])->map(static fn (string $key) => [
+            'key' => $key,
+            'price' => SallaPlans::DEFINITIONS[$key]['price'],
+            'yearly' => SallaPlans::DEFINITIONS[$key]['price'] * 10,
+            'replies' => SallaPlans::DEFINITIONS[$key]['replies'],
+            'daily' => SallaPlans::DEFINITIONS[$key]['daily'],
+        ])->all();
+
+        $appStoreUrl = (string) config('services.salla.app_store_url', '');
+        $appId = (string) config('services.salla.app_id', '');
+        if ($appStoreUrl === '') {
+            $appStoreUrl = $appId !== '' ? 'https://apps.salla.sa/'.($ar ? 'ar' : 'en').'/app/'.$appId : 'https://apps.salla.sa';
+        }
+
+        return Inertia::render('FrontendPremium/Salla', [
+            ...$this->basePublicData(),
+            'plans' => $plans,
+            'installUrl' => $appStoreUrl,
+            'listed' => (bool) config('services.salla.listed', false),
+            'privacyUrl' => '/pages/salla-app-privacy-policy',
+            'seo' => [
+                'title' => $ar ? 'بوتزو لمتاجر سلة | موتشي يرد على عملائك ويبيع عنك' : 'Botzo for Salla stores | Mochi answers your customers and sells for you',
+                'description' => $ar
+                    ? 'موتشي مساعد ذكي لمتجرك في سلة: يرد بلهجة عميلك، يقترح المنتجات بالصورة والسعر، يضيفها للسلة، ويتتبع الطلبات. تجربة مجانية 7 أيام.'
+                    : 'Mochi is an AI assistant for your Salla store: it answers in your customer\'s dialect, suggests products with photo and price, adds them to the cart and tracks orders. 7-day free trial.',
+            ],
+        ]);
     }
 
     public function apiDocumentation(Request $request)

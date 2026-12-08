@@ -24,6 +24,7 @@ return [
         'product',
         'api-documentation',
         'developers',
+        'salla',
         'faqs',
         'cookie-policy',
         'privacy',

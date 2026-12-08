@@ -403,6 +403,7 @@
     };
 
     const moreDropdownLinks = computed(() => [
+        { labelKey: 'Botzo for Salla', href: '/salla' },
         { labelKey: 'WhatsApp Account Verification', href: '/meta-verification' },
         { labelKey: 'Privacy Policy', href: resolvePageHref(['Privacy Policy', 'privacy-policy'], '/privacy') },
         { labelKey: 'Terms of Use', href: resolvePageHref(['Terms of Use', 'terms-of-service', 'terms-of-use'], '/terms-of-service') },
@@ -421,6 +422,7 @@
     const footerProductLinks = [
         { labelKey: 'Features', href: '/#section2' },
         { labelKey: 'Pricing', href: '/pricing' },
+        { labelKey: 'Botzo for Salla', href: '/salla' },
         { labelKey: 'How does it work?', href: '/#section3' },
         { labelKey: 'FAQs', href: '/faqs' },
         { labelKey: 'Contact Us', href: '/contact' },
