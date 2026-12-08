@@ -8,6 +8,19 @@ Mochi answers from your own information. This page shows how your system sends i
 | **Documents** | Policies, terms and FAQs as text | "How much is the deposit?" or "Is there a commission?" from your text only |
 | **What the user is viewing** | The item open now, when the conversation opens | "How much is it?" about the page the chat was opened from. See the [Mochi API](/developers/assistant#context) |
 
+## The whole picture
+
+```text
+Your server                                          Botzo
+  │  Once:            POST /catalog/items/bulk  ─────▶  stores every item
+  │  Once:            PUT  /knowledge/documents ─────▶  stores and reads the policies
+  │  On every change: PUT / DELETE /catalog/items/{id} ▶ updates the item
+  │
+  │  A customer opens the chat from an item page:
+  │  POST /assistant/conversations + context ────────▶  Mochi knows what they view
+  │  POST /assistant/conversations/{id}/messages ────▶  Mochi searches and answers with links
+```
+
 **Key:** the same secret key, "Full access" or "Mochi only". A public `pk_` key **cannot** write here, so never put a key in your website for this. These requests come from your server only.
 
 ## Catalog
@@ -77,6 +90,16 @@ curl -X POST {{BASE_URL}}/api/v1/catalog/items/bulk \
 - Up to **100 items** per request. More? Split them over several requests.
 - All or nothing: if one item is wrong you get `400` with its place, like `items.3.url`, and nothing is saved.
 - Sending the same `id` again **updates** it, never duplicates it, so you can resend the whole list at any time.
+
+### What to send on each event in your system
+
+| Event on your side | Request |
+| --- | --- |
+| A new item was published | `PUT /api/v1/catalog/items/{id}` |
+| Price, description or photos changed | `PUT /api/v1/catalog/items/{id}` |
+| The item was reserved | `PUT` with `"status": "reserved"` |
+| The item was sold or rented | `PUT` with `"status": "sold"` or `"rented"` |
+| The item was removed from your site | `DELETE /api/v1/catalog/items/{id}` |
 
 ### 2) Something changed or was added
 
@@ -156,6 +179,18 @@ curl -X PUT {{BASE_URL}}/api/v1/knowledge/documents \
 | 503 | `document_not_indexed` | The document could not be read now. Try again in a minute; the previous text stays in place |
 
 Limit: **120 requests per minute** per organization, like the rest of the API.
+
+## Checklist before launch
+
+1. Send 3 test items with `bulk`: two `available` and one `sold`.
+2. Open the chat and write "Any apartments in a district name?". Expected: only the available ones, with their links.
+3. Open the chat from an item page with `context` and ask "How much is it?".
+4. Change an item's price with `PUT` and ask again. Expected: the new price.
+5. Delete an item with `DELETE`. Expected: Mochi no longer suggests it.
+6. Send a policy document and ask about it, for example "How much is the deposit?".
+7. Write "I want to talk to someone". Expected: the conversation goes to your team.
+
+Any problem? Send us the error text with the `request_id` from the response.
 
 ## Suggested integration plan
 
