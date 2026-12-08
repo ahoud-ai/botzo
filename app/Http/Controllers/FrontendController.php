@@ -284,6 +284,7 @@ class FrontendController extends BaseController
             'installUrl' => $appStoreUrl,
             'listed' => (bool) config('services.salla.listed', false),
             'demoUrl' => SallaDemoStore::widget() ? '/salla/demo' : null,
+            'demoProducts' => SallaDemoStore::showcase(),
             'privacyUrl' => '/pages/salla-app-privacy-policy',
             'seo' => [
                 'title' => $ar ? 'بوتزو لمتاجر سلة | موتشي يرد على عملائك ويبيع عنك' : 'Botzo for Salla stores | Mochi answers your customers and sells for you',

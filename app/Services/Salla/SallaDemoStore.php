@@ -2,6 +2,7 @@
 
 namespace App\Services\Salla;
 
+use App\Models\SallaProduct;
 use App\Models\SallaStore;
 use App\Models\WebWidget;
 
@@ -29,6 +30,32 @@ class SallaDemoStore
             : null;
 
         return $widget && app(SallaStoreAccess::class)->assistantAllowed((int) $store->organization_id) ? $widget : null;
+    }
+
+    /** A few of the demo store's real products, one of each kind, for the sample chats on /salla. */
+    public static function showcase(int $count = 3): array
+    {
+        $store = self::find();
+        if (! $store) {
+            return [];
+        }
+
+        return SallaProduct::query()
+            ->where('salla_store_id', $store->id)
+            ->where('is_available', true)
+            ->whereNotNull('image_url')
+            ->orderBy('price')
+            ->get(['name', 'price', 'regular_price', 'image_url'])
+            ->unique('name')
+            ->take($count)
+            ->map(fn (SallaProduct $product) => [
+                'name' => (string) $product->name,
+                'price' => (float) $product->price,
+                'regular' => $product->regular_price > $product->price ? (float) $product->regular_price : null,
+                'image' => (string) $product->image_url,
+            ])
+            ->values()
+            ->all();
     }
 
     public static function is(SallaStore $store): bool

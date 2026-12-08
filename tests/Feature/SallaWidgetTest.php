@@ -343,36 +343,36 @@ class SallaWidgetTest extends TestCase
         $this->get('/salla')->assertOk()->assertViewHas('page', fn ($page) => $page['props']['demoUrl'] === null);
     }
 
-    public function test_the_demo_page_shows_the_store_products_and_its_widget(): void
+    public function test_the_demo_page_runs_the_store_widget_and_salla_shows_real_products(): void
     {
         config(['services.salla.demo_merchant_id' => self::MERCHANT]);
         $this->fakeSalla();
         $store = $this->install();
         $this->subscribe($store);
 
-        foreach ([['فستان سهرة', 'https://cdn.test/dress.jpg', true], ['تنورة', null, true], ['بلوزة', 'https://cdn.test/b.jpg', false]] as $i => [$name, $image, $available]) {
+        foreach ([['جاكيت', 'https://cdn.test/j.jpg', true, 84], ['تنورة', null, true, 60], ['بلوزة', 'https://cdn.test/b.jpg', false, 50], ['بنطلون', 'https://cdn.test/p.jpg', true, 74], ['بنطلون', 'https://cdn.test/p2.jpg', true, 70]] as $i => [$name, $image, $available, $price]) {
             SallaProduct::create([
                 'salla_store_id' => $store->id,
                 'salla_product_id' => 900 + $i,
                 'name' => $name,
                 'search_text' => $name,
-                'price' => 120,
+                'price' => $price,
+                'regular_price' => $price * 2,
                 'currency' => 'SAR',
                 'image_url' => $image,
                 'is_available' => $available,
             ]);
         }
 
-        $this->get('/salla')->assertOk()->assertViewHas('page', fn ($page) => $page['props']['demoUrl'] === '/salla/demo');
+        // Cheapest first, one of each kind, only available products with a photo.
+        $this->get('/salla')->assertOk()->assertViewHas('page', fn ($page) => $page['props']['demoUrl'] === '/salla/demo'
+            && array_column($page['props']['demoProducts'], 'name') === ['بنطلون', 'جاكيت']
+            && $page['props']['demoProducts'][0]['image'] === 'https://cdn.test/p2.jpg'
+            && $page['props']['demoProducts'][0]['regular'] === 140.0);
 
-        $response = $this->get('/salla/demo');
-        $response->assertOk()
+        $this->get('/salla/demo')->assertOk()
             ->assertHeader('X-Robots-Tag', 'noindex')
-            ->assertSee('فستان سهرة')
-            ->assertSee('https://cdn.test/dress.jpg', false)
-            ->assertSee('data-key="'.$this->widget($store)->public_key.'"', false)
-            ->assertDontSee('تنورة')
-            ->assertDontSee('بلوزة');
+            ->assertSee('data-key="'.$this->widget($store)->public_key.'"', false);
     }
 
     public function test_the_demo_page_is_hidden_while_the_widget_is_off(): void

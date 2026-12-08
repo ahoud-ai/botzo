@@ -11,7 +11,7 @@
                     <p class="sl-lead">{{ t.lead }}</p>
                     <div class="sl-ctas">
                         <a class="sl-btn sl-btn-primary" :href="props.installUrl" rel="noopener">{{ installLabel }}</a>
-                        <a v-if="props.demoUrl" class="sl-btn sl-btn-ghost" href="#sl-try">{{ t.demoLabel }}</a>
+                        <a class="sl-btn sl-btn-ghost" href="#sl-try">{{ t.demoLabel }}</a>
                     </div>
                     <ul class="sl-chips">
                         <li v-for="chip in t.chips" :key="chip"><span class="sl-check" v-html="icon('check', 16)"></span>{{ chip }}</li>
@@ -19,27 +19,79 @@
                 </div>
             </section>
 
-            <!-- The live store with the real Mochi -->
-            <section v-if="props.demoUrl" id="sl-try" class="sl-try" aria-labelledby="sl-try-title">
+            <!-- Sample chats, then the real Mochi -->
+            <section id="sl-try" class="sl-try" aria-labelledby="sl-try-title">
                 <div class="sl-wrap">
-                    <div class="sl-try-head">
-                        <div>
-                            <p class="sl-label">{{ t.demoLabel }}</p>
-                            <h2 id="sl-try-title" class="sl-h2">{{ t.demoTitle }}</h2>
-                            <p class="sl-sub">{{ t.demoLead }}</p>
+                    <div class="sl-head-center">
+                        <p class="sl-label">{{ t.demoLabel }}</p>
+                        <h2 id="sl-try-title" class="sl-h2">{{ t.demoTitle }}</h2>
+                        <p class="sl-sub">{{ t.demoLead }}</p>
+                    </div>
+
+                    <div class="sl-samples">
+                        <!-- Order tracking -->
+                        <article class="sl-sample">
+                            <div class="sl-chat" aria-hidden="true">
+                                <div class="sl-say me"><span class="who">{{ initial }}</span><p>{{ s.track.ask }}</p></div>
+                                <div class="sl-say bot"><span class="who bot" v-html="MOCHI_SVG"></span><p>{{ s.track.reply }}</p></div>
+                                <div class="sl-mini">
+                                    <label>{{ s.track.orderLabel }}<span dir="ltr">78432</span></label>
+                                    <label>{{ s.track.phoneLabel }}<span dir="ltr">05X XXX 4821</span></label>
+                                    <b class="sl-mini-btn">{{ s.track.check }}</b>
+                                </div>
+                                <div class="sl-say bot"><span class="who bot" v-html="MOCHI_SVG"></span><p><em class="sl-tag">{{ s.track.statusTag }}</em>{{ s.track.status }}</p></div>
+                                <div class="sl-input"><span>{{ t.typing }}</span><i v-html="icon('send', 14)"></i></div>
+                            </div>
+                            <h3>{{ s.track.title }}</h3>
+                            <p>{{ s.track.text }}</p>
+                        </article>
+
+                        <!-- Product suggestions -->
+                        <article class="sl-sample">
+                            <div class="sl-chat" aria-hidden="true">
+                                <div class="sl-say me"><span class="who">{{ initial }}</span><p>{{ s.suggest.ask }}</p></div>
+                                <div class="sl-say bot"><span class="who bot" v-html="MOCHI_SVG"></span><p>{{ s.suggest.reply }}</p></div>
+                                <div v-if="samples.length" class="sl-products">
+                                    <div v-for="product in samples" :key="product.name + product.price" class="sl-product">
+                                        <img :src="product.image" alt="" loading="lazy" width="120" height="150">
+                                        <strong>{{ product.name }}</strong>
+                                        <span class="sl-price">{{ num(product.price) }} {{ sar }}<s v-if="product.regular">{{ num(product.regular) }}</s></span>
+                                        <b class="sl-mini-btn">{{ s.suggest.add }}</b>
+                                    </div>
+                                </div>
+                                <div class="sl-input"><span>{{ t.typing }}</span><i v-html="icon('send', 14)"></i></div>
+                            </div>
+                            <h3>{{ s.suggest.title }}</h3>
+                            <p>{{ s.suggest.text }}</p>
+                        </article>
+
+                        <!-- Store information -->
+                        <article class="sl-sample">
+                            <div class="sl-chat" aria-hidden="true">
+                                <div class="sl-say me"><span class="who">{{ initial }}</span><p>{{ s.info.ask }}</p></div>
+                                <div class="sl-say bot"><span class="who bot" v-html="MOCHI_SVG"></span><p>{{ s.info.reply }}</p></div>
+                                <div class="sl-say bot cont"><span class="who bot"></span><p>{{ s.info.reply2 }}</p></div>
+                                <div class="sl-input"><span>{{ t.typing }}</span><i v-html="icon('send', 14)"></i></div>
+                            </div>
+                            <h3>{{ s.info.title }}</h3>
+                            <p>{{ s.info.text }}</p>
+                        </article>
+                    </div>
+
+                    <!-- The real Mochi, connected to the Salla test store -->
+                    <div v-if="props.demoUrl" class="sl-live">
+                        <div class="sl-live-text">
+                            <h3 class="sl-h3">{{ t.liveTitle }}</h3>
+                            <p class="sl-sub">{{ t.liveLead }}</p>
+                            <div class="sl-prompts">
+                                <button v-for="prompt in t.prompts" :key="prompt" type="button" @click="ask(prompt)">{{ prompt }}</button>
+                            </div>
+                            <p class="sl-try-note">{{ t.demoNote }}</p>
                         </div>
-                        <div class="sl-prompts">
-                            <button v-for="prompt in t.prompts" :key="prompt" type="button" @click="ask(prompt)">{{ prompt }}</button>
+                        <div class="sl-phone">
+                            <iframe ref="demoFrame" :src="props.demoUrl" :title="t.demoFrame" loading="lazy"></iframe>
                         </div>
                     </div>
-                    <div class="sl-browser">
-                        <div class="sl-browser-bar" aria-hidden="true">
-                            <span class="dots"><i></i><i></i><i></i></span>
-                            <span class="url"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>demostore.salla.sa</span>
-                        </div>
-                        <iframe ref="demoFrame" :src="props.demoUrl" :title="t.demoFrame" loading="lazy"></iframe>
-                    </div>
-                    <p class="sl-try-note">{{ t.demoNote }}</p>
                 </div>
             </section>
 
@@ -189,7 +241,7 @@
     import { CONTENT, ICONS, MOCHI_SVG } from '@/Components/SallaLanding/content';
     import { panelMarkup } from '@/Components/SallaLanding/demo';
 
-    const props = defineProps(['companyConfig', 'pages', 'plans', 'installUrl', 'privacyUrl', 'listed', 'demoUrl']);
+    const props = defineProps(['companyConfig', 'pages', 'plans', 'installUrl', 'privacyUrl', 'listed', 'demoUrl', 'demoProducts']);
 
     const page = usePage();
     const isAr = computed(() => String(page.props.currentLanguage || 'ar').toLowerCase().startsWith('ar'));
@@ -198,6 +250,12 @@
 
     const icon = (name, size) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
     const num = (n) => Number(n).toLocaleString('en-US');
+
+    const s = computed(() => t.value.samples);
+    const initial = computed(() => (isAr.value ? 'س' : 'S'));
+    const sar = computed(() => (isAr.value ? 'ر.س' : 'SAR'));
+    // Two of the demo store's real products; the card shows none without a demo store.
+    const samples = computed(() => (props.demoProducts || []).slice(0, 2));
 
     const period = ref('month');
     const panelLang = ref(isAr.value ? 'ar' : 'en');
@@ -209,7 +267,6 @@
     const ask = (text) => {
         const frame = demoFrame.value;
         if (!frame || !frame.contentWindow) return;
-        frame.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
         frame.contentWindow.postMessage({ type: 'botzo-demo-ask', text }, window.location.origin);
     };
 </script>
@@ -274,19 +331,52 @@
 .sl-chips li { display: flex; align-items: center; gap: 8px; font-size: 14.5px; color: var(--sl-muted); }
 
 /* live demo */
-.sl-try { padding: 48px 0 96px; }
-.sl-try-head { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: end; margin-bottom: 28px; }
-.sl-prompts { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
+.sl-try { padding: 56px 0 96px; }
+.sl-head-center { text-align: center; max-width: 680px; margin: 0 auto 40px; }
+.sl-head-center .sl-sub { margin-inline: auto; }
+.sl-samples { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.sl-sample { border: 1px solid var(--sl-line); border-radius: 18px; background: var(--sl-card); padding: 12px 12px 22px; display: flex; flex-direction: column; }
+.sl-sample h3 { font-size: 19px; font-weight: 700; margin: 20px 10px 6px !important; }
+.sl-sample > p { color: var(--sl-muted); font-size: 15px; line-height: 1.8; margin: 0 10px !important; }
+.sl-chat { --c-bg: #f6f7f9; --c-bubble: #ffffff; --c-line: #e8eaed; --c-me: #eaf9f0; background: var(--c-bg); border-radius: 12px; padding: 18px 14px 14px; height: 470px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; font-size: 13.5px; line-height: 1.7; }
+.dark .sl-chat { --c-bg: #0a1019; --c-bubble: #131c2a; --c-line: #1f2a3a; --c-me: #12301f; }
+.sl-say { display: flex; align-items: flex-end; gap: 8px; max-width: 92%; }
+.sl-say p { margin: 0 !important; padding: 9px 13px; border-radius: 14px; background: var(--c-bubble); border: 1px solid var(--c-line); }
+.sl-say.me { align-self: flex-start; }
+.sl-say.me p { background: var(--c-me); border-color: transparent; }
+.sl-say.bot { align-self: flex-end; flex-direction: row-reverse; }
+.sl-say .who { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; background: #d9f5e4; color: #0c7c3e; }
+.dark .sl-say .who { background: #12301f; color: #4ade80; }
+.sl-say .who.bot { background: transparent; }
+.sl-say .who.bot svg { width: 28px; height: 28px; }
+.sl-say.cont .who { visibility: hidden; }
+.sl-tag { display: inline-block; font-style: normal; font-size: 11.5px; font-weight: 700; color: #0c7c3e; background: #dcfce7; border-radius: 6px; padding: 1px 8px; margin-inline-end: 6px; }
+.dark .sl-tag { background: #12301f; color: #4ade80; }
+.sl-mini { align-self: flex-end; width: 82%; background: var(--c-bubble); border: 1px solid var(--c-line); border-radius: 14px; padding: 12px; display: grid; gap: 8px; }
+.sl-mini label { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--sl-muted); }
+.sl-mini label span { color: var(--sl-text); font-weight: 600; }
+.sl-mini-btn { display: block; text-align: center; font-size: 12.5px; font-weight: 600; color: #fff; background: #111827; border-radius: 9px; padding: 7px 10px; }
+.dark .sl-mini-btn { background: #f1f5f9; color: #0a0f17; }
+.sl-products { align-self: flex-end; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 88%; }
+.sl-product { background: var(--c-bubble); border: 1px solid var(--c-line); border-radius: 12px; padding: 8px; display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; }
+.sl-product img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 8px; background: #f1f2f4; }
+.sl-product strong { font-weight: 600; }
+.sl-price { font-weight: 700; display: flex; gap: 6px; align-items: baseline; }
+.sl-price s { font-weight: 400; color: var(--sl-muted); font-size: 11.5px; }
+.sl-input { margin-top: 6px; display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 40px; padding-inline: 14px 6px; border-radius: 12px; background: var(--c-bubble); border: 1px solid var(--c-line); color: var(--sl-muted); font-size: 12.5px; }
+.sl-input i { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: #111827; color: #fff; }
+.dark .sl-input i { background: #f1f5f9; color: #0a0f17; }
+[dir="rtl"] .sl-input i svg { transform: scaleX(-1); }
+.sl-live { margin-top: 64px; display: grid; grid-template-columns: 1fr 400px; gap: 56px; align-items: center; border: 1px solid var(--sl-line); border-radius: 22px; background: var(--sl-soft); padding: 40px 48px; }
+.sl-h3 { font-size: clamp(24px, 2.6vw, 32px); font-weight: 700; line-height: 1.35; }
+.sl-live .sl-prompts { justify-content: flex-start; margin-top: 24px; }
+.sl-prompts { display: flex; flex-wrap: wrap; gap: 10px; }
 .sl-prompts button { font: inherit; font-size: 14.5px; padding: 10px 16px; min-height: 44px; border-radius: 12px; border: 1px solid var(--sl-line); background: var(--sl-card); color: var(--sl-text); cursor: pointer; transition: border-color .2s, background .2s; }
 .sl-prompts button:hover { border-color: var(--sl-accent); background: rgba(37, 211, 102, .08); }
-.sl-browser { border-radius: 14px; overflow: hidden; border: 1px solid var(--sl-line); background: var(--sl-card); box-shadow: 0 30px 80px -50px rgba(10, 15, 23, .45); }
-.sl-browser-bar { display: flex; align-items: center; gap: 14px; height: 44px; padding: 0 16px; border-bottom: 1px solid var(--sl-line); background: var(--sl-soft); direction: ltr; }
-.sl-browser-bar .dots { display: flex; gap: 7px; }
-.sl-browser-bar .dots i { width: 11px; height: 11px; border-radius: 50%; background: var(--sl-line-strong); }
-.dark .sl-browser-bar .dots i { background: #28374a; }
-.sl-browser-bar .url { flex: 1; max-width: 420px; margin: 0 auto; height: 28px; border-radius: 8px; background: var(--sl-card); border: 1px solid var(--sl-line); color: var(--sl-muted); font-size: 13px; display: flex; align-items: center; justify-content: center; gap: 6px; }
-.sl-browser iframe { display: block; width: 100%; height: min(720px, 80vh); border: 0; background: #fff; }
-.sl-try-note { margin-top: 14px !important; font-size: 14px; color: var(--sl-muted); text-align: center; }
+.sl-prompts button:focus-visible { outline: 3px solid var(--sl-accent); outline-offset: 2px; }
+.sl-phone { border-radius: 24px; overflow: hidden; border: 1px solid var(--sl-line); background: #fff; box-shadow: 0 30px 70px -40px rgba(10, 15, 23, .45); }
+.sl-phone iframe { display: block; width: 100%; height: 620px; border: 0; }
+.sl-try-note { margin-top: 18px !important; font-size: 14px; color: var(--sl-muted); }
 
 /* sections */
 .sl-section { padding: 96px 0; }
@@ -387,9 +477,11 @@
 .sl-cta a:not(.sl-btn) { color: #4ade80; text-decoration: none; }
 
 @media (max-width: 1024px) {
-    .sl-try-head, .sl-split, .sl-panel-grid { grid-template-columns: 1fr; gap: 28px; }
+    .sl-split, .sl-panel-grid { grid-template-columns: 1fr; gap: 28px; }
+    .sl-samples { grid-template-columns: 1fr; max-width: 460px; margin-inline: auto; }
+    .sl-live { grid-template-columns: 1fr; padding: 28px 20px; gap: 28px; }
+    .sl-phone { max-width: 420px; width: 100%; margin-inline: auto; }
     .sl-split-head { position: static; }
-    .sl-prompts { justify-content: flex-start; }
     .sl-steps { grid-template-columns: 1fr 1fr; }
     .sl-steps::before { display: none; }
     .sl-plans { grid-template-columns: 1fr; max-width: 480px; }
@@ -400,7 +492,6 @@
     .sl-section { padding: 72px 0; }
     .sl-list, .sl-trust, .sl-steps { grid-template-columns: 1fr; }
     .sl-ctas .sl-btn { flex: 1; }
-    .sl-browser iframe { height: 640px; }
     .sl-pmock { padding: 16px; }
 }
 </style>
