@@ -197,6 +197,53 @@ class SallaAppInstallTest extends TestCase
         $this->assertNull($record->payload);
     }
 
+    public function test_product_offer_and_shipping_events_send_the_store_to_the_next_sync(): void
+    {
+        $this->send($this->authorizeEvent())->assertOk();
+        $store = SallaStore::where('merchant_id', self::MERCHANT)->sole();
+
+        foreach (['product.price.updated', 'product.deleted', 'category.updated', 'specialoffer.created', 'shipping.zone.updated'] as $i => $event) {
+            SallaStore::whereKey($store->id)->update(['products_synced_at' => now()]);
+
+            $this->send(['event' => $event, 'merchant' => self::MERCHANT, 'created_at' => 'now', 'data' => ['id' => 70 + $i, 'name' => 'منتج']])->assertOk();
+
+            $this->assertNull($store->fresh()->products_synced_at, $event);
+            $record = SallaWebhookEvent::where('event', $event)->sole();
+            $this->assertSame(SallaWebhookEvent::STATUS_PROCESSED, $record->status, $event);
+            $this->assertNull($record->payload, 'The event content is not kept.');
+        }
+
+        // A second change before the sync runs is still handled, not ignored.
+        $this->send(['event' => 'product.image.updated', 'merchant' => self::MERCHANT, 'created_at' => 'now', 'data' => ['id' => 99]])->assertOk();
+        $this->assertSame(SallaWebhookEvent::STATUS_PROCESSED, SallaWebhookEvent::where('event', 'product.image.updated')->sole()->status);
+    }
+
+    public function test_events_mochi_does_not_use_leave_the_store_alone(): void
+    {
+        $this->send($this->authorizeEvent())->assertOk();
+        $store = SallaStore::where('merchant_id', self::MERCHANT)->sole();
+        SallaStore::whereKey($store->id)->update(['products_synced_at' => now()]);
+
+        foreach (['shipping.company.created', 'customer.updated', 'abandoned.cart'] as $event) {
+            $this->send(['event' => $event, 'merchant' => self::MERCHANT, 'created_at' => 'now', 'data' => ['id' => 1]])->assertOk();
+            $this->assertSame(SallaWebhookEvent::STATUS_IGNORED, SallaWebhookEvent::where('event', $event)->sole()->status);
+        }
+
+        $this->assertNotNull($store->fresh()->products_synced_at);
+    }
+
+    public function test_a_product_event_for_an_unknown_or_uninstalled_store_changes_nothing(): void
+    {
+        $this->send(['event' => 'product.created', 'merchant' => 424242, 'created_at' => 'now', 'data' => ['id' => 1]])->assertOk();
+        $this->assertSame(SallaWebhookEvent::STATUS_IGNORED, SallaWebhookEvent::where('merchant_id', 424242)->sole()->status);
+
+        $this->send($this->authorizeEvent())->assertOk();
+        $this->send($this->uninstallEvent())->assertOk();
+        $this->send(['event' => 'product.created', 'merchant' => self::MERCHANT, 'created_at' => 'now', 'data' => ['id' => 2]])->assertOk();
+
+        $this->assertSame(SallaWebhookEvent::STATUS_IGNORED, SallaWebhookEvent::where('event', 'product.created')->where('merchant_id', self::MERCHANT)->sole()->status);
+    }
+
     public function test_tokens_due_soon_are_refreshed_and_saved(): void
     {
         $this->send($this->authorizeEvent())->assertOk();

@@ -16,6 +16,13 @@ use Throwable;
  */
 class SallaWebhookProcessor
 {
+    /**
+     * Store events that change what Mochi tells shoppers: products, categories, offers and shipping zones.
+     * Their content is not read or kept; the store is only marked for the sync that runs every few minutes,
+     * so fifty edits in a row cost one sync, and renamed events with the same prefix still work.
+     */
+    public const REFRESH_PREFIXES = ['product.', 'category.', 'specialoffer.', 'shipping.zone.'];
+
     public function __construct(
         private readonly SallaStoreInstaller $installer,
         private readonly SallaSubscriptions $subscriptions,
@@ -62,6 +69,10 @@ class SallaWebhookProcessor
     {
         $occurredAt = SallaDate::parse($payload['created_at'] ?? null) ?? now();
 
+        if ($this->refreshes($event)) {
+            return $this->markForSync($merchantId);
+        }
+
         return match ($event) {
             'app.store.authorize' => $this->installer->authorize($merchantId, (array) ($payload['data'] ?? []), $occurredAt) !== null,
             'app.uninstalled' => $this->installer->uninstall($merchantId, $occurredAt),
@@ -71,7 +82,30 @@ class SallaWebhookProcessor
 
     private function handles(string $event): bool
     {
-        return in_array($event, ['app.store.authorize', 'app.uninstalled', ...SallaSubscriptions::EVENTS], true);
+        return $this->refreshes($event)
+            || in_array($event, ['app.store.authorize', 'app.uninstalled', ...SallaSubscriptions::EVENTS], true);
+    }
+
+    private function refreshes(string $event): bool
+    {
+        return Str::startsWith($event, self::REFRESH_PREFIXES);
+    }
+
+    /** The next product sync takes this store first. False for a store that is not installed. */
+    private function markForSync(int $merchantId): bool
+    {
+        $store = SallaStore::query()
+            ->where('merchant_id', $merchantId)
+            ->where('status', SallaStore::STATUS_INSTALLED);
+
+        if (! $store->exists()) {
+            return false;
+        }
+
+        // Already waiting for a sync is fine: the next one picks up this change too.
+        $store->update(['products_synced_at' => null]);
+
+        return true;
     }
 
     private function recordOnly(string $rawBody, string $event, int $merchantId, array $payload): void
