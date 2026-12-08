@@ -626,7 +626,7 @@ function renderFailure() {
 
 const STYLE = `
 :root{color-scheme:light;--bg:#F6F7F8;--surface:#fff;--text:#111827;--muted:#4B5563;--line:#E5E7EB;--on:#15803D;--off:#B42318;--fill:#0F7B45;--track:#E5E7EB}
-[data-theme=dark]{color-scheme:dark;--bg:#111827;--surface:#1F2937;--text:#F9FAFB;--muted:#D1D5DB;--line:#374151;--on:#4ADE80;--off:#FCA5A5;--fill:#4ADE80;--track:#374151}
+[data-theme=dark]{color-scheme:dark;--bg:#222222;--surface:#2A2B2D;--text:#F5F5F5;--muted:#C9CACC;--line:#3E3F42;--on:#4ADE80;--off:#FCA5A5;--fill:#4ADE80;--track:#45464A}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "IBM Plex Sans Arabic",-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
 main{max-width:960px;margin:0 auto;padding:24px 16px;display:flex;flex-direction:column;gap:16px}
