@@ -16,6 +16,7 @@ use App\Support\SaClientPlanProfile;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Redirect;
+use App\Services\Salla\SallaDemoStore;
 use App\Services\Salla\SallaPlans;
 use Inertia\Inertia;
 
@@ -282,6 +283,7 @@ class FrontendController extends BaseController
             'plans' => $plans,
             'installUrl' => $appStoreUrl,
             'listed' => (bool) config('services.salla.listed', false),
+            'demoUrl' => SallaDemoStore::widget() ? '/salla/demo' : null,
             'privacyUrl' => '/pages/salla-app-privacy-policy',
             'seo' => [
                 'title' => $ar ? 'بوتزو لمتاجر سلة | موتشي يرد على عملائك ويبيع عنك' : 'Botzo for Salla stores | Mochi answers your customers and sells for you',

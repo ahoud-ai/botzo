@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Organization;
+use App\Models\SallaProduct;
 use App\Models\SallaStore;
 use App\Models\Subscription;
 use App\Models\SubscriptionPlan;
@@ -311,5 +312,88 @@ class SallaWidgetTest extends TestCase
 
         $this->assertSame($widget->public_key, $this->widget($store)->public_key);
         $this->assertSame($metadata, Organization::find($store->organization_id)->metadata);
+    }
+
+    public function test_the_demo_store_also_answers_on_botzos_site_and_keeps_it(): void
+    {
+        config(['services.salla.demo_merchant_id' => self::MERCHANT]);
+        $this->fakeSalla();
+
+        $store = $this->install();
+        $this->assertSame(['demostore.salla.sa', 'botzo.sa', 'botzo.net'], $this->widget($store)->allowed_domains);
+
+        // Provisioning again does not drop Botzo's domains.
+        app(SallaWidgetProvisioner::class)->ensure($store->fresh());
+        $this->assertSame(['demostore.salla.sa', 'botzo.sa', 'botzo.net'], $this->widget($store)->allowed_domains);
+    }
+
+    public function test_other_stores_only_get_their_own_domain(): void
+    {
+        config(['services.salla.demo_merchant_id' => 111]);
+        $this->fakeSalla();
+
+        $this->assertSame(['demostore.salla.sa'], $this->widget($this->install())->allowed_domains);
+    }
+
+    public function test_the_demo_page_is_hidden_until_a_demo_store_is_set(): void
+    {
+        config(['services.salla.demo_merchant_id' => null]);
+
+        $this->get('/salla/demo')->assertNotFound();
+        $this->get('/salla')->assertOk()->assertViewHas('page', fn ($page) => $page['props']['demoUrl'] === null);
+    }
+
+    public function test_the_demo_page_shows_the_store_products_and_its_widget(): void
+    {
+        config(['services.salla.demo_merchant_id' => self::MERCHANT]);
+        $this->fakeSalla();
+        $store = $this->install();
+        $this->subscribe($store);
+
+        foreach ([['فستان سهرة', 'https://cdn.test/dress.jpg', true], ['تنورة', null, true], ['بلوزة', 'https://cdn.test/b.jpg', false]] as $i => [$name, $image, $available]) {
+            SallaProduct::create([
+                'salla_store_id' => $store->id,
+                'salla_product_id' => 900 + $i,
+                'name' => $name,
+                'search_text' => $name,
+                'price' => 120,
+                'currency' => 'SAR',
+                'image_url' => $image,
+                'is_available' => $available,
+            ]);
+        }
+
+        $this->get('/salla')->assertOk()->assertViewHas('page', fn ($page) => $page['props']['demoUrl'] === '/salla/demo');
+
+        $response = $this->get('/salla/demo');
+        $response->assertOk()
+            ->assertHeader('X-Robots-Tag', 'noindex')
+            ->assertSee('فستان سهرة')
+            ->assertSee('https://cdn.test/dress.jpg', false)
+            ->assertSee('data-key="'.$this->widget($store)->public_key.'"', false)
+            ->assertDontSee('تنورة')
+            ->assertDontSee('بلوزة');
+    }
+
+    public function test_the_demo_page_is_hidden_while_the_widget_is_off(): void
+    {
+        config(['services.salla.demo_merchant_id' => self::MERCHANT]);
+        $this->fakeSalla();
+        $store = $this->install();
+        $this->subscribe($store);
+        $this->widget($store)->update(['is_enabled' => false]);
+
+        $this->get('/salla/demo')->assertNotFound();
+    }
+
+    public function test_the_demo_is_hidden_once_the_store_subscription_ends(): void
+    {
+        config(['services.salla.demo_merchant_id' => self::MERCHANT]);
+        $this->fakeSalla();
+        $store = $this->install();
+        $this->subscribe($store, now()->subDay());
+
+        $this->get('/salla/demo')->assertNotFound();
+        $this->get('/salla')->assertOk()->assertViewHas('page', fn ($page) => $page['props']['demoUrl'] === null);
     }
 }

@@ -91,6 +91,7 @@ Route::get('/meta-verification-requests/{metaVerificationRequest}/documents/{doc
     ->name('meta-verification-requests.download-document');
 Route::match(['get', 'post'], '/product', [App\Http\Controllers\FrontendController::class, 'product']);
 Route::match(['get', 'post'], '/api-documentation', [App\Http\Controllers\FrontendController::class, 'apiDocumentation']);
+Route::get('/salla/demo', App\Http\Controllers\SallaDemoController::class)->name('salla.demo');
 Route::match(['get', 'post'], '/salla', [App\Http\Controllers\FrontendController::class, 'salla'])->name('salla.landing');
 Route::get('/developers/{page?}', [App\Http\Controllers\DeveloperDocsController::class, 'show'])->where('page', '[a-z-]+')->name('developers.docs');
 Route::match(['get', 'post'], '/faqs', [App\Http\Controllers\FrontendController::class, 'faqs']);

@@ -57,6 +57,9 @@ return [
         'app_store_url' => env('SALLA_APP_STORE_URL', ''),
         // Until Salla approves the listing, /salla says "coming soon" instead of "install".
         'listed' => (bool) env('SALLA_APP_LISTED', false),
+        // The Salla test store whose real products and assistant power the live demo on /salla.
+        'demo_merchant_id' => env('SALLA_DEMO_MERCHANT_ID'),
+        'demo_domains' => ['botzo.sa', 'botzo.net'],
         'introspect_url' => env('SALLA_INTROSPECT_URL', 'https://api.salla.dev/exchange-authority/v1/introspect'),
     ],
 ];

@@ -18,7 +18,7 @@ class SallaWidgetProvisioner
 
         $this->ensureAssistant($organization, (string) $store->store_name);
 
-        $domain = WebWidget::normalizeDomain((string) $store->store_domain);
+        $domains = $this->domains($store);
         $widget = WebWidget::query()->where('organization_id', $organization->id)->first();
 
         if (! $widget) {
@@ -26,17 +26,34 @@ class SallaWidgetProvisioner
                 'organization_id' => $organization->id,
                 'public_key' => WebWidget::generatePublicKey(),
                 'is_enabled' => true,
-                'allowed_domains' => $domain ? [$domain] : [],
+                'allowed_domains' => $domains,
                 'created_by' => $organization->created_by,
                 'settings' => ['theme' => 'store'],
             ]);
         }
 
-        if ($domain && $widget->allowed_domains !== [$domain]) {
-            $widget->update(['allowed_domains' => [$domain]]);
+        if ($domains !== [] && $widget->allowed_domains !== $domains) {
+            $widget->update(['allowed_domains' => $domains]);
         }
 
         return $widget;
+    }
+
+    /**
+     * The store's own domain. The demo store also answers on Botzo's site, where /salla/demo
+     * shows it to merchants.
+     */
+    private function domains(SallaStore $store): array
+    {
+        $domains = [WebWidget::normalizeDomain((string) $store->store_domain)];
+
+        if (SallaDemoStore::is($store)) {
+            foreach ((array) config('services.salla.demo_domains', []) as $domain) {
+                $domains[] = WebWidget::normalizeDomain((string) $domain);
+            }
+        }
+
+        return array_values(array_unique(array_filter($domains)));
     }
 
     /** Replies always use Botzo's key: Salla plans do not allow a store's own. */

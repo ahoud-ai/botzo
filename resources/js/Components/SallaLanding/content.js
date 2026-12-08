@@ -14,7 +14,12 @@ export const CONTENT = {
         install: 'ثبّت من متجر سلة',
         seeFeatures: 'شوف المزايا',
         chips: ['تجربة مجانية 7 أيام', 'تثبيت بضغطة', 'الدفع عن طريق سلة'],
-        demoLabel: 'أمثلة من المحادثة',
+        demoLabel: 'جرّب موتشي',
+        demoTitle: 'جرّبه بنفسك على متجر حقيقي',
+        demoLead: 'هذا متجر تجريبي على سلة بمنتجاته وصوره الحقيقية، وموتشي اللي فيه هو نفسه اللي بيشتغل في متجرك. اكتب له أي سؤال، أو اختر واحد من هنا:',
+        prompts: ['أبي فستان بأقل من 150 ريال', 'وش عندكم تنانير؟', 'كم يوصل الطلب للرياض؟', 'وش سياسة الاسترجاع؟'],
+        demoNote: 'الردود حقيقية من موتشي، والسلة والدفع للعرض فقط.',
+        demoFrame: 'متجر تجريبي على سلة مع موتشي',
         pause: 'إيقاف مؤقت',
         play: 'تشغيل',
         scenes: [
@@ -100,7 +105,12 @@ export const CONTENT = {
         install: 'Install from Salla',
         seeFeatures: 'See the features',
         chips: ['7-day free trial', 'One-click install', 'Billed through Salla'],
-        demoLabel: 'Conversation examples',
+        demoLabel: 'Try Mochi',
+        demoTitle: 'Try it yourself on a real store',
+        demoLead: 'This is a demo store on Salla with its real products and photos, and the Mochi in it is the same one that works in your store. Ask it anything, or pick a question:',
+        prompts: ['I want a dress under 150 riyals', 'What skirts do you have?', 'How long is delivery to Riyadh?', 'What is your return policy?'],
+        demoNote: 'The replies come from the real Mochi. The cart and payment are for display only.',
+        demoFrame: 'A demo store on Salla with Mochi',
         pause: 'Pause',
         play: 'Play',
         scenes: [
@@ -175,35 +185,7 @@ export const CONTENT = {
     },
 };
 
-// The scripted conversations the demo plays. Each step: [type, ...data].
-export const SCENES = {
-    ar: {
-        title: 'موتشي', online: 'متصل الآن', paused: 'موتشي متوقف مؤقتاً', ph: 'اكتب رسالتك…',
-        panelTitle: 'لوحة بوتزو · محادثة مع سارة', panelPh: 'اكتب ردك…',
-        sar: 'ر.س', off: 'خصم', you: 'أنت (المتجر)', customer: 'سارة',
-        products: [['عطر عود ملكي', 189, 230, '#7B4BFF', '#EFEAFF'], ['مسك الصباح', 129, null, '#18A8D8', '#E4F6FD'], ['عنبر فاخر', 159, 199, '#16A34A', '#E4F9EC']],
-        scenes: [
-            [['c', 'عندكم عطور عود؟ ابي شي ثابت'], ['m', 'أبشري! هذي أكثر عطورنا ثباتاً:'], ['products'], ['c', 'الملكي حلو، كم حجمه؟'], ['m', 'متوفر 50 مل و100 مل. أي حجم تبين؟'], ['chips', ['50 مل', '100 مل'], 1], ['added', 'انضاف عطر عود ملكي (100 مل) للسلة', 'إتمام الطلب']],
-            [['c', 'كم ياخذ التوصيل للرياض؟ وفيه دفع عند الاستلام؟'], ['m', 'يوصلك خلال 2 إلى 3 أيام عمل، والدفع عند الاستلام متاح.'], ['c', 'وإذا ما عجبني أقدر أرجعه؟'], ['m', 'أكيد، تقدرين ترجعينه خلال 7 أيام من الاستلام إذا كان بحالته الأصلية.'], ['c', 'تمام، فيه عروض الحين؟'], ['m', 'فيه خصم 15% على العطور هالأسبوع، يطبق تلقائياً بالسلة.']],
-            [['c', 'وين طلبي؟ صار لي يومين'], ['m', 'أبشري، عطيني رقم الطلب ورقم جوالك عشان أتأكد.'], ['c', '48213 · 0551234567'], ['track', 'طلب 48213', 'تم الشحن', ['استلام', 'تجهيز', 'شحن', 'توصيل'], 3], ['m', 'طلبك مع شركة الشحن ويوصلك بكرة إن شاء الله.']],
-            [['c', 'ابي أعدل عنوان التوصيل لو سمحت'], ['m', 'أبشري، بخلي فريق المتجر يتواصل معك هنا.'], ['panel'], ['you', 'هلا سارة، أرسلي العنوان الجديد ونعدّله لك الحين.'], ['note', 'رديت بنفسك، فموتشي توقف في هذي المحادثة'], ['c', 'حي الملقا، شارع أنس بن مالك'], ['you', 'تم التعديل، شكراً لك!'], ['resume', 'استئناف موتشي']],
-        ],
-    },
-    en: {
-        title: 'Mochi', online: 'Online now', paused: 'Mochi is paused', ph: 'Type a message…',
-        panelTitle: 'Botzo panel · chat with Sara', panelPh: 'Write your reply…',
-        sar: 'SAR', off: 'off', you: 'You (store)', customer: 'Sara',
-        products: [['Royal Oud', 189, 230, '#7B4BFF', '#EFEAFF'], ['Morning Musk', 129, null, '#18A8D8', '#E4F6FD'], ['Fine Amber', 159, 199, '#16A34A', '#E4F9EC']],
-        scenes: [
-            [['c', 'Do you have oud perfumes? Something long-lasting'], ['m', 'Of course! These last the longest:'], ['products'], ['c', 'The Royal one looks nice, what sizes?'], ['m', 'It comes in 50 ml and 100 ml. Which one?'], ['chips', ['50 ml', '100 ml'], 1], ['added', 'Royal Oud (100 ml) added to your cart', 'Checkout']],
-            [['c', 'How long is delivery to Riyadh? Cash on delivery?'], ['m', 'It arrives in 2 to 3 working days, and cash on delivery is available.'], ['c', 'And if I don\'t like it, can I return it?'], ['m', 'Sure, you can return it within 7 days of delivery if it\'s in its original state.'], ['c', 'Great. Any offers right now?'], ['m', '15% off perfumes this week, applied automatically in the cart.']],
-            [['c', 'Where is my order? It\'s been two days'], ['m', 'Sure, send me the order number and your phone number to check.'], ['c', '48213 · 0551234567'], ['track', 'Order 48213', 'Shipped', ['Received', 'Prepared', 'Shipped', 'Delivered'], 3], ['m', 'It\'s with the courier and should reach you tomorrow.']],
-            [['c', 'I\'d like to change my delivery address please'], ['m', 'Sure, I\'ll ask the store team to reply to you here.'], ['panel'], ['you', 'Hi Sara, send the new address and we\'ll update it now.'], ['note', 'You replied, so Mochi paused in this chat'], ['c', 'Al Malqa district, Anas Ibn Malik St.'], ['you', 'Done, thank you!'], ['resume', 'Resume Mochi']],
-        ],
-    },
-};
-
-// The panel mock cycles through Salla's languages and themes, as the real panel follows them.
+// The panel mock, in both of Salla's languages.
 export const PANEL = {
     ar: { tabs: ['نظرة عامة', 'المحادثات', 'التخصيص'], on: 'موتشي شغال', sub: 'يرد على عملاء متجرك الحين', left: 'الردود المتبقية', of: '3,200 من 5,000', today: 'محادثات اليوم', sales: 'أضيف للسلة', recent: 'آخر المحادثات', convs: [['سارة', 'تم التعديل، شكراً لك!', 'الآن'], ['عبدالله', 'كم سعر المسك؟', '5 د'], ['نورة', 'وين طلبي؟', '12 د']], lang: 'عربي' },
     en: { tabs: ['Overview', 'Conversations', 'Customize'], on: 'Mochi is on', sub: 'Answering your store\'s customers now', left: 'Replies left', of: '3,200 of 5,000', today: 'Chats today', sales: 'Added to cart', recent: 'Recent chats', convs: [['Sara', 'Done, thank you!', 'now'], ['Abdullah', 'How much is the musk?', '5m'], ['Noura', 'Where is my order?', '12m']], lang: 'English' },
