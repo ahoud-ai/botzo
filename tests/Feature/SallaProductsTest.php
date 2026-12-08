@@ -207,6 +207,27 @@ class SallaProductsTest extends TestCase
         $this->assertSame([], $catalog->search($this->store, 'لون')->all(), 'Part of a word in the middle is not a match.');
     }
 
+    public function test_search_understands_a_price_with_or_without_a_product(): void
+    {
+        $this->sync([
+            $this->product(1, ['taxed_price' => ['amount' => 174, 'currency' => 'SAR']]),
+            $this->product(2, ['name' => 'بلوزة', 'categories' => [], 'options' => [], 'taxed_price' => ['amount' => 59, 'currency' => 'SAR']]),
+            $this->product(3, ['name' => 'جاكيت', 'categories' => [], 'options' => [], 'taxed_price' => ['amount' => 84, 'currency' => 'SAR']]),
+            $this->product(4, ['name' => 'فستان قطن', 'taxed_price' => ['amount' => 94, 'currency' => 'SAR']]),
+            $this->product(5, ['name' => 'بلوزة حرير', 'categories' => [], 'options' => [], 'taxed_price' => ['amount' => 30, 'currency' => 'SAR'], 'status' => 'out', 'is_available' => false]),
+        ]);
+        $catalog = app(SallaProductCatalog::class);
+        $ids = fn (string $text) => $catalog->search($this->store, $text)->pluck('salla_product_id')->all();
+
+        $this->assertSame([2, 3, 4], $ids('أبي شي بأقل من 100 ريال'), 'No product named: the cheapest within the price.');
+        $this->assertSame([2, 3, 4], $ids('أبي شي حلو تحت ١٠٠'), 'A word that names no product does not hide them.');
+        $this->assertSame([4], $ids('فستان بأقل من 150'));
+        $this->assertSame([1], $ids('فستان فوق 100'));
+        $this->assertSame([3, 4], $ids('بين 80 و100'));
+        $this->assertSame([2, 3], $ids('anything under 90 SAR'));
+        $this->assertSame([], $ids('جاكيت بأقل من 50'), 'Nothing at that price: no results.');
+    }
+
     public function test_products_of_another_store_never_appear(): void
     {
         $this->sync([$this->product(1)]);
