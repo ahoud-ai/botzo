@@ -4,8 +4,8 @@
  */
 import { embedded } from '@salla.sa/embedded-sdk';
 
-const AR = document.documentElement.lang !== 'en';
-const TEXT = AR ? {
+// Salla's language and theme arrive with init(); until then the page uses the ones in its link.
+const TEXTS = { ar: {
     title: 'لوحة موتشي',
     running: 'موتشي يعمل في متجرك',
     runningHint: 'يرد على زوار متجرك الآن.',
@@ -84,7 +84,7 @@ const TEXT = AR ? {
     goOn: 'شغّله',
     tryStore: 'افتح متجري',
     help: 'تحتاج مساعدة؟ راسلنا على',
-} : {
+}, en: {
     title: 'Mochi panel',
     running: 'Mochi is running in your store',
     runningHint: 'It is answering your visitors now.',
@@ -163,11 +163,13 @@ const TEXT = AR ? {
     goOn: 'Turn on',
     tryStore: 'Open my store',
     help: 'Need help? Write to us at',
-};
+} };
 
 const API = '/api/salla/panel';
 const root = document.getElementById('panel');
-const LOCALE = AR ? 'ar-SA' : 'en-US';
+let AR = document.documentElement.lang !== 'en';
+let TEXT = AR ? TEXTS.ar : TEXTS.en;
+let LOCALE = AR ? 'ar-SA' : 'en-US';
 let panelToken = null;
 
 function el(tag, attrs, children) {
@@ -263,7 +265,7 @@ function field(id, label, control, hint) {
 }
 
 function textArea(id, value, max, placeholder) {
-    const input = el('textarea', { id, rows: '5', maxlength: String(max), placeholder, 'aria-describedby': `${id}-hint` });
+    const input = el('textarea', { id, dir: 'auto', rows: '5', maxlength: String(max), placeholder, 'aria-describedby': `${id}-hint` });
     input.value = value;
     return input;
 }
@@ -312,7 +314,7 @@ function lookTab() {
         el('option', { value: 'right', text: TEXT.right }),
     ]);
     position.value = settings.position;
-    const name = el('input', { id: 'name', type: 'text', maxlength: '40', placeholder: TEXT.namePlaceholder });
+    const name = el('input', { id: 'name', type: 'text', dir: 'auto', maxlength: '40', placeholder: TEXT.namePlaceholder });
     name.value = settings.assistant_name;
     const welcome = textArea('welcome', settings.welcome_text, 300, TEXT.welcomePlaceholder);
     welcome.rows = 3;
@@ -441,10 +443,10 @@ function chatRow(item) {
         },
     }, [
         el('span', { class: 'chat-top' }, [
-            el('strong', { text: visitorName(item.name) }),
+            el('strong', {}, [el('bdi', { text: visitorName(item.name) })]),
             el('time', { datetime: item.at || '', text: item.at ? date(item.at, true) : '' }),
         ]),
-        el('span', { class: 'chat-last', text: item.last_message }),
+        el('span', { class: 'chat-last' }, [el('bdi', { text: item.last_message })]),
         item.needs_team ? el('span', { class: 'chat-new', text: TEXT.needsTeam }) : null,
     ]);
 }
@@ -452,7 +454,7 @@ function chatRow(item) {
 function threadView() {
     const open = chats.open;
     const who = { visitor: TEXT.fromVisitor, assistant: TEXT.fromAssistant, team: TEXT.fromTeam };
-    const input = el('textarea', { id: 'reply', rows: '2', maxlength: '1000', placeholder: TEXT.replyPlaceholder, 'aria-describedby': 'reply-note' });
+    const input = el('textarea', { id: 'reply', dir: 'auto', rows: '2', maxlength: '1000', placeholder: TEXT.replyPlaceholder, 'aria-describedby': 'reply-note' });
     input.value = chats.draft;
     const button = el('button', { type: 'submit', class: 'primary', text: TEXT.send });
 
@@ -462,7 +464,7 @@ function threadView() {
                 chats.open = null;
                 drawChats();
             } }),
-            el('h2', { text: visitorName(open.name) }),
+            el('h2', {}, [el('bdi', { text: visitorName(open.name) })]),
         ]),
         open.assistant_paused ? el('div', { class: 'paused' }, [
             el('p', { text: TEXT.paused }),
@@ -473,7 +475,7 @@ function threadView() {
         ]) : null,
         el('div', { class: 'thread', tabindex: '0' }, open.messages.map((message) => el('div', { class: `bubble from-${message.from}` }, [
             el('span', { class: 'bubble-who', text: `${who[message.from]} · ${date(message.at, true)}` }),
-            el('p', { text: message.text }),
+            el('p', { dir: 'auto', text: message.text }),
             message.products ? el('span', { class: 'bubble-who', text: TEXT.showedProducts(number(message.products)) }) : null,
         ]))),
         el('form', { class: 'reply', onsubmit: async (event) => {
@@ -606,7 +608,7 @@ function draw() {
 
     root.replaceChildren(
         el('header', { class: 'top' }, [
-            el('h1', { text: data.store_name || TEXT.title }),
+            el('h1', {}, [el('bdi', { text: data.store_name || TEXT.title })]),
             plan ? el('p', { text: `${TEXT.plan}: ${plan}${data.subscription.valid_until ? ` · ${TEXT.until} ${date(data.subscription.valid_until)}` : ''}` }) : null,
         ]),
         nav(),
@@ -623,8 +625,8 @@ function renderFailure() {
 }
 
 const STYLE = `
-:root{--bg:#F6F7F8;--surface:#fff;--text:#111827;--muted:#4B5563;--line:#E5E7EB;--on:#15803D;--off:#B42318;--fill:#0F7B45;--track:#E5E7EB}
-[data-theme=dark]{--bg:#111827;--surface:#1F2937;--text:#F9FAFB;--muted:#D1D5DB;--line:#374151;--on:#4ADE80;--off:#FCA5A5;--fill:#4ADE80;--track:#374151}
+:root{color-scheme:light;--bg:#F6F7F8;--surface:#fff;--text:#111827;--muted:#4B5563;--line:#E5E7EB;--on:#15803D;--off:#B42318;--fill:#0F7B45;--track:#E5E7EB}
+[data-theme=dark]{color-scheme:dark;--bg:#111827;--surface:#1F2937;--text:#F9FAFB;--muted:#D1D5DB;--line:#374151;--on:#4ADE80;--off:#FCA5A5;--fill:#4ADE80;--track:#374151}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "IBM Plex Sans Arabic",-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
 main{max-width:960px;margin:0 auto;padding:24px 16px;display:flex;flex-direction:column;gap:16px}
@@ -726,12 +728,31 @@ textarea{resize:vertical}
 }
 `;
 
+function setTheme(theme) {
+    document.documentElement.dataset.theme = theme === 'dark' ? 'dark' : 'light';
+}
+
+/** The panel speaks Salla's language and wears its theme, whatever the link said. */
+function followSalla(layout) {
+    if (!layout) {
+        return;
+    }
+    setTheme(layout.theme);
+    AR = !String(layout.locale || (layout.dir === 'ltr' ? 'en' : 'ar')).toLowerCase().startsWith('en');
+    TEXT = AR ? TEXTS.ar : TEXTS.en;
+    LOCALE = AR ? 'ar-SA' : 'en-US';
+    document.documentElement.lang = AR ? 'ar' : 'en';
+    document.documentElement.dir = AR ? 'rtl' : 'ltr';
+}
+
 async function start() {
     document.head.appendChild(el('style', { text: STYLE }));
     root.replaceChildren(el('p', { role: 'status', text: TEXT.loading }));
 
     try {
-        await embedded.init();
+        const { layout } = await embedded.init();
+        followSalla(layout);
+        embedded.onThemeChange(setTheme);
         const session = await api('/session', { method: 'POST', body: JSON.stringify({ token: embedded.auth.getToken() }) });
         panelToken = session.token;
         [state.overview, state.settings] = await Promise.all([api('/overview'), api('/settings')]);
