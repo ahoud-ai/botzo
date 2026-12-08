@@ -109,6 +109,11 @@ class AssistantConversationService
     }
 
     /** The conversation as the app sees it: "user", "assistant" or "agent" messages after $afterId. */
+    public function contactFor(WebWidgetSession $session): Contact
+    {
+        return $this->widgets->contactFor($session);
+    }
+
     public function messages(WebWidgetSession $session, ?int $afterId = null): array
     {
         return array_map(fn (array $message) => [

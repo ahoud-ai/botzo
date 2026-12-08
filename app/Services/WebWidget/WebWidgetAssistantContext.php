@@ -5,6 +5,7 @@ namespace App\Services\WebWidget;
 use App\Models\Contact;
 use App\Models\Setting;
 use App\Models\SubscriptionPlan;
+use App\Services\Catalog\CatalogAssistant;
 use App\Services\DemoRequests\DemoRequestService;
 use App\Services\Salla\SallaShoppingAssistant;
 use App\Models\WebWidget;
@@ -20,6 +21,9 @@ class WebWidgetAssistantContext
 {
     private const PAGE_TTL_MINUTES = 60;
 
+    /** A conversation about one listing can run for a day; a new context replaces it sooner. */
+    private const SUBJECT_TTL_HOURS = 24;
+
     private const MARKER = '/\[\[\s*(GO|CARD)\s*:\s*([A-Za-z0-9_-]{1,20})\s*\]\]/u';
 
     private const PRODUCT_MARKER = '/\[\[\s*PRODUCT\s*:\s*([0-9]{1,20})\s*\]\]/iu';
@@ -30,6 +34,23 @@ class WebWidgetAssistantContext
             'url' => mb_substr(trim((string) $url), 0, 500),
             'title' => mb_substr(trim((string) $title), 0, 120),
         ], now()->addMinutes(self::PAGE_TTL_MINUTES));
+    }
+
+    /**
+     * Keeps what the visitor is looking at (see ConversationSubject); null forgets it.
+     */
+    public function rememberSubject(Contact $contact, ?array $subject): void
+    {
+        $subject === null
+            ? Cache::forget($this->subjectKey($contact))
+            : Cache::put($this->subjectKey($contact), $subject, now()->addHours(self::SUBJECT_TTL_HOURS));
+    }
+
+    public function subject(Contact $contact): ?array
+    {
+        $subject = Cache::get($this->subjectKey($contact));
+
+        return is_array($subject) ? $subject : null;
     }
 
     /**
@@ -52,6 +73,13 @@ class WebWidgetAssistantContext
         if (! empty($page['url'])) {
             $lines[] = sprintf('The visitor is now on the page "%s" (%s).', $page['title'] ?: $page['url'], $page['url']);
         }
+
+        $subject = $this->subject($contact);
+        if ($subject) {
+            array_push($lines, ...ConversationSubject::instructions($subject));
+        }
+
+        array_push($lines, ...app(CatalogAssistant::class)->instructions($contact, $subject));
 
         $pages = WebWidgetPages::forWidget($settings);
         if ($pages !== []) {
@@ -192,5 +220,10 @@ class WebWidgetAssistantContext
     private function pageKey(Contact $contact): string
     {
         return 'web-widget:page:'.$contact->id;
+    }
+
+    private function subjectKey(Contact $contact): string
+    {
+        return 'web-widget:subject:'.$contact->id;
     }
 }

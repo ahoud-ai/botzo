@@ -17,6 +17,7 @@ Route::middleware([DeveloperApiTiming::class, AuthenticateBearerToken::class, 't
     require base_path('routes/api/canned-replies.php');
     require base_path('routes/api/templates.php');
     require base_path('routes/api/verification.php');
+    require base_path('routes/api/catalog.php');
 });
 
 Route::middleware([DeveloperApiTiming::class, AuthenticateBearerToken::class, 'throttle:assistant-api'])->group(function () {

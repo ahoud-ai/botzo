@@ -35,7 +35,7 @@ class OrganizationApiKey extends Model {
 
     /**
      * Whether this key may call the requested endpoint: "send" keys only send messages and
-     * check their status, "read" keys only read, "assistant" and "public" keys only talk to Mochi,
+     * check their status, "read" keys only read, "assistant" keys only talk to Mochi and keep its catalog and documents, "public" keys only talk to Mochi,
      * "full" keys (every key made before scopes) do everything.
      */
     public function allows(Request $request): bool
@@ -43,7 +43,7 @@ class OrganizationApiKey extends Model {
         return match ($this->scope ?: self::SCOPE_FULL) {
             self::SCOPE_SEND => $request->is('api/send', 'api/send/*', 'api/messages/*', 'api/templates', 'api/verify'),
             self::SCOPE_READ => $request->isMethodSafe() && ! $request->is('api/v1/assistant/*'),
-            self::SCOPE_ASSISTANT => $request->is('api/v1/assistant/*', 'api/verify'),
+            self::SCOPE_ASSISTANT => $request->is('api/v1/assistant/*', 'api/v1/catalog/*', 'api/v1/knowledge/*', 'api/verify'),
             self::SCOPE_PUBLIC => $request->is('api/v1/assistant/*'),
             default => true,
         };

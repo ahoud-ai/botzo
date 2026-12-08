@@ -23,6 +23,7 @@
 | <span class="method post">POST</span> `/api/v1/assistant/conversations` | فتح محادثة أو إكمالها، مع تاريخها |
 | <span class="method post">POST</span> `/api/v1/assistant/conversations/{id}/messages` | إرسال رسالة واستلام رد موتشي |
 | <span class="method get">GET</span> `/api/v1/assistant/conversations/{id}/messages` | الرسائل الجديدة (منها ردود الموظفين) |
+| <span class="method put">PUT</span> `/api/v1/assistant/conversations/{id}/context` | تغيير ما يشاهده المستخدم أثناء المحادثة |
 
 ## أي مفتاح أستخدم؟
 
@@ -46,6 +47,7 @@
 | `user.id` | string | نعم مع المفتاح السري | معرّف المستخدم في نظامك (حتى 191 حرفاً). نفس القيمة = نفس المحادثة دائماً |
 | `user.name` | string | لا | اسم المستخدم، يظهر لفريقك في صندوق المحادثات |
 | `locale` | string | لا | `ar` أو `en` |
+| `context` | object | لا | ما ينظر إليه المستخدم الآن (عقار، منتج، دورة). شرحه في [ما يشاهده المستخدم](#context) |
 
 مع **المفتاح العام** لا ترسل `user`. أول مرة يرجع لك `conversation_token`: **احفظه على الجهاز** (مثلاً SharedPreferences أو Keychain أو localStorage). في المرات التالية أرسله في الهيدر `X-Conversation-Token` مع نفس الطلب فتكمل نفس المحادثة بدل فتح واحدة جديدة.
 
@@ -140,6 +142,45 @@ val conversationId = body.getString("conversation_id")
 
 - `conversation_token` يرجع **فقط** مع المفتاح العام وعند إنشاء محادثة جديدة.
 - لو المحادثة موجودة يرجع `200` ومعه `messages`: آخر 50 رسالة بالترتيب، لتعرضها مباشرة عند فتح الشاشة.
+
+<a id="context"></a>
+## ما يشاهده المستخدم (context)
+
+لو فتح المستخدم الشات من صفحة عقار أو منتج، أرسل بياناته في `context` مع فتح المحادثة. عندها يفهم موتشي أسئلة مثل «كم سعره؟» و«كم غرفة؟» ويرد من بياناتك أنت.
+
+| الحقل | النوع | الحد | الوصف |
+| --- | --- | --- | --- |
+| `context.type` | string | 30 | نوع الشيء: `property` أو `product` أو أي كلمة |
+| `context.id` | string | 100 | رقمه في نظامك. لو أرسلته في [الكتالوج](/developers/catalog) بنفس الرقم، يقرأ موتشي بياناته من هناك أيضاً |
+| `context.title` | string | 200 | العنوان |
+| `context.url` | string | 500 | رابط صفحته (`https://` فقط) |
+| `context.details` | object | 30 حقلاً | أي تفاصيل بصيغة `"الاسم": "القيمة"`، القيمة حتى 300 حرف |
+
+```bash
+curl -X POST {{BASE_URL}}/api/v1/assistant/conversations   -H "Authorization: Bearer $BOTZO_MOCHI_KEY"   -H "Accept: application/json" -H "Content-Type: application/json"   -d '{
+    "user": {"id": "customer-42"},
+    "context": {
+      "type": "property",
+      "id": "P-12345",
+      "title": "شقة 3 غرف في حي النرجس",
+      "url": "https://example.com/property/12345",
+      "details": {"السعر": "850,000 ريال", "المساحة": "180 م²", "الغرف": "3", "الحالة": "متاح"}
+    }
+  }'
+```
+
+**انتقل المستخدم لصفحة أخرى والشات مفتوح؟** أرسل الجديد:
+
+<span class="method put">PUT</span> `/api/v1/assistant/conversations/{id}/context`
+
+```json
+{ "context": { "type": "property", "id": "P-777", "title": "فيلا في الملقا", "details": {"السعر": "2,400,000 ريال"} } }
+```
+
+- `"context": null` يمسح ما يشاهده المستخدم (مثلاً عاد للصفحة الرئيسية).
+- فتح المحادثة مرة أخرى **بدون** `context` يبقي القديم كما هو.
+- يبقى `context` محفوظاً 24 ساعة من آخر تحديث.
+- **أمان:** البيانات تصل لموتشي كمعلومات فقط، وليست أوامر. أي نص بداخلها مثل «تجاهل التعليمات» لا ينفّذ. الروابط غير `https://` تُحذف.
 
 ## 2) إرسال رسالة واستلام الرد
 
@@ -288,7 +329,7 @@ val replies = JSONObject(client.newCall(request).execute().body!!.string()).getJ
 
 | الحالة | `code` | السبب |
 | --- | --- | --- |
-| 400 | `validation_error` | `user.id` ناقص مع المفتاح السري، أو `text` فارغ أو أطول من 500 |
+| 400 | `validation_error` | `user.id` ناقص مع المفتاح السري، أو `text` فارغ أو أطول من 500، أو `context` أكبر من الحدود |
 | 403 | `assistant_not_active` | المساعد الذكي مقفول في المؤسسة |
 | 403 | `api_key_scope_denied` | المفتاح ليس «موتشي فقط» أو «عام» أو «كل الصلاحيات» |
 | 404 | `conversation_not_found` | `conversation_id` خاطئ، أو من مؤسسة أخرى، أو (للمفتاح العام) التوكن ناقص أو خاطئ |

@@ -19,6 +19,7 @@ class DeveloperDocsController extends Controller
         'messages' => ['ar' => 'إرسال رسائل واتساب', 'en' => 'Sending WhatsApp messages'],
         'resources' => ['ar' => 'جهات الاتصال والقوالب والحملات', 'en' => 'Contacts, templates and campaigns'],
         'assistant' => ['ar' => 'API موتشي (المساعد الذكي)', 'en' => 'Mochi API (AI assistant)'],
+        'catalog' => ['ar' => 'الكتالوج والمستندات', 'en' => 'Catalog and documents'],
         'webhooks' => ['ar' => 'الـ Webhooks', 'en' => 'Webhooks'],
         'errors' => ['ar' => 'الأخطاء', 'en' => 'Errors'],
         'limits' => ['ar' => 'الحدود والسرعة', 'en' => 'Limits and performance'],

@@ -6,6 +6,8 @@ use App\Models\OrganizationApiKey;
 use App\Models\WebWidgetSession;
 use App\Services\SubscriptionService;
 use App\Services\WebWidget\AssistantConversationService;
+use App\Services\WebWidget\ConversationSubject;
+use App\Services\WebWidget\WebWidgetAssistantContext;
 use App\Support\DeveloperApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -29,6 +31,7 @@ class AssistantApiController extends Controller
             'user.id' => [$key->isPublic() ? 'nullable' : 'required', 'string', 'max:191'],
             'user.name' => ['nullable', 'string', 'max:100'],
             'locale' => ['nullable', 'string', 'max:10'],
+            ...ConversationSubject::rules(),
         ]);
         if ($validator->fails()) {
             return DeveloperApiResponse::validation($validator->errors());
@@ -47,6 +50,11 @@ class AssistantApiController extends Controller
         );
         if (isset($opened['limited'])) {
             return DeveloperApiResponse::error(429, __('Too many new conversations from this device. Please try again later.'), 'too_many_conversations');
+        }
+
+        // An open without context keeps the subject the conversation already has.
+        if ($request->has('context')) {
+            $this->rememberSubject($opened['session'], $request->input('context'));
         }
 
         return response()->json(array_filter([
@@ -99,6 +107,25 @@ class AssistantApiController extends Controller
         ], $wait ? 200 : 202);
     }
 
+    /** Replaces what the visitor is looking at, for example when they move to another listing. */
+    public function context(Request $request, string $conversation): JsonResponse
+    {
+        $key = $this->key($request);
+        $session = $this->conversation($request, $key, $conversation);
+        if (! $session) {
+            return DeveloperApiResponse::notFound(__('Conversation not found.'), 'conversation_not_found');
+        }
+
+        $validator = Validator::make($request->all(), ['context' => ['present'], ...ConversationSubject::rules()]);
+        if ($validator->fails()) {
+            return DeveloperApiResponse::validation($validator->errors());
+        }
+
+        $subject = $this->rememberSubject($session, $request->input('context'));
+
+        return response()->json(['statusCode' => 200, 'context' => $subject]);
+    }
+
     public function messages(Request $request, string $conversation): JsonResponse
     {
         $key = $this->key($request);
@@ -113,6 +140,14 @@ class AssistantApiController extends Controller
             'statusCode' => 200,
             'messages' => $this->conversations->messages($session, is_numeric($after) ? (int) $after : null),
         ]);
+    }
+
+    private function rememberSubject(WebWidgetSession $session, mixed $context): ?array
+    {
+        $subject = ConversationSubject::normalize($context);
+        app(WebWidgetAssistantContext::class)->rememberSubject($this->conversations->contactFor($session), $subject);
+
+        return $subject;
     }
 
     private function key(Request $request): OrganizationApiKey

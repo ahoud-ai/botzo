@@ -8,4 +8,5 @@ Route::prefix('v1/assistant')->group(function () {
     Route::post('/conversations', [AssistantApiController::class, 'open']);
     Route::post('/conversations/{conversation}/messages', [AssistantApiController::class, 'send']);
     Route::get('/conversations/{conversation}/messages', [AssistantApiController::class, 'messages']);
+    Route::put('/conversations/{conversation}/context', [AssistantApiController::class, 'context']);
 });

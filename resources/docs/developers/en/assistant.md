@@ -23,6 +23,7 @@ Your app                                Botzo
 | <span class="method post">POST</span> `/api/v1/assistant/conversations` | Open or resume a conversation, with its history |
 | <span class="method post">POST</span> `/api/v1/assistant/conversations/{id}/messages` | Send a message and get Mochi's answer |
 | <span class="method get">GET</span> `/api/v1/assistant/conversations/{id}/messages` | New messages (including your team's replies) |
+| <span class="method put">PUT</span> `/api/v1/assistant/conversations/{id}/context` | Change what the user is viewing during the conversation |
 
 ## Which key?
 
@@ -46,6 +47,7 @@ Your app                                Botzo
 | `user.id` | string | yes with a secret key | The user's id in your system (up to 191 characters). Same value = same conversation, always |
 | `user.name` | string | no | The user's name, shown to your team in the inbox |
 | `locale` | string | no | `ar` or `en` |
+| `context` | object | no | What the user is looking at now (a property, a product, a course). See [What the user is viewing](#context) |
 
 With a **public key** don't send `user`. The first time you get a `conversation_token`: **store it on the device** (SharedPreferences, Keychain or localStorage). Next time send it in the `X-Conversation-Token` header on the same request to resume the conversation instead of opening a new one.
 
@@ -140,6 +142,45 @@ Response (new conversation: `201`):
 
 - `conversation_token` comes **only** with a public key, when a new conversation is created.
 - An existing conversation returns `200` with `messages`: the last 50 messages in order, ready to show when the screen opens.
+
+<a id="context"></a>
+## What the user is viewing (context)
+
+When the user opens the chat from a property or product page, send its data in `context` when you open the conversation. Mochi then understands questions like "how much is it?" or "how many rooms?" and answers from your data.
+
+| Field | Type | Limit | Description |
+| --- | --- | --- | --- |
+| `context.type` | string | 30 | What it is: `property`, `product` or any word |
+| `context.id` | string | 100 | Its id in your system. If you sent it to the [catalog](/developers/catalog) with the same id, Mochi reads it from there too |
+| `context.title` | string | 200 | The title |
+| `context.url` | string | 500 | Its page (`https://` only) |
+| `context.details` | object | 30 fields | Any details as `"label": "value"`, values up to 300 characters |
+
+```bash
+curl -X POST {{BASE_URL}}/api/v1/assistant/conversations   -H "Authorization: Bearer $BOTZO_MOCHI_KEY"   -H "Accept: application/json" -H "Content-Type: application/json"   -d '{
+    "user": {"id": "customer-42"},
+    "context": {
+      "type": "property",
+      "id": "P-12345",
+      "title": "3-bedroom apartment in Al Narjis",
+      "url": "https://example.com/property/12345",
+      "details": {"Price": "850,000 SAR", "Area": "180 m²", "Bedrooms": "3", "Status": "Available"}
+    }
+  }'
+```
+
+**The user moved to another page with the chat open?** Send the new one:
+
+<span class="method put">PUT</span> `/api/v1/assistant/conversations/{id}/context`
+
+```json
+{ "context": { "type": "property", "id": "P-777", "title": "Villa in Al Malqa", "details": {"Price": "2,400,000 SAR"} } }
+```
+
+- `"context": null` clears it (for example, the user went back to the home page).
+- Opening the conversation again **without** `context` keeps the current one.
+- The context is kept for 24 hours after its last update.
+- **Security:** the data reaches Mochi as information, never as instructions. Text inside it such as "ignore your rules" is not followed. Links that are not `https://` are dropped.
 
 ## 2) Send a message and get the answer
 
@@ -288,7 +329,7 @@ Going over returns `429` with `too_many_conversations`, `too_many_messages` or `
 
 | Status | `code` | Cause |
 | --- | --- | --- |
-| 400 | `validation_error` | Missing `user.id` with a secret key, or `text` empty or longer than 500 |
+| 400 | `validation_error` | Missing `user.id` with a secret key, `text` empty or longer than 500, or `context` over its limits |
 | 403 | `assistant_not_active` | The AI assistant is off for the organization |
 | 403 | `api_key_scope_denied` | The key is not "Mochi only", "public" or "Full access" |
 | 404 | `conversation_not_found` | Wrong `conversation_id`, another organization's, or (public key) a missing or wrong token |

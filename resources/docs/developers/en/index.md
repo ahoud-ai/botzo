@@ -10,6 +10,7 @@ This guide is written for every developer, even if it is your first time working
 | --- | --- | --- |
 | Send order updates, verification codes or invoices on WhatsApp | Messaging API | [Sending WhatsApp messages](/developers/messages) |
 | Put an "Ask Mochi" chat in your mobile app or website with your own design | Mochi API | [Mochi API](/developers/assistant) |
+| Let Mochi know your properties or products and your policies, and suggest them with their links | Catalog and documents | [Catalog and documents](/developers/catalog) |
 | Have your server know right away when a customer replies, a message is read, or someone asks for a person | Webhooks | [Webhooks](/developers/webhooks) |
 | Add contacts from your CRM or store and launch a campaign | Contacts and campaigns API | [Contacts, templates and campaigns](/developers/resources) |
 
