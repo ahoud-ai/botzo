@@ -20,7 +20,7 @@
             </section>
 
             <!-- Sample chats, then the real Mochi -->
-            <section id="sl-try" class="sl-try" aria-labelledby="sl-try-title">
+            <section id="sl-try" ref="trySection" class="sl-try" aria-labelledby="sl-try-title">
                 <div class="sl-wrap">
                     <div class="sl-head-center">
                         <p class="sl-label">{{ t.demoLabel }}</p>
@@ -31,16 +31,17 @@
                     <div class="sl-samples">
                         <!-- Order tracking -->
                         <article class="sl-sample">
-                            <div class="sl-chat" aria-hidden="true">
-                                <div class="sl-say me"><span class="who">{{ initial }}</span><p>{{ s.track.ask }}</p></div>
-                                <div class="sl-say bot"><span class="who bot" v-html="MOCHI_SVG"></span><p>{{ s.track.reply }}</p></div>
-                                <div class="sl-mini">
+                            <div class="sl-chat" :class="{ 'is-out': play.track.out }" aria-hidden="true">
+                                <div v-if="play.track.step >= 1" class="sl-say me"><span class="who">{{ initial }}</span><p>{{ s.track.ask }}</p></div>
+                                <div v-if="play.track.step >= 2" class="sl-say bot"><span class="who bot" v-html="MOCHI_SVG"></span><p>{{ s.track.reply }}</p></div>
+                                <div v-if="play.track.step >= 3" class="sl-mini">
                                     <label>{{ s.track.orderLabel }}<span dir="ltr">78432</span></label>
                                     <label>{{ s.track.phoneLabel }}<span dir="ltr">05X XXX 4821</span></label>
-                                    <b class="sl-mini-btn">{{ s.track.check }}</b>
+                                    <b class="sl-mini-btn" :class="{ 'is-press': play.track.press }">{{ s.track.check }}</b>
                                 </div>
-                                <div class="sl-say bot"><span class="who bot" v-html="MOCHI_SVG"></span><p><em class="sl-tag">{{ s.track.statusTag }}</em>{{ s.track.status }}</p></div>
-                                <div class="sl-input"><span>{{ t.typing }}</span><i v-html="icon('send', 14)"></i></div>
+                                <div v-if="play.track.step >= 4" class="sl-say bot"><span class="who bot" v-html="MOCHI_SVG"></span><p><em class="sl-tag">{{ s.track.statusTag }}</em>{{ s.track.status }}</p></div>
+                                <div v-if="play.track.dots" class="sl-say bot"><span class="who bot" v-html="MOCHI_SVG"></span><p class="sl-dots"><i></i><i></i><i></i></p></div>
+                                <div class="sl-input"><span :class="{ draft: play.track.draft }">{{ play.track.draft || t.typing }}</span><i v-html="icon('send', 14)"></i></div>
                             </div>
                             <h3>{{ s.track.title }}</h3>
                             <p>{{ s.track.text }}</p>
@@ -48,10 +49,10 @@
 
                         <!-- Product suggestions -->
                         <article class="sl-sample">
-                            <div class="sl-chat" aria-hidden="true">
-                                <div class="sl-say me"><span class="who">{{ initial }}</span><p>{{ s.suggest.ask }}</p></div>
-                                <div class="sl-say bot"><span class="who bot" v-html="MOCHI_SVG"></span><p>{{ s.suggest.reply }}</p></div>
-                                <div v-if="samples.length" class="sl-products">
+                            <div class="sl-chat" :class="{ 'is-out': play.suggest.out }" aria-hidden="true">
+                                <div v-if="play.suggest.step >= 1" class="sl-say me"><span class="who">{{ initial }}</span><p>{{ s.suggest.ask }}</p></div>
+                                <div v-if="play.suggest.step >= 2" class="sl-say bot"><span class="who bot" v-html="MOCHI_SVG"></span><p>{{ s.suggest.reply }}</p></div>
+                                <div v-if="samples.length && play.suggest.step >= 3" class="sl-products">
                                     <div v-for="product in samples" :key="product.name + product.price" class="sl-product">
                                         <img :src="product.image" alt="" loading="lazy" width="120" height="150">
                                         <strong>{{ product.name }}</strong>
@@ -59,7 +60,8 @@
                                         <b class="sl-mini-btn">{{ s.suggest.add }}</b>
                                     </div>
                                 </div>
-                                <div class="sl-input"><span>{{ t.typing }}</span><i v-html="icon('send', 14)"></i></div>
+                                <div v-if="play.suggest.dots" class="sl-say bot"><span class="who bot" v-html="MOCHI_SVG"></span><p class="sl-dots"><i></i><i></i><i></i></p></div>
+                                <div class="sl-input"><span :class="{ draft: play.suggest.draft }">{{ play.suggest.draft || t.typing }}</span><i v-html="icon('send', 14)"></i></div>
                             </div>
                             <h3>{{ s.suggest.title }}</h3>
                             <p>{{ s.suggest.text }}</p>
@@ -67,11 +69,12 @@
 
                         <!-- Store information -->
                         <article class="sl-sample">
-                            <div class="sl-chat" aria-hidden="true">
-                                <div class="sl-say me"><span class="who">{{ initial }}</span><p>{{ s.info.ask }}</p></div>
-                                <div class="sl-say bot"><span class="who bot" v-html="MOCHI_SVG"></span><p>{{ s.info.reply }}</p></div>
-                                <div class="sl-say bot cont"><span class="who bot"></span><p>{{ s.info.reply2 }}</p></div>
-                                <div class="sl-input"><span>{{ t.typing }}</span><i v-html="icon('send', 14)"></i></div>
+                            <div class="sl-chat" :class="{ 'is-out': play.info.out }" aria-hidden="true">
+                                <div v-if="play.info.step >= 1" class="sl-say me"><span class="who">{{ initial }}</span><p>{{ s.info.ask }}</p></div>
+                                <div v-if="play.info.step >= 2" class="sl-say bot"><span class="who bot" v-html="MOCHI_SVG"></span><p>{{ s.info.reply }}</p></div>
+                                <div v-if="play.info.step >= 3" class="sl-say bot cont"><span class="who bot"></span><p>{{ s.info.reply2 }}</p></div>
+                                <div v-if="play.info.dots" class="sl-say bot"><span class="who bot" v-html="MOCHI_SVG"></span><p class="sl-dots"><i></i><i></i><i></i></p></div>
+                                <div class="sl-input"><span :class="{ draft: play.info.draft }">{{ play.info.draft || t.typing }}</span><i v-html="icon('send', 14)"></i></div>
                             </div>
                             <h3>{{ s.info.title }}</h3>
                             <p>{{ s.info.text }}</p>
@@ -235,7 +238,7 @@
 </template>
 
 <script setup>
-    import { computed, ref } from 'vue';
+    import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue';
     import { usePage } from '@inertiajs/vue3';
     import FrontendLayout from './FrontendLayout.vue';
     import { CONTENT, ICONS, MOCHI_SVG } from '@/Components/SallaLanding/content';
@@ -256,6 +259,96 @@
     const sar = computed(() => (isAr.value ? 'ر.س' : 'SAR'));
     // Two of the demo store's real products; the card shows none without a demo store.
     const samples = computed(() => (props.demoProducts || []).slice(0, 2));
+
+    // The three sample chats play like real conversations while they are on screen.
+    const FINAL = { track: 4, suggest: 3, info: 3 };
+    const fresh = () => ({ step: 0, dots: false, draft: '', press: false, out: false });
+    const play = reactive({ track: fresh(), suggest: fresh(), info: fresh() });
+    const trySection = ref(null);
+    let run = 0;
+    let observer = null;
+
+    const wait = (ms, id) => new Promise((resolve, reject) => setTimeout(() => (id === run ? resolve() : reject(new Error('stopped'))), ms));
+    const customerAsks = async (card, text, id) => {
+        for (let i = 1; i <= text.length; i++) {
+            card.draft = text.slice(0, i);
+            await wait(42, id);
+        }
+        await wait(380, id);
+        card.draft = '';
+        card.step = 1;
+    };
+    const mochiReplies = async (card, step, id, think = 1100) => {
+        await wait(450, id);
+        card.dots = true;
+        await wait(think, id);
+        card.dots = false;
+        card.step = step;
+    };
+    const scripts = {
+        track: async (card, id) => {
+            await customerAsks(card, s.value.track.ask, id);
+            await mochiReplies(card, 2, id);
+            await wait(800, id);
+            card.step = 3;
+            await wait(1400, id);
+            card.press = true;
+            await wait(300, id);
+            card.press = false;
+            await mochiReplies(card, 4, id, 1300);
+        },
+        suggest: async (card, id) => {
+            await customerAsks(card, s.value.suggest.ask, id);
+            await mochiReplies(card, 2, id, 1300);
+            await wait(500, id);
+            card.step = 3;
+        },
+        info: async (card, id) => {
+            await customerAsks(card, s.value.info.ask, id);
+            await mochiReplies(card, 2, id, 1200);
+            await mochiReplies(card, 3, id, 1200);
+        },
+    };
+    const loop = async (key, delay, id) => {
+        const card = play[key];
+        try {
+            Object.assign(card, fresh());
+            await wait(delay, id);
+            for (;;) {
+                await scripts[key](card, id);
+                await wait(4500, id);
+                card.out = true;
+                await wait(400, id);
+                Object.assign(card, fresh());
+                await wait(500, id);
+            }
+        } catch {
+            // Stopped: the section left the screen.
+        }
+    };
+    const start = () => {
+        const id = ++run;
+        loop('track', 0, id);
+        loop('suggest', 900, id);
+        loop('info', 1800, id);
+    };
+    const showAll = () => Object.keys(FINAL).forEach((key) => Object.assign(play[key], fresh(), { step: FINAL[key] }));
+
+    onMounted(() => {
+        if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+            showAll();
+            return;
+        }
+        observer = new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting) start();
+            else run++;
+        }, { threshold: 0.25 });
+        if (trySection.value) observer.observe(trySection.value);
+    });
+    onBeforeUnmount(() => {
+        run++;
+        observer?.disconnect();
+    });
 
     const period = ref('month');
     const panelLang = ref(isAr.value ? 'ar' : 'en');
@@ -340,6 +433,22 @@
 .sl-sample > p { color: var(--sl-muted); font-size: 15px; line-height: 1.8; margin: 0 10px !important; }
 .sl-chat { --c-bg: #f6f7f9; --c-bubble: #ffffff; --c-line: #e8eaed; --c-me: #eaf9f0; background: var(--c-bg); border-radius: 12px; padding: 18px 14px 14px; height: 470px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; font-size: 13.5px; line-height: 1.7; }
 .dark .sl-chat { --c-bg: #0a1019; --c-bubble: #131c2a; --c-line: #1f2a3a; --c-me: #12301f; }
+.sl-chat { transition: opacity .35s ease; }
+.sl-chat.is-out { opacity: 0; }
+.sl-chat > .sl-say, .sl-chat > .sl-mini, .sl-chat > .sl-products > .sl-product { animation: sl-pop .38s cubic-bezier(.2, .8, .2, 1) both; }
+.sl-chat > .sl-products > .sl-product:nth-child(2) { animation-delay: .14s; }
+@keyframes sl-pop { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+.sl-dots { display: flex; gap: 4px; align-items: center; min-height: 23px; }
+.sl-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--sl-muted); animation: sl-dot 1s infinite ease-in-out; }
+.sl-dots i:nth-child(2) { animation-delay: .15s; }
+.sl-dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes sl-dot { 0%, 60%, 100% { opacity: .35; transform: none; } 30% { opacity: 1; transform: translateY(-3px); } }
+.sl-input span.draft { color: var(--sl-text); }
+.sl-mini-btn { transition: transform .15s ease, opacity .15s ease; }
+.sl-mini-btn.is-press { transform: scale(.95); opacity: .8; }
+@media (prefers-reduced-motion: reduce) {
+    .sl-chat > .sl-say, .sl-chat > .sl-mini, .sl-chat > .sl-products > .sl-product, .sl-dots i { animation: none; }
+}
 .sl-say { display: flex; align-items: flex-end; gap: 8px; max-width: 92%; }
 .sl-say p { margin: 0 !important; padding: 9px 13px; border-radius: 14px; background: var(--c-bubble); border: 1px solid var(--c-line); }
 .sl-say.me { align-self: flex-start; }
