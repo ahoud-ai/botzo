@@ -54,7 +54,7 @@
                                 <div v-if="play.suggest.step >= 2" class="sl-say bot"><span class="who bot" v-html="MOCHI_SVG"></span><p>{{ s.suggest.reply }}</p></div>
                                 <div v-if="samples.length && play.suggest.step >= 3" class="sl-products">
                                     <div v-for="product in samples" :key="product.name + product.price" class="sl-product">
-                                        <img :src="product.image" alt="" loading="lazy" width="120" height="150">
+                                        <img :src="product.image" alt="" width="120" height="150">
                                         <strong>{{ product.name }}</strong>
                                         <span class="sl-price">{{ num(product.price) }} {{ sar }}<s v-if="product.regular">{{ num(product.regular) }}</s></span>
                                         <b class="sl-mini-btn">{{ s.suggest.add }}</b>
@@ -335,6 +335,10 @@
     const showAll = () => Object.keys(FINAL).forEach((key) => Object.assign(play[key], fresh(), { step: FINAL[key] }));
 
     onMounted(() => {
+        // The product cards appear mid-chat, so their pictures load beforehand.
+        samples.value.forEach((product) => {
+            if (product.image) new Image().src = product.image;
+        });
         if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
             showAll();
             return;
