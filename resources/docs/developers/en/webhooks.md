@@ -223,8 +223,11 @@ On failure:
   "type": "conversation.handoff",
   "created_at": "2026-10-22T18:23:11+00:00",
   "data": {
-    "channel": "whatsapp",
-    "contact": { "name": "Sara Ali", "phone": "+966501234567" },
+    "channel": "web",
+    "conversation_id": "e5321080-ead0-4f8e-8a66-634ffe608d4d",
+    "source": "api",
+    "user_id": "customer-42",
+    "contact": { "name": "Sara Ali", "phone": null },
     "reason": "human_handoff",
     "timestamp": "2026-10-22T18:23:11+00:00"
   }
@@ -238,6 +241,8 @@ On failure:
 | `ai_unavailable` | The AI could not answer (for example no credit left) and handed over |
 | `voice_call_handoff` | A person was requested during a voice call with Mochi |
 | `flow_assignment` | An "assign to agent" step in an automation |
+
+For web and Mochi API conversations, `conversation_id`, `source` (`widget` or `api`) and `user_id` name the conversation, the same as in `conversation.reply`; they are `null` on WhatsApp.
 
 `channel` is `whatsapp` or `web` (widget and Mochi API); `contact.phone` is `null` for web visitors.
 

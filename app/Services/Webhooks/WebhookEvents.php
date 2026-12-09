@@ -4,6 +4,7 @@ namespace App\Services\Webhooks;
 
 use App\Models\Chat;
 use App\Models\Contact;
+use App\Models\WebWidgetSession;
 
 /**
  * The "data" part of each webhook event, kept small and stable: what an app needs to react,
@@ -65,10 +66,21 @@ class WebhookEvents
         ];
     }
 
+    /**
+     * For a web or Mochi API conversation, conversation_id and user_id name it the same way the
+     * conversation.reply event does, so an app knows which of its chats went to the team.
+     */
     public static function handoff(Contact $contact, string $reason): array
     {
+        $session = $contact->isWebVisitor()
+            ? WebWidgetSession::where('contact_id', $contact->id)->latest('id')->first()
+            : null;
+
         return [
             'channel' => $contact->isWebVisitor() ? 'web' : 'whatsapp',
+            'conversation_id' => $session?->uuid,
+            'source' => $session ? ($session->source ?? 'widget') : null,
+            'user_id' => $session?->external_user_id,
             'contact' => self::contact($contact),
             'reason' => $reason,
             'timestamp' => now('UTC')->toIso8601String(),

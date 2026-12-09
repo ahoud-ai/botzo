@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\OrganizationApiKey;
 use App\Models\WebWidgetSession;
+use App\Services\IntelliReply\ConversationAutomationResume;
 use App\Services\SubscriptionService;
 use App\Services\WebWidget\AssistantConversationService;
 use App\Services\WebWidget\ConversationSubject;
@@ -105,6 +106,23 @@ class AssistantApiController extends Controller
             // No automatic answer: the team took over, someone was asked for, or a limit was reached.
             'awaiting_team' => $wait && ! $received['replied'],
         ], $wait ? 200 : 202);
+    }
+
+    /**
+     * The app's team is done: Mochi answers this conversation again, like the "resolved" button in
+     * the inbox. Safe to call when nothing is held.
+     */
+    public function release(Request $request, string $conversation): JsonResponse
+    {
+        $key = $this->key($request);
+        $session = $this->conversation($request, $key, $conversation);
+        if (! $session) {
+            return DeveloperApiResponse::notFound(__('Conversation not found.'), 'conversation_not_found');
+        }
+
+        app(ConversationAutomationResume::class)->resume($this->conversations->contactFor($session));
+
+        return response()->json(['statusCode' => 200, 'conversation_id' => $session->uuid, 'awaiting_team' => false]);
     }
 
     /** Replaces what the visitor is looking at, for example when they move to another listing. */

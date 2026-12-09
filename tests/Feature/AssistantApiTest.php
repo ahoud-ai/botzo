@@ -4,13 +4,18 @@ namespace Tests\Feature;
 
 use App\Models\Chat;
 use App\Models\Contact;
+use App\Models\ConversationHumanRequest;
 use App\Models\OrganizationApiKey;
 use App\Models\WebhookEndpoint;
 use App\Models\WebWidget;
 use App\Models\WebWidgetSession;
 use App\Services\AddonStateService;
+use App\Services\IntelliReply\AiConversationPauseService;
+use App\Services\IntelliReply\AiPersonaPromptBuilder;
+use App\Services\IntelliReply\HumanRequestService;
 use App\Services\OrganizationApiService;
 use App\Services\Webhooks\WebhookEndpointService;
+use App\Services\WebWidget\AssistantConversationService;
 use App\Services\WebWidget\WebWidgetAssistantContext;
 use App\Services\WebWidget\WebWidgetMessageStore;
 use App\Services\WebWidget\WebWidgetService;
@@ -19,6 +24,7 @@ use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Http\Client\Request as ClientRequest;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Str;
 use Monolog\Handler\NullHandler;
 use Tests\Concerns\CreatesOrganizationContext;
 use Tests\TestCase;
@@ -251,6 +257,70 @@ class AssistantApiTest extends TestCase
         $this->assertSame([$conversation, $conversation], $events->pluck('conversation_id')->all());
         $this->assertSame('customer-7', $events[0]['user_id']);
         $this->assertSame('api', $events[0]['source']);
+    }
+
+    public function test_a_handoff_names_the_conversation_and_the_app_can_release_it(): void
+    {
+        [$organization, $key] = $this->organizationWithKey(OrganizationApiKey::SCOPE_ASSISTANT);
+        app(WebhookEndpointService::class)->create($organization->id, 'https://hooks.example.com/botzo', [WebhookEndpoint::EVENT_CONVERSATION_HANDOFF], null);
+        $conversation = $this->api($key)->postJson('/api/v1/assistant/conversations', ['user' => ['id' => 'customer-9']])->json('conversation_id');
+
+        $this->api($key)->postJson("/api/v1/assistant/conversations/{$conversation}/messages", ['text' => 'عايز اكلم موظف'])->assertOk();
+        $contact = Contact::where('organization_id', $organization->id)->latest('id')->first();
+
+        $handoff = collect(Http::recorded())
+            ->map(fn ($pair) => $pair[0])
+            ->filter(fn (ClientRequest $request) => str_contains($request->url(), 'hooks.example.com'))
+            ->map(fn (ClientRequest $request) => json_decode($request->body(), true)['data'])
+            ->first();
+        $this->assertSame($conversation, $handoff['conversation_id']);
+        $this->assertSame('customer-9', $handoff['user_id']);
+        $this->assertSame('api', $handoff['source']);
+        $this->assertTrue(app(HumanRequestService::class)->blocksAssistant($contact));
+
+        $this->api($key)->postJson("/api/v1/assistant/conversations/{$conversation}/release")
+            ->assertOk()
+            ->assertJsonPath('awaiting_team', false);
+
+        $this->assertFalse(app(HumanRequestService::class)->blocksAssistant($contact->fresh()));
+        $this->assertFalse(app(AiConversationPauseService::class)->isPaused($contact->fresh()));
+        $this->api($key)->postJson('/api/v1/assistant/conversations/'.Str::uuid().'/release')->assertNotFound();
+    }
+
+    public function test_an_account_can_shorten_how_long_mochi_waits_for_the_team(): void
+    {
+        [$organization, $key] = $this->organizationWithKey(OrganizationApiKey::SCOPE_ASSISTANT);
+        $metadata = json_decode((string) $organization->fresh()->metadata, true);
+        $metadata['ai']['team_wait_minutes'] = 30;
+        $organization->forceFill(['metadata' => json_encode($metadata)])->save();
+        $conversation = $this->api($key)->postJson('/api/v1/assistant/conversations', ['user' => ['id' => 'customer-10']])->json('conversation_id');
+
+        $this->api($key)->postJson("/api/v1/assistant/conversations/{$conversation}/messages", ['text' => 'عايز اكلم موظف'])->assertOk();
+        $contact = Contact::where('organization_id', $organization->id)->latest('id')->first();
+        $this->assertTrue(app(HumanRequestService::class)->blocksAssistant($contact));
+
+        $this->travel(31)->minutes();
+
+        $this->assertFalse(app(AiConversationPauseService::class)->isPaused($contact));
+        $this->assertFalse(app(HumanRequestService::class)->blocksAssistant($contact));
+        $this->assertSame(ConversationHumanRequest::RESOLUTION_ASSISTANT_RESUMED, ConversationHumanRequest::where('contact_id', $contact->id)->value('resolution'));
+        $this->assertSame(5, HumanRequestService::teamWaitMinutes(['ai' => ['team_wait_minutes' => 1]]));
+        $this->assertNull(HumanRequestService::teamWaitMinutes([]));
+    }
+
+    public function test_api_replies_carry_plain_links(): void
+    {
+        $this->assertSame("الإعلان\nhttps://example.com/a/1", AssistantConversationService::plainLinks('[الإعلان](https://example.com/a/1)'));
+        $this->assertSame('شوف https://example.com/a/1 هنا', AssistantConversationService::plainLinks('شوف [https://example.com/a/1](https://example.com/a/1) هنا'));
+        $this->assertSame('نص عادي', AssistantConversationService::plainLinks('نص عادي'));
+    }
+
+    public function test_mochi_asks_before_handing_over(): void
+    {
+        $prompt = app(AiPersonaPromptBuilder::class)->replySystemPrompt([], 'نوايت', 'docs');
+
+        $this->assertStringContainsString('ask one short question', $prompt);
+        $this->assertStringContainsString('only when the customer needs something only a team member can do', $prompt);
     }
 
     private function organizationWithKey(string $scope, ?string $name = null, bool $aiActive = true): array

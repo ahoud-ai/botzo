@@ -109,7 +109,7 @@ class AiHumanHandoffService
         $opened = app(HumanRequestService::class)->open($contact, ConversationHumanRequest::REASON_CUSTOMER_REQUEST);
 
         if ($this->assistantActive((int) $organization->id, $metadata)) {
-            $pause->pauseFor($contact, (int) config('intellireply.handoff.pause_minutes', 720));
+            $pause->pauseFor($contact, HumanRequestService::teamWaitMinutes($metadata) ?? (int) config('intellireply.handoff.pause_minutes', 720));
         }
 
         try {

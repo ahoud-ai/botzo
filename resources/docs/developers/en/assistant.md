@@ -24,6 +24,7 @@ Your app                                Botzo
 | <span class="method post">POST</span> `/api/v1/assistant/conversations/{id}/messages` | Send a message and get Mochi's answer |
 | <span class="method get">GET</span> `/api/v1/assistant/conversations/{id}/messages` | New messages (including your team's replies) |
 | <span class="method put">PUT</span> `/api/v1/assistant/conversations/{id}/context` | Change what the user is viewing during the conversation |
+| <span class="method post">POST</span> `/api/v1/assistant/conversations/{id}/release` | Your team is done: Mochi answers this conversation again |
 
 ## Which key?
 
@@ -312,6 +313,20 @@ Returns every message after `after`, in order. Without `after` it returns the la
 ## Handing over to a person
 
 When the user writes something like "I want to talk to a person", Mochi hands the conversation to your team, replies with a confirmation, sets `awaiting_team: true` for the following messages, and sends a `conversation.handoff` event to your server. When an agent replies, it shows with `from: agent`.
+
+When your team is done, give the conversation back to Mochi:
+
+```http
+POST /api/v1/assistant/conversations/{id}/release
+```
+
+```json
+{ "statusCode": 200, "conversation_id": "e5321080-…", "awaiting_team": false }
+```
+
+It is safe to call even when nothing is waiting. If you don't call it, Mochi answers again on its own after a while (12 hours by default; we can set a shorter time for your account, for example 30 minutes).
+
+Links in Mochi API replies are plain URLs (a title line, then the link on its own line), so you can show them in any app.
 
 ## Limits
 

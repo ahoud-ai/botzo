@@ -120,9 +120,22 @@ class AssistantConversationService
             'id' => $message['id'],
             'from' => $message['from'] === 'visitor' ? 'user' : $message['from'],
             'name' => $message['name'] ?? null,
-            'text' => $message['text'],
+            'text' => self::plainLinks((string) $message['text']),
             'at' => $message['at'],
         ], $this->widgets->messages($session, $afterId));
+    }
+
+    /**
+     * Apps show replies as plain text, so a Markdown link [title](https://…) becomes the title with
+     * the link on the next line. A link whose title is the link itself stays one link.
+     */
+    public static function plainLinks(string $text): string
+    {
+        return (string) preg_replace_callback('/\[([^\]\n]{1,300})\]\((https?:\/\/[^\s)]{1,2000})\)/u', function (array $m) {
+            $title = trim($m[1]);
+
+            return $title === '' || $title === $m[2] ? $m[2] : $title."\n".$m[2];
+        }, $text);
     }
 
     private function create(WebWidget $widget, OrganizationApiKey $key, ?string $userId, ?string $locale, string $token, ?string $ipHash): WebWidgetSession

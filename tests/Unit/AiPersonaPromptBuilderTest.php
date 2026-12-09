@@ -58,7 +58,7 @@ class AiPersonaPromptBuilderTest extends TestCase
         $builder = app(AiPersonaPromptBuilder::class);
         $prompt = $builder->replySystemPrompt([], 'Botzo Store', null);
 
-        $this->assertStringContainsString('reply with exactly '.AiPersonaPromptBuilder::HANDOFF_MARKER, $prompt);
+        $this->assertStringContainsString('Reply with exactly '.AiPersonaPromptBuilder::HANDOFF_MARKER, $prompt);
         $this->assertStringContainsString('No documents were provided', $prompt);
 
         $this->assertTrue($builder->asksForHandoff('[[HANDOFF]]'));

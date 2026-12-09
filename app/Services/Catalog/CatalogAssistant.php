@@ -43,6 +43,7 @@ class CatalogAssistant
                 $lines[] = $this->catalog->line($item);
             }
             $lines[] = 'LISTINGS>>>';
+            $lines[] = 'When the visitor asks about a listing written above, such as the one they are viewing ("tell me about this listing", "how much is it", "where is it"), describe it from its details written above: title, type, place, size, price and link. Do not hand them over for that.';
             $lines[] = sprintf('When the visitor is looking for something, suggest up to %d of these listings that fit what they asked (type, place, budget, size). For each one give its title, its price and its link exactly as written above, each on its own short line. If one of them does not fit the budget or place they asked for, do not offer it.', self::MAX_SUGGESTIONS);
         } else {
             $summary = $this->catalog->summary($organizationId);

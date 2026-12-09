@@ -328,7 +328,7 @@ class AIResponseService
                         return app(AiReplyFallbackService::class)->handOff(
                             $contact,
                             (string) (data_get($metadataArray, 'ai.unknown_answer_text') ?: config('intellireply.unknown_answer.text', '')),
-                            (int) config('intellireply.unknown_answer.pause_minutes', 720),
+                            HumanRequestService::teamWaitMinutes($metadataArray) ?? (int) config('intellireply.unknown_answer.pause_minutes', 720),
                             'ai_knowledge_gap'
                         );
                     }

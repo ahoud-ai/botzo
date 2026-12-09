@@ -213,7 +213,7 @@ class WebWidgetVoiceService
             $contact = Contact::find($call->contact_id);
             if ($contact) {
                 app(HumanRequestService::class)->open($contact, ConversationHumanRequest::REASON_VOICE_REQUEST);
-                app(AiConversationPauseService::class)->pauseFor($contact, (int) config('intellireply.handoff.pause_minutes', 720));
+                app(AiConversationPauseService::class)->pauseFor($contact, HumanRequestService::teamWaitMinutes($metadata) ?? (int) config('intellireply.handoff.pause_minutes', 720));
                 try {
                     app(AutomationFlowConversationHandoffService::class)->assignToAgent($contact, 'auto_assign', null, true, 'voice_call_handoff');
                 } catch (\Throwable $exception) {

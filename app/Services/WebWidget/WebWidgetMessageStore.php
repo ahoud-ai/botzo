@@ -68,7 +68,7 @@ class WebWidgetMessageStore
             'user_id' => $session?->external_user_id,
             'message_id' => (int) $chat->id,
             'from' => $userId ? 'agent' : 'assistant',
-            'text' => $text,
+            'text' => $session?->source === AssistantConversationService::SOURCE_API ? AssistantConversationService::plainLinks($text) : $text,
             'timestamp' => now('UTC')->toIso8601String(),
         ]);
 

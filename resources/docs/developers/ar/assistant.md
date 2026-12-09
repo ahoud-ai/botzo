@@ -24,6 +24,7 @@
 | <span class="method post">POST</span> `/api/v1/assistant/conversations/{id}/messages` | إرسال رسالة واستلام رد موتشي |
 | <span class="method get">GET</span> `/api/v1/assistant/conversations/{id}/messages` | الرسائل الجديدة (منها ردود الموظفين) |
 | <span class="method put">PUT</span> `/api/v1/assistant/conversations/{id}/context` | تغيير ما يشاهده المستخدم أثناء المحادثة |
+| <span class="method post">POST</span> `/api/v1/assistant/conversations/{id}/release` | فريقك انتهى: موتشي يرجع يرد على المحادثة |
 
 ## أي مفتاح أستخدم؟
 
@@ -312,6 +313,20 @@ val replies = JSONObject(client.newCall(request).execute().body!!.string()).getJ
 ## التحويل لموظف
 
 عندما يكتب المستخدم شيئاً مثل «أبي أكلم موظف» يحوّل موتشي المحادثة للفريق، ويرد برسالة تأكيد، وتصبح `awaiting_team: true` للرسائل التالية، ويصل حدث `conversation.handoff` لسيرفرك. عندما يرد الموظف يظهر رده بـ `from: agent`.
+
+عندما ينتهي فريقك، أرجع المحادثة لموتشي:
+
+```http
+POST /api/v1/assistant/conversations/{id}/release
+```
+
+```json
+{ "statusCode": 200, "conversation_id": "e5321080-…", "awaiting_team": false }
+```
+
+استدعاؤه آمن حتى لو لم يكن هناك تحويل. وإذا لم تستدعه يرجع موتشي للرد وحده بعد مدة (12 ساعة افتراضياً، ويمكن ضبط مدة أقصر لحسابك مثل 30 دقيقة).
+
+الروابط في ردود API موتشي تصل روابط عادية (سطر للعنوان ثم الرابط في سطر وحده)، فتظهر في أي تطبيق.
 
 ## الحدود
 

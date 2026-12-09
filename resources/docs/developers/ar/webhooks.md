@@ -223,8 +223,11 @@ def botzo_webhook():
   "type": "conversation.handoff",
   "created_at": "2026-10-22T18:23:11+00:00",
   "data": {
-    "channel": "whatsapp",
-    "contact": { "name": "Sara Ali", "phone": "+966501234567" },
+    "channel": "web",
+    "conversation_id": "e5321080-ead0-4f8e-8a66-634ffe608d4d",
+    "source": "api",
+    "user_id": "customer-42",
+    "contact": { "name": "Sara Ali", "phone": null },
     "reason": "human_handoff",
     "timestamp": "2026-10-22T18:23:11+00:00"
   }
@@ -238,6 +241,8 @@ def botzo_webhook():
 | `ai_unavailable` | الذكاء الاصطناعي لم يستطع الرد (مثلاً انتهى الرصيد) فحوّل للفريق |
 | `voice_call_handoff` | طُلب موظف أثناء مكالمة صوتية مع موتشي |
 | `flow_assignment` | خطوة «تحويل لموظف» في أتمتة |
+
+في محادثات الويب وAPI موتشي تحدد `conversation_id` و `source` (`widget` أو `api`) و `user_id` المحادثة، بنفس قيم `conversation.reply`، وتكون `null` في واتساب.
 
 `channel` قيمته `whatsapp` أو `web` (الويدجت وAPI موتشي)، و `contact.phone` يكون `null` لزوار الويب.
 

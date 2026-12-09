@@ -6,6 +6,7 @@ use App\Events\HumanRequestsChanged;
 use App\Models\ChatTicket;
 use App\Models\Contact;
 use App\Models\ConversationHumanRequest;
+use App\Models\Organization;
 use App\Models\Team;
 use App\Models\User;
 use App\Services\OrganizationHierarchyService;
@@ -71,12 +72,44 @@ class HumanRequestService
         return $this->openFor($contact) !== null;
     }
 
+    /**
+     * The organization may set how long the assistant waits for the team (ai.team_wait_minutes);
+     * after that a blocking request stops holding the assistant back and the customer gets answers again.
+     */
     public function blocksAssistant(Contact $contact): bool
     {
-        return ConversationHumanRequest::query()
+        $request = ConversationHumanRequest::query()
             ->where('open_contact_id', $contact->id)
             ->where('blocks_assistant', true)
-            ->exists();
+            ->first();
+
+        if (! $request) {
+            return false;
+        }
+
+        $wait = self::teamWaitMinutes(self::metadataFor($contact));
+        if ($wait !== null && $request->opened_at && $request->opened_at->lte(now()->subMinutes($wait))) {
+            $this->resolve($request, $contact, ConversationHumanRequest::RESOLUTION_ASSISTANT_RESUMED, null);
+
+            return false;
+        }
+
+        return true;
+    }
+
+    /** Minutes the assistant stays quiet after handing a customer to the team, or null for the default. */
+    public static function teamWaitMinutes(array $metadata): ?int
+    {
+        $minutes = (int) data_get($metadata, 'ai.team_wait_minutes', 0);
+
+        return $minutes > 0 ? max(5, min(1440, $minutes)) : null;
+    }
+
+    private static function metadataFor(Contact $contact): array
+    {
+        $metadata = Organization::query()->whereKey($contact->organization_id)->value('metadata');
+
+        return is_array($metadata) ? $metadata : (json_decode((string) $metadata, true) ?: []);
     }
 
     /** @param array<int, int> $contactIds */

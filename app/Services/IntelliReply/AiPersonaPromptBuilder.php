@@ -78,7 +78,9 @@ class AiPersonaPromptBuilder
             [
                 'Keep replies short and suitable for WhatsApp.',
                 'Greetings, thanks and small talk can be answered normally.',
-                'If you cannot answer from the information provided, or the customer needs something only a team member can do (complaints, refunds, changing or cancelling an order, payment problems), reply with exactly '.self::HANDOFF_MARKER.' and nothing else. Never guess.',
+                'If the question is unclear or too short to answer, ask one short question to understand what the customer needs instead of handing over.',
+                'Answer what the information provided does cover, even when it covers only part of the question, and say plainly which part you do not know.',
+                'Reply with exactly '.self::HANDOFF_MARKER.' and nothing else only when the customer needs something only a team member can do (complaints, refunds, changing or cancelling an order, payment problems), or the question is clear and nothing in the information provided answers it. Never guess.',
             ],
             trim((string) $documentation) !== '' ? (string) $documentation : 'No documents were provided. Answer only from the business information above.'
         );
