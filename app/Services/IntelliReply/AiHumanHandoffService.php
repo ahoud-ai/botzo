@@ -119,7 +119,7 @@ class AiHumanHandoffService
         }
 
         // Someone is already on it, or the customer already heard this: no need to repeat it.
-        $confirmation = trim((string) config('intellireply.handoff.confirmation_text', ''));
+        $confirmation = trim((string) (data_get($metadata, 'ai.handoff_text') ?: config('intellireply.handoff.confirmation_text', '')));
         if ($opened['created'] && ! $alreadyPaused && $confirmation !== '') {
             $this->replyChannel($contact, $metadata)->sendText($contact, $confirmation);
         }

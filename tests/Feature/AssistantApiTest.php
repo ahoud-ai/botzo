@@ -265,8 +265,13 @@ class AssistantApiTest extends TestCase
         app(WebhookEndpointService::class)->create($organization->id, 'https://hooks.example.com/botzo', [WebhookEndpoint::EVENT_CONVERSATION_HANDOFF], null);
         $conversation = $this->api($key)->postJson('/api/v1/assistant/conversations', ['user' => ['id' => 'customer-9']])->json('conversation_id');
 
-        $this->api($key)->postJson("/api/v1/assistant/conversations/{$conversation}/messages", ['text' => 'عايز اكلم موظف'])->assertOk();
+        $this->api($key)->postJson("/api/v1/assistant/conversations/{$conversation}/messages", ['text' => 'عايز اكلم موظف'])
+            ->assertOk()
+            ->assertJsonPath('replies.0.text', 'هحوّلك لحد من الفريق.')
+            ->assertJsonPath('awaiting_team', true);
         $contact = Contact::where('organization_id', $organization->id)->latest('id')->first();
+        $this->api($key)->getJson("/api/v1/assistant/conversations/{$conversation}/messages")->assertJsonPath('awaiting_team', true);
+        $this->api($key)->postJson('/api/v1/assistant/conversations', ['user' => ['id' => 'customer-9']])->assertJsonPath('awaiting_team', true);
 
         $handoff = collect(Http::recorded())
             ->map(fn ($pair) => $pair[0])
@@ -284,6 +289,7 @@ class AssistantApiTest extends TestCase
 
         $this->assertFalse(app(HumanRequestService::class)->blocksAssistant($contact->fresh()));
         $this->assertFalse(app(AiConversationPauseService::class)->isPaused($contact->fresh()));
+        $this->api($key)->getJson("/api/v1/assistant/conversations/{$conversation}/messages")->assertJsonPath('awaiting_team', false);
         $this->api($key)->postJson('/api/v1/assistant/conversations/'.Str::uuid().'/release')->assertNotFound();
     }
 
@@ -306,6 +312,18 @@ class AssistantApiTest extends TestCase
         $this->assertSame(ConversationHumanRequest::RESOLUTION_ASSISTANT_RESUMED, ConversationHumanRequest::where('contact_id', $contact->id)->value('resolution'));
         $this->assertSame(5, HumanRequestService::teamWaitMinutes(['ai' => ['team_wait_minutes' => 1]]));
         $this->assertNull(HumanRequestService::teamWaitMinutes([]));
+    }
+
+    public function test_an_account_can_word_the_handoff_message_its_own_way(): void
+    {
+        [$organization, $key] = $this->organizationWithKey(OrganizationApiKey::SCOPE_ASSISTANT);
+        $metadata = json_decode((string) $organization->fresh()->metadata, true);
+        $metadata['ai']['handoff_text'] = 'تم تحويل محادثتك إلى أحد أعضاء فريقنا وسيرد عليك في أقرب وقت.';
+        $organization->forceFill(['metadata' => json_encode($metadata)])->save();
+        $conversation = $this->api($key)->postJson('/api/v1/assistant/conversations', ['user' => ['id' => 'customer-11']])->json('conversation_id');
+
+        $this->api($key)->postJson("/api/v1/assistant/conversations/{$conversation}/messages", ['text' => 'عايز اكلم موظف'])
+            ->assertJsonPath('replies.0.text', 'تم تحويل محادثتك إلى أحد أعضاء فريقنا وسيرد عليك في أقرب وقت.');
     }
 
     public function test_api_replies_carry_plain_links(): void

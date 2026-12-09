@@ -7,6 +7,7 @@ use App\Models\Organization;
 use App\Models\OrganizationApiKey;
 use App\Models\WebWidget;
 use App\Models\WebWidgetSession;
+use App\Services\IntelliReply\ConversationAutomationResume;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 
@@ -112,6 +113,12 @@ class AssistantConversationService
     public function contactFor(WebWidgetSession $session): Contact
     {
         return $this->widgets->contactFor($session);
+    }
+
+    /** The conversation is with the team now: handed over, paused by an agent's reply, or held by a flow. */
+    public function awaitingTeam(WebWidgetSession $session): bool
+    {
+        return app(ConversationAutomationResume::class)->isHeld($this->contactFor($session));
     }
 
     public function messages(WebWidgetSession $session, ?int $afterId = null): array

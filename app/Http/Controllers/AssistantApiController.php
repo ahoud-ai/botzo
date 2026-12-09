@@ -63,6 +63,7 @@ class AssistantApiController extends Controller
             'conversation_id' => $opened['session']->uuid,
             'conversation_token' => $opened['token'],
             'messages' => $this->conversations->messages($opened['session']),
+            'awaiting_team' => $this->conversations->awaitingTeam($opened['session']),
         ], fn ($value) => $value !== null), $opened['created'] ? 201 : 200);
     }
 
@@ -104,7 +105,7 @@ class AssistantApiController extends Controller
             'message_id' => $messageId,
             'replies' => $wait ? $this->conversations->messages($session->refresh(), $messageId) : [],
             // No automatic answer: the team took over, someone was asked for, or a limit was reached.
-            'awaiting_team' => $wait && ! $received['replied'],
+            'awaiting_team' => ($wait && ! $received['replied']) || $this->conversations->awaitingTeam($session),
         ], $wait ? 200 : 202);
     }
 
@@ -157,6 +158,7 @@ class AssistantApiController extends Controller
         return response()->json([
             'statusCode' => 200,
             'messages' => $this->conversations->messages($session, is_numeric($after) ? (int) $after : null),
+            'awaiting_team' => $this->conversations->awaitingTeam($session),
         ]);
     }
 

@@ -312,7 +312,9 @@ Returns every message after `after`, in order. Without `after` it returns the la
 
 ## Handing over to a person
 
-When the user writes something like "I want to talk to a person", Mochi hands the conversation to your team, replies with a confirmation, sets `awaiting_team: true` for the following messages, and sends a `conversation.handoff` event to your server. When an agent replies, it shows with `from: agent`.
+When the user writes something like "I want to talk to a person", Mochi hands the conversation to your team, replies with a confirmation, sets `awaiting_team: true` in that same answer and the following ones, and sends a `conversation.handoff` event to your server. When an agent replies, it shows with `from: agent`.
+
+`awaiting_team` is also returned when you open the conversation and by `GET /messages`, so an app that reopens the chat knows whether the team has it, without waiting for a webhook. It turns `false` again after `release` or when Mochi takes over on its own.
 
 When your team is done, give the conversation back to Mochi:
 
