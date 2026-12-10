@@ -241,7 +241,7 @@
     import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue';
     import { usePage } from '@inertiajs/vue3';
     import FrontendLayout from './FrontendLayout.vue';
-    import { CONTENT, ICONS, MOCHI_SVG } from '@/Components/SallaLanding/content';
+    import { CONTENT, ICONS, MOCHI_SVG, sallaSite } from '@/Components/SallaLanding/content';
     import { panelMarkup } from '@/Components/SallaLanding/demo';
 
     const props = defineProps(['companyConfig', 'pages', 'plans', 'installUrl', 'privacyUrl', 'listed', 'demoUrl', 'demoProducts']);
@@ -252,23 +252,7 @@
     const installLabel = computed(() => (props.listed ? t.value.install : t.value.installSoon));
 
     // Salla reviewers asked that this page show only what Salla merchants get: no links to the WhatsApp site.
-    const site = computed(() => ({
-        home: '/salla',
-        nav: [
-            { label: t.value.nav.features, href: '#sl-features' },
-            { label: t.value.nav.try, href: '#sl-try' },
-            { label: t.value.nav.pricing, href: '#sl-pricing' },
-            { label: t.value.nav.faq, href: '#sl-faq' },
-        ],
-        cta: { label: installLabel.value, href: props.installUrl },
-        footerTitle: t.value.nav.footerTitle,
-        footerLinks: [
-            { label: t.value.privacy, href: '/pages/salla-app-privacy-policy' },
-            { label: 'support@botzo.sa', href: 'mailto:support@botzo.sa', ltr: true },
-            { label: '0535200404', href: 'tel:+966535200404', ltr: true },
-        ],
-        tagline: t.value.nav.tagline,
-    }));
+    const site = computed(() => sallaSite(t.value, { installUrl: props.installUrl, listed: props.listed }));
 
     const icon = (name, size) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
     const num = (n) => Number(n).toLocaleString('en-US');

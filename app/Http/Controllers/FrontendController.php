@@ -22,6 +22,8 @@ use Inertia\Inertia;
 
 class FrontendController extends BaseController
 {
+    private const SALLA_PRIVACY_SLUG = 'salla-app-privacy-policy';
+
     public function index(Request $request)
     {
         $frontendActive = (bool) (Setting::where('key', 'display_frontend')->value('value') ?? 1);
@@ -79,6 +81,8 @@ class FrontendController extends BaseController
         return Inertia::render($this->resolveFrontendComponent('Dynamic'), [
             ...$this->basePublicData(),
             'page' => new PageResource($page),
+            // The Salla app's privacy policy is part of the Salla page's own site, without the WhatsApp links.
+            'sallaSite' => $page->matchesSlug(self::SALLA_PRIVACY_SLUG) ? $this->sallaInstall() : null,
         ]);
     }
 
@@ -261,6 +265,19 @@ class FrontendController extends BaseController
     }
 
     /** The page Salla's app listing links to: only what a Salla merchant gets. */
+    /** @return array{installUrl: string, listed: bool} */
+    private function sallaInstall(): array
+    {
+        $appStoreUrl = (string) config('services.salla.app_store_url', '');
+        $appId = (string) config('services.salla.app_id', '');
+        if ($appStoreUrl === '') {
+            $ar = str_starts_with(strtolower((string) app()->getLocale()), 'ar');
+            $appStoreUrl = $appId !== '' ? 'https://apps.salla.sa/'.($ar ? 'ar' : 'en').'/app/'.$appId : 'https://apps.salla.sa';
+        }
+
+        return ['installUrl' => $appStoreUrl, 'listed' => (bool) config('services.salla.listed', false)];
+    }
+
     public function salla(Request $request)
     {
         $ar = str_starts_with(strtolower((string) app()->getLocale()), 'ar');
@@ -272,20 +289,13 @@ class FrontendController extends BaseController
             'daily' => SallaPlans::DEFINITIONS[$key]['daily'],
         ])->all();
 
-        $appStoreUrl = (string) config('services.salla.app_store_url', '');
-        $appId = (string) config('services.salla.app_id', '');
-        if ($appStoreUrl === '') {
-            $appStoreUrl = $appId !== '' ? 'https://apps.salla.sa/'.($ar ? 'ar' : 'en').'/app/'.$appId : 'https://apps.salla.sa';
-        }
-
         return Inertia::render('FrontendPremium/Salla', [
             ...$this->basePublicData(),
             'plans' => $plans,
-            'installUrl' => $appStoreUrl,
-            'listed' => (bool) config('services.salla.listed', false),
+            ...$this->sallaInstall(),
             'demoUrl' => SallaDemoStore::widget() ? '/salla/demo' : null,
             'demoProducts' => SallaDemoStore::showcase(),
-            'privacyUrl' => '/pages/salla-app-privacy-policy',
+            'privacyUrl' => '/pages/'.self::SALLA_PRIVACY_SLUG,
             'seo' => [
                 'title' => $ar ? 'بوتزو لمتاجر سلة | موتشي يرد على عملائك ويبيع عنك' : 'Botzo for Salla stores | Mochi answers your customers and sells for you',
                 'description' => $ar

@@ -2,11 +2,15 @@
 
 namespace Tests\Feature;
 
+use App\Models\Page;
 use App\Services\Salla\SallaPlans;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Tests\TestCase;
 
 class SallaLandingPageTest extends TestCase
 {
+    use DatabaseTransactions;
+
     public function test_the_salla_page_renders_with_the_salla_plans(): void
     {
         $response = $this->get('/salla');
@@ -34,5 +38,18 @@ class SallaLandingPageTest extends TestCase
         config(['services.salla.app_store_url' => 'https://apps.salla.sa/ar/app/123']);
 
         $this->get('/salla')->assertOk()->assertViewHas('page', fn ($page) => $page['props']['installUrl'] === 'https://apps.salla.sa/ar/app/123');
+    }
+
+    public function test_the_salla_privacy_policy_keeps_the_salla_header_and_other_pages_do_not(): void
+    {
+        Page::create(['name' => 'salla-app-privacy-policy', 'content' => 'سياسة']);
+        Page::create(['name' => 'terms-of-use-test', 'content' => 'شروط']);
+
+        $salla = $this->get('/pages/salla-app-privacy-policy')->assertOk()->viewData('page');
+        $this->assertStringStartsWith('https://apps.salla.sa', $salla['props']['sallaSite']['installUrl']);
+        $this->assertFalse($salla['props']['sallaSite']['listed']);
+
+        $other = $this->get('/pages/terms-of-use-test')->assertOk()->viewData('page');
+        $this->assertNull($other['props']['sallaSite']);
     }
 }

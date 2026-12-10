@@ -1,9 +1,9 @@
 <template>
-    <FrontendLayout :companyConfig="props.companyConfig" :pages="props.pages">
+    <FrontendLayout :companyConfig="props.companyConfig" :pages="props.pages" :site="site">
         <section class="px-5 md:px-10 lg:px-20 2xl:px-32 py-12 md:py-16 lg:py-20 bg-white dark:bg-[#0a0f17]">
             <div class="flex flex-col items-center gap-8 lg:gap-10">
                 <div class="flex w-full max-w-[1280px]">
-                    <PageBreadcrumb :current-label="pageTitle" />
+                    <PageBreadcrumb :current-label="pageTitle" :home-href="site ? site.home : '/'" :home-label="site ? site.footerTitle : null" />
                 </div>
 
                 <div class="flex w-full flex-col items-center gap-4 text-center lg:w-[1280px]">
@@ -68,9 +68,16 @@
     import SectionBadge from '@/Components/SectionBadge.vue';
     import PageBreadcrumb from '@/Components/PageBreadcrumb.vue';
     import { usePage } from '@inertiajs/vue3';
+    import { CONTENT, sallaSite } from '@/Components/SallaLanding/content';
 
-    const props = defineProps({ page: Object, companyConfig: Object, pages: Object });
+    const props = defineProps({ page: Object, companyConfig: Object, pages: Object, sallaSite: { type: Object, default: null } });
     const page = usePage();
+    // The Salla app's privacy policy keeps the Salla page's header and footer.
+    const site = computed(() => {
+        if (!props.sallaSite) return null;
+        const ar = String(page.props.currentLanguage || 'ar').toLowerCase().startsWith('ar');
+        return sallaSite(CONTENT[ar ? 'ar' : 'en'], props.sallaSite, '/salla');
+    });
 
     const pageTitle = computed(() => props.page.data.display_name || props.page.data.name);
     const rawContent = computed(() => props.page.data.display_content || props.page.data.content || '');

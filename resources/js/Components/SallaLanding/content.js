@@ -281,3 +281,27 @@ export const ICONS = {
 };
 
 export const MOCHI_SVG = '<svg viewBox="0 0 240 230" aria-hidden="true"><path d="M120 42C192 42 228 104 228 154C228 198 190 216 120 216C50 216 12 198 12 154C12 104 48 42 120 42Z" fill="#EEF0F3"/><path d="M30 120C34 20 206 20 210 120" fill="none" stroke="#25D366" stroke-width="10" stroke-linecap="round"/><rect x="14" y="110" width="26" height="46" rx="13" fill="#25D366"/><rect x="200" y="110" width="26" height="46" rx="13" fill="#25D366"/><ellipse class="eye" cx="90" cy="132" rx="11" ry="15" fill="#0E0F12"/><ellipse class="eye" cx="150" cy="132" rx="11" ry="15" fill="#0E0F12"/><path d="M104 162Q120 176 136 162" stroke="#0E0F12" stroke-width="5" fill="none" stroke-linecap="round"/></svg>';
+
+/**
+ * Header and footer of the Salla page's own site (FrontendLayout's "site"): only what Salla merchants get.
+ * base is '' on the Salla page itself and '/salla' on its other pages (the privacy policy).
+ */
+export function sallaSite(t, { installUrl, listed }, base = '') {
+    return {
+        home: '/salla',
+        nav: [
+            { label: t.nav.features, href: `${base}#sl-features` },
+            { label: t.nav.try, href: `${base}#sl-try` },
+            { label: t.nav.pricing, href: `${base}#sl-pricing` },
+            { label: t.nav.faq, href: `${base}#sl-faq` },
+        ],
+        cta: { label: listed ? t.install : t.installSoon, href: installUrl },
+        footerTitle: t.nav.footerTitle,
+        footerLinks: [
+            { label: t.privacy, href: '/pages/salla-app-privacy-policy' },
+            { label: 'support@botzo.sa', href: 'mailto:support@botzo.sa', ltr: true },
+            { label: '0535200404', href: 'tel:+966535200404', ltr: true },
+        ],
+        tagline: t.nav.tagline,
+    };
+}

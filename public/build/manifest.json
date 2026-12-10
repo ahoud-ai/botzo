@@ -83,15 +83,15 @@
       "_app-core-0ab0583c.js"
     ]
   },
-  "_AuthFieldError-444830cf.js": {
+  "_AuthFieldError-ed3cd568.js": {
     "css": [
       "assets/AuthFieldError-e4854c85.css"
     ],
-    "file": "assets/AuthFieldError-444830cf.js",
+    "file": "assets/AuthFieldError-ed3cd568.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "_LangToggle-1eafce58.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "_useRtl-b59a364f.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "_icon-libs-ebadc247.js"
@@ -109,28 +109,28 @@
       "_app-core-0ab0583c.js"
     ]
   },
-  "_ContactInfo-d6875b28.js": {
+  "_ContactInfo-5a10e9c8.js": {
     "css": [
       "assets/ContactInfo-a44b9aa3.css"
     ],
-    "file": "assets/ContactInfo-d6875b28.js",
+    "file": "assets/ContactInfo-5a10e9c8.js",
     "imports": [
       "_app-core-0ab0583c.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "__plugin-vue_export-helper-c27b6911.js"
     ]
   },
-  "_ContactTable-144fcdc7.js": {
+  "_ContactTable-baa46845.js": {
     "css": [
       "assets/ContactTable-7dab1a29.css"
     ],
-    "file": "assets/ContactTable-144fcdc7.js",
+    "file": "assets/ContactTable-baa46845.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "_utility-libs-3859da4e.js",
       "_Modal-f78177f7.js",
       "__plugin-vue_export-helper-c27b6911.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_Pagination-d77da97e.js"
     ]
   },
@@ -156,8 +156,8 @@
     ],
     "isDynamicEntry": true
   },
-  "_DropdownItemGroup-e778ded3.js": {
-    "file": "assets/DropdownItemGroup-e778ded3.js",
+  "_DropdownItemGroup-c6e08712.js": {
+    "file": "assets/DropdownItemGroup-c6e08712.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "_FormInput-8cc8e95b.js",
@@ -211,17 +211,17 @@
       "_app-core-0ab0583c.js"
     ]
   },
-  "_FormModalModified-5d7b466d.js": {
+  "_FormModalModified-bbba8b6b.js": {
     "css": [
       "assets/FormModalModified-d41810e3.css"
     ],
-    "file": "assets/FormModalModified-5d7b466d.js",
+    "file": "assets/FormModalModified-bbba8b6b.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "_Modal-f78177f7.js",
       "_FormInput-8cc8e95b.js",
       "_FormImage-4ff8b646.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormTextArea-c33db6b7.js",
       "__plugin-vue_export-helper-c27b6911.js"
     ]
@@ -274,15 +274,15 @@
       "_app-core-0ab0583c.js"
     ]
   },
-  "_Menu-caa086c6.js": {
+  "_Menu-928a8d0e.js": {
     "css": [
       "assets/Menu-7cb97e29.css"
     ],
-    "file": "assets/Menu-caa086c6.js",
+    "file": "assets/Menu-928a8d0e.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "_Modal-f78177f7.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_OrganizationModal-1c7dce20.js",
       "_ui-vue-libs-8f4e681b.js",
       "_vendor-axios-853f16bf.js",
@@ -290,7 +290,7 @@
       "__plugin-vue_export-helper-c27b6911.js",
       "_LangToggle-1eafce58.js",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "_useWorkspaceAccess-0a3404a0.js",
       "_overlay-libs-7df0e692.js"
     ],
@@ -333,11 +333,11 @@
       "__plugin-vue_export-helper-c27b6911.js"
     ]
   },
-  "_OrganizationTable-aa16421a.js": {
+  "_OrganizationTable-8d91ed2a.js": {
     "css": [
       "assets/OrganizationTable-1c248ba5.css"
     ],
-    "file": "assets/OrganizationTable-aa16421a.js",
+    "file": "assets/OrganizationTable-8d91ed2a.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "_utility-libs-3859da4e.js",
@@ -348,14 +348,14 @@
       "_Table-8d9ffede.js",
       "_TableBodyRowItem-203b6f22.js",
       "_TableBodyRow-011854d2.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_Pagination-d77da97e.js",
       "_UiEmptyState-5f68b6e2.js",
       "__plugin-vue_export-helper-c27b6911.js"
     ]
   },
-  "_PageBreadcrumb-edc72425.js": {
-    "file": "assets/PageBreadcrumb-edc72425.js",
+  "_PageBreadcrumb-c30c6162.js": {
+    "file": "assets/PageBreadcrumb-c30c6162.js",
     "imports": [
       "_app-core-0ab0583c.js"
     ]
@@ -394,11 +394,11 @@
       "_app-core-0ab0583c.js"
     ]
   },
-  "_ThemeToggle-c376f81c.js": {
+  "_ThemeToggle-3191abfc.js": {
     "css": [
       "assets/ThemeToggle-88f99403.css"
     ],
-    "file": "assets/ThemeToggle-c376f81c.js",
+    "file": "assets/ThemeToggle-3191abfc.js",
     "imports": [
       "resources/js/app.js",
       "__plugin-vue_export-helper-c27b6911.js",
@@ -455,8 +455,8 @@
       "_app-core-0ab0583c.js"
     ]
   },
-  "_UserTable-010e46e3.js": {
-    "file": "assets/UserTable-010e46e3.js",
+  "_UserTable-f19a1d0e.js": {
+    "file": "assets/UserTable-f19a1d0e.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "_utility-libs-3859da4e.js",
@@ -466,7 +466,7 @@
       "_Table-8d9ffede.js",
       "_TableBodyRowItem-203b6f22.js",
       "_TableBodyRow-011854d2.js",
-      "_DropdownItemGroup-e778ded3.js"
+      "_DropdownItemGroup-c6e08712.js"
     ]
   },
   "_WhatsappTemplate-e17a57c3.js": {
@@ -509,6 +509,9 @@
       "_app-core-0ab0583c.js"
     ],
     "isDynamicEntry": true
+  },
+  "_content-04d50e48.js": {
+    "file": "assets/content-04d50e48.js"
   },
   "_editor-libs-498d3007.js": {
     "css": [
@@ -878,7 +881,7 @@
     "css": [
       "assets/Index-3a15b3aa.css"
     ],
-    "file": "assets/Index-8dfdb571.js",
+    "file": "assets/Index-14c5e407.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/User/Automation/Layout.vue",
@@ -888,7 +891,7 @@
       "_ui-vue-libs-8f4e681b.js",
       "_TableBodyRowItem-203b6f22.js",
       "_TableBodyRow-011854d2.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormInput-8cc8e95b.js",
       "_Modal-f78177f7.js",
       "_FormTextArea-c33db6b7.js",
@@ -921,12 +924,12 @@
       "_vendor-lodash.isequal-858aa9e6.js",
       "resources/js/Pages/User/Layout/App.vue",
       "resources/js/Pages/User/Layout/Sidebar.vue",
-      "_Menu-caa086c6.js",
+      "_Menu-928a8d0e.js",
       "_OrganizationModal-1c7dce20.js",
       "_realtime-dab33215.js",
       "_LangToggle-1eafce58.js",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js",
       "_useWorkspaceAccess-0a3404a0.js",
       "_overlay-libs-7df0e692.js",
@@ -949,7 +952,7 @@
     "css": [
       "assets/Widget-9aa86279.css"
     ],
-    "file": "assets/Widget-777a6b22.js",
+    "file": "assets/Widget-8c9e5761.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/User/Automation/Layout.vue",
@@ -981,10 +984,10 @@
       "_vendor-lodash.isequal-858aa9e6.js",
       "resources/js/Pages/User/Layout/App.vue",
       "resources/js/Pages/User/Layout/Sidebar.vue",
-      "_Menu-caa086c6.js",
+      "_Menu-928a8d0e.js",
       "_Modal-f78177f7.js",
       "_overlay-libs-7df0e692.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormInput-8cc8e95b.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
@@ -996,7 +999,7 @@
       "_realtime-dab33215.js",
       "_LangToggle-1eafce58.js",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "_useWorkspaceAccess-0a3404a0.js",
       "resources/js/Pages/User/Layout/MobileSidebar.vue",
       "_useRtl-b59a364f.js",
@@ -1196,7 +1199,7 @@
     "src": "resources/js/Components/heroNetworkThree.js"
   },
   "resources/js/Pages/Admin/Billing/InvoiceShow.vue": {
-    "file": "assets/InvoiceShow-aeab617e.js",
+    "file": "assets/InvoiceShow-7347902b.js",
     "imports": [
       "resources/js/Pages/Admin/Layout/App.vue",
       "_InvoiceDetailsShell-8e60a078.js",
@@ -1204,7 +1207,7 @@
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormInput-8cc8e95b.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
@@ -1235,7 +1238,7 @@
       "resources/js/app.js",
       "_overlay-libs-7df0e692.js",
       "_icon-libs-ebadc247.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "_LangToggle-1eafce58.js",
       "_useAdminPermission-ca2bfbaa.js",
@@ -1255,16 +1258,16 @@
     "src": "resources/js/Pages/Admin/Billing/InvoiceShow.vue"
   },
   "resources/js/Pages/Admin/Customer/Index.vue": {
-    "file": "assets/Index-7bdc28e4.js",
+    "file": "assets/Index-2a5f3135.js",
     "imports": [
       "resources/js/Pages/Admin/Layout/App.vue",
       "_app-core-0ab0583c.js",
-      "_UserTable-010e46e3.js",
+      "_UserTable-f19a1d0e.js",
       "_useAdminPermission-ca2bfbaa.js",
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormInput-8cc8e95b.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
@@ -1295,7 +1298,7 @@
       "resources/js/app.js",
       "_overlay-libs-7df0e692.js",
       "_icon-libs-ebadc247.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "_LangToggle-1eafce58.js",
       "resources/js/Pages/Admin/Layout/MobileSidebar.vue",
@@ -1314,7 +1317,7 @@
     "src": "resources/js/Pages/Admin/Customer/Index.vue"
   },
   "resources/js/Pages/Admin/Customer/Show.vue": {
-    "file": "assets/Show-4d176da7.js",
+    "file": "assets/Show-39cba55c.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/Admin/Layout/App.vue",
@@ -1322,7 +1325,7 @@
       "_FormImage-4ff8b646.js",
       "_FormInput-8cc8e95b.js",
       "_FormPhoneInput-179c8fb7.js",
-      "_OrganizationTable-aa16421a.js",
+      "_OrganizationTable-8d91ed2a.js",
       "_vendor-axios-853f16bf.js",
       "_vendor-deepmerge-f3c756fb.js",
       "_vendor-qs-b384190a.js",
@@ -1350,11 +1353,11 @@
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "resources/js/app.js",
       "_overlay-libs-7df0e692.js",
       "_icon-libs-ebadc247.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "_LangToggle-1eafce58.js",
       "_useAdminPermission-ca2bfbaa.js",
@@ -1383,7 +1386,7 @@
     "css": [
       "assets/Dashboard-31904838.css"
     ],
-    "file": "assets/Dashboard-33935439.js",
+    "file": "assets/Dashboard-9a917429.js",
     "imports": [
       "resources/js/Pages/Admin/Layout/App.vue",
       "_app-core-0ab0583c.js",
@@ -1395,7 +1398,7 @@
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormInput-8cc8e95b.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
@@ -1425,7 +1428,7 @@
       "_vendor-lodash.isequal-858aa9e6.js",
       "resources/js/app.js",
       "_overlay-libs-7df0e692.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "_LangToggle-1eafce58.js",
       "_useAdminPermission-ca2bfbaa.js",
       "resources/js/Pages/Admin/Layout/MobileSidebar.vue",
@@ -1444,7 +1447,7 @@
     "css": [
       "assets/Index-8fc18391.css"
     ],
-    "file": "assets/Index-9de38be7.js",
+    "file": "assets/Index-3caf4cd0.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/Admin/Layout/App.vue",
@@ -1481,14 +1484,14 @@
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormInput-8cc8e95b.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
       "resources/js/app.js",
       "_overlay-libs-7df0e692.js",
       "_icon-libs-ebadc247.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "_LangToggle-1eafce58.js",
       "_useAdminPermission-ca2bfbaa.js",
       "resources/js/Pages/Admin/Layout/MobileSidebar.vue",
@@ -1507,7 +1510,7 @@
     "css": [
       "assets/Index-d4cc8d0e.css"
     ],
-    "file": "assets/Index-8fd92de2.js",
+    "file": "assets/Index-df635249.js",
     "imports": [
       "resources/js/Pages/Admin/Layout/App.vue",
       "_app-core-0ab0583c.js",
@@ -1517,14 +1520,14 @@
       "_Table-8d9ffede.js",
       "_TableBodyRowItem-203b6f22.js",
       "_TableBodyRow-011854d2.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_UiPageHeader-afed99b0.js",
       "_useAdminPermission-ca2bfbaa.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js",
       "_vendor-axios-853f16bf.js",
       "_LangToggle-1eafce58.js",
@@ -1573,12 +1576,12 @@
     "css": [
       "assets/Show-4c0d2c5a.css"
     ],
-    "file": "assets/Show-6e1c5812.js",
+    "file": "assets/Show-a00dde3e.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/Admin/Layout/App.vue",
       "_FormTextArea-c33db6b7.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_UiPageHeader-afed99b0.js",
       "_UiSectionCard-aef7cf82.js",
       "__plugin-vue_export-helper-c27b6911.js",
@@ -1609,7 +1612,7 @@
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js",
       "_LangToggle-1eafce58.js",
       "_useAdminPermission-ca2bfbaa.js",
@@ -1627,7 +1630,7 @@
     "src": "resources/js/Pages/Admin/Faq/Show.vue"
   },
   "resources/js/Pages/Admin/Layout/App.vue": {
-    "file": "assets/App-350186c1.js",
+    "file": "assets/App-e796f131.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
@@ -1660,14 +1663,14 @@
       "_vendor-lodash.isequal-858aa9e6.js",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormInput-8cc8e95b.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
       "resources/js/app.js",
       "_overlay-libs-7df0e692.js",
       "_icon-libs-ebadc247.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "_LangToggle-1eafce58.js",
       "_useAdminPermission-ca2bfbaa.js",
@@ -1677,12 +1680,12 @@
     "src": "resources/js/Pages/Admin/Layout/App.vue"
   },
   "resources/js/Pages/Admin/Layout/Menu.vue": {
-    "file": "assets/Menu-ad00b5bd.js",
+    "file": "assets/Menu-76d18f90.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "_NavBrandMark-21ce3bba.js",
-      "_DropdownItemGroup-e778ded3.js",
-      "_ThemeToggle-c376f81c.js",
+      "_DropdownItemGroup-c6e08712.js",
+      "_ThemeToggle-3191abfc.js",
       "_LangToggle-1eafce58.js",
       "_useAdminPermission-ca2bfbaa.js",
       "_icon-libs-ebadc247.js",
@@ -1721,7 +1724,7 @@
     "src": "resources/js/Pages/Admin/Layout/Menu.vue"
   },
   "resources/js/Pages/Admin/Layout/MobileSidebar.vue": {
-    "file": "assets/MobileSidebar-d2ab2370.js",
+    "file": "assets/MobileSidebar-1745bf0a.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "_useRtl-b59a364f.js",
@@ -1752,13 +1755,13 @@
       "_vendor-lodash.clonedeep-7044835d.js",
       "_vendor-lodash.isequal-858aa9e6.js",
       "_NavBrandMark-21ce3bba.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormInput-8cc8e95b.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
       "resources/js/app.js",
       "_overlay-libs-7df0e692.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "_LangToggle-1eafce58.js",
       "_useAdminPermission-ca2bfbaa.js"
@@ -1767,12 +1770,12 @@
     "src": "resources/js/Pages/Admin/Layout/MobileSidebar.vue"
   },
   "resources/js/Pages/Admin/Layout/Sidebar.vue": {
-    "file": "assets/Sidebar-d28f1e21.js",
+    "file": "assets/Sidebar-7499f854.js",
     "imports": [
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_app-core-0ab0583c.js",
       "_NavBrandMark-21ce3bba.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormInput-8cc8e95b.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
@@ -1803,7 +1806,7 @@
       "resources/js/app.js",
       "_overlay-libs-7df0e692.js",
       "_icon-libs-ebadc247.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "_LangToggle-1eafce58.js",
       "_useAdminPermission-ca2bfbaa.js"
@@ -1819,7 +1822,7 @@
     "css": [
       "assets/Index-c610a026.css"
     ],
-    "file": "assets/Index-b363ffbf.js",
+    "file": "assets/Index-6b14d264.js",
     "imports": [
       "resources/js/Pages/Admin/Layout/App.vue",
       "_UiPageHeader-afed99b0.js",
@@ -1832,7 +1835,7 @@
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormInput-8cc8e95b.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
@@ -1863,7 +1866,7 @@
       "resources/js/app.js",
       "_overlay-libs-7df0e692.js",
       "_icon-libs-ebadc247.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "_LangToggle-1eafce58.js",
       "_useAdminPermission-ca2bfbaa.js",
       "resources/js/Pages/Admin/Layout/MobileSidebar.vue",
@@ -1882,7 +1885,7 @@
     "css": [
       "assets/Show-d2bae550.css"
     ],
-    "file": "assets/Show-1698158c.js",
+    "file": "assets/Show-d7ba461b.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/Admin/Layout/App.vue",
@@ -1917,13 +1920,13 @@
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormInput-8cc8e95b.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
       "resources/js/app.js",
       "_overlay-libs-7df0e692.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "_LangToggle-1eafce58.js",
       "_useAdminPermission-ca2bfbaa.js",
       "resources/js/Pages/Admin/Layout/MobileSidebar.vue",
@@ -1942,13 +1945,13 @@
     "css": [
       "assets/Create-f428c90f.css"
     ],
-    "file": "assets/Create-cb99751a.js",
+    "file": "assets/Create-373ee6d3.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/Admin/Layout/App.vue",
       "_FormInput-8cc8e95b.js",
       "_FormPhoneInput-179c8fb7.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_UiPageHeader-afed99b0.js",
       "_UiSectionCard-aef7cf82.js",
       "__plugin-vue_export-helper-c27b6911.js",
@@ -1979,7 +1982,7 @@
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js",
       "_LangToggle-1eafce58.js",
       "_useAdminPermission-ca2bfbaa.js",
@@ -2002,11 +2005,11 @@
     "css": [
       "assets/Index-b850e27a.css"
     ],
-    "file": "assets/Index-46c2ec7c.js",
+    "file": "assets/Index-87c63484.js",
     "imports": [
       "resources/js/Pages/Admin/Layout/App.vue",
       "_app-core-0ab0583c.js",
-      "_OrganizationTable-aa16421a.js",
+      "_OrganizationTable-8d91ed2a.js",
       "_UiPageHeader-afed99b0.js",
       "_UiStatCard-76530dc8.js",
       "_useAdminPermission-ca2bfbaa.js",
@@ -2014,7 +2017,7 @@
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormInput-8cc8e95b.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
@@ -2045,7 +2048,7 @@
       "resources/js/app.js",
       "_overlay-libs-7df0e692.js",
       "_icon-libs-ebadc247.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "_LangToggle-1eafce58.js",
       "resources/js/Pages/Admin/Layout/MobileSidebar.vue",
       "_useRtl-b59a364f.js",
@@ -2071,19 +2074,19 @@
     "css": [
       "assets/Show-34bedf25.css"
     ],
-    "file": "assets/Show-ba3e49f9.js",
+    "file": "assets/Show-72f11a5a.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/Admin/Layout/App.vue",
       "_FormInput-8cc8e95b.js",
       "_FormPhoneInput-179c8fb7.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_BillingInvoiceTable-8e3a6623.js",
       "_Modal-f78177f7.js",
       "_UiEmptyState-5f68b6e2.js",
       "_UiSectionCard-aef7cf82.js",
       "_UiStatCard-76530dc8.js",
-      "_UserTable-010e46e3.js",
+      "_UserTable-f19a1d0e.js",
       "_vendor-axios-853f16bf.js",
       "_utility-libs-3859da4e.js",
       "_TableBodyRowItem-203b6f22.js",
@@ -2116,7 +2119,7 @@
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js",
       "_LangToggle-1eafce58.js",
       "_useAdminPermission-ca2bfbaa.js",
@@ -2142,7 +2145,7 @@
     "css": [
       "assets/Index-00a265e8.css"
     ],
-    "file": "assets/Index-d3d5a75c.js",
+    "file": "assets/Index-69eb52d1.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/Admin/Layout/App.vue",
@@ -2177,14 +2180,14 @@
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormInput-8cc8e95b.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
       "resources/js/app.js",
       "_overlay-libs-7df0e692.js",
       "_icon-libs-ebadc247.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "_LangToggle-1eafce58.js",
       "_useAdminPermission-ca2bfbaa.js",
       "resources/js/Pages/Admin/Layout/MobileSidebar.vue",
@@ -2205,7 +2208,7 @@
     "css": [
       "assets/Index-3303b0a2.css"
     ],
-    "file": "assets/Index-ce4d98aa.js",
+    "file": "assets/Index-90583698.js",
     "imports": [
       "resources/js/Pages/Admin/Layout/App.vue",
       "_app-core-0ab0583c.js",
@@ -2215,7 +2218,7 @@
       "_Table-8d9ffede.js",
       "_TableBodyRowItem-203b6f22.js",
       "_TableBodyRow-011854d2.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_Pagination-d77da97e.js",
       "_useAdminPermission-ca2bfbaa.js",
       "_UiPageHeader-afed99b0.js",
@@ -2223,7 +2226,7 @@
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js",
       "_vendor-axios-853f16bf.js",
       "_LangToggle-1eafce58.js",
@@ -2271,7 +2274,7 @@
     "css": [
       "assets/Show-f9e9f7ab.css"
     ],
-    "file": "assets/Show-889010e5.js",
+    "file": "assets/Show-09253eb3.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/Admin/Layout/App.vue",
@@ -2306,13 +2309,13 @@
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
       "resources/js/app.js",
       "_overlay-libs-7df0e692.js",
       "_icon-libs-ebadc247.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "_LangToggle-1eafce58.js",
       "_useAdminPermission-ca2bfbaa.js",
       "resources/js/Pages/Admin/Layout/MobileSidebar.vue",
@@ -2331,7 +2334,7 @@
     "css": [
       "assets/Billing-0de48916.css"
     ],
-    "file": "assets/Billing-903003c5.js",
+    "file": "assets/Billing-5de6a673.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/Admin/Setting/Layout/App.vue",
@@ -2367,13 +2370,13 @@
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
       "resources/js/app.js",
       "_overlay-libs-7df0e692.js",
       "_icon-libs-ebadc247.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "_LangToggle-1eafce58.js",
       "_useAdminPermission-ca2bfbaa.js",
       "resources/js/Pages/Admin/Layout/MobileSidebar.vue",
@@ -2393,12 +2396,12 @@
     "css": [
       "assets/Broadcast-0fb9e206.css"
     ],
-    "file": "assets/Broadcast-205aff5f.js",
+    "file": "assets/Broadcast-2770d07e.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/Admin/Setting/Layout/App.vue",
       "_FormInput-8cc8e95b.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_UiPageHeader-afed99b0.js",
       "_UiSectionCard-aef7cf82.js",
       "__plugin-vue_export-helper-c27b6911.js",
@@ -2430,7 +2433,7 @@
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js",
       "_LangToggle-1eafce58.js",
       "_useAdminPermission-ca2bfbaa.js",
@@ -2455,23 +2458,23 @@
     "css": [
       "assets/Coupon-f6cdffde.css"
     ],
-    "file": "assets/Coupon-44e98500.js",
+    "file": "assets/Coupon-f35a2af4.js",
     "imports": [
       "resources/js/Pages/Admin/Setting/Layout/App.vue",
       "_vendor-axios-853f16bf.js",
       "_AlertModal-5113dff9.js",
       "_app-core-0ab0583c.js",
       "_useAlertModal-816ff71d.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_UiEmptyState-5f68b6e2.js",
       "__plugin-vue_export-helper-c27b6911.js",
-      "_FormModalModified-5d7b466d.js",
+      "_FormModalModified-bbba8b6b.js",
       "_UiPageHeader-afed99b0.js",
       "resources/js/Pages/Admin/Layout/App.vue",
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js",
       "_LangToggle-1eafce58.js",
       "_useAdminPermission-ca2bfbaa.js",
@@ -2523,12 +2526,12 @@
     "css": [
       "assets/Email-0c073683.css"
     ],
-    "file": "assets/Email-8a76af82.js",
+    "file": "assets/Email-ec8de0d3.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/Admin/Setting/Layout/App.vue",
       "_FormInput-8cc8e95b.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormToggleSwitch-d5a8e6ce.js",
       "_UiPageHeader-afed99b0.js",
       "_UiSectionCard-aef7cf82.js",
@@ -2561,7 +2564,7 @@
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js",
       "_LangToggle-1eafce58.js",
       "_useAdminPermission-ca2bfbaa.js",
@@ -2586,7 +2589,7 @@
     "css": [
       "assets/Index-1cf8d263.css"
     ],
-    "file": "assets/Index-2187f1c6.js",
+    "file": "assets/Index-b49a0da6.js",
     "imports": [
       "resources/js/Pages/Admin/Setting/Layout/App.vue",
       "_app-core-0ab0583c.js",
@@ -2599,7 +2602,7 @@
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormInput-8cc8e95b.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
@@ -2630,7 +2633,7 @@
       "resources/js/app.js",
       "_overlay-libs-7df0e692.js",
       "_icon-libs-ebadc247.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "_LangToggle-1eafce58.js",
       "_useAdminPermission-ca2bfbaa.js",
       "resources/js/Pages/Admin/Layout/MobileSidebar.vue",
@@ -2650,7 +2653,7 @@
     "css": [
       "assets/Show-0f0d0ddf.css"
     ],
-    "file": "assets/Show-4111e895.js",
+    "file": "assets/Show-0a8ed44a.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/Admin/Setting/Layout/App.vue",
@@ -2687,13 +2690,13 @@
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
       "resources/js/app.js",
       "_overlay-libs-7df0e692.js",
       "_icon-libs-ebadc247.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "_LangToggle-1eafce58.js",
       "_useAdminPermission-ca2bfbaa.js",
       "resources/js/Pages/Admin/Layout/MobileSidebar.vue",
@@ -2714,7 +2717,7 @@
     "css": [
       "assets/EmbeddedSignup-e8156b7a.css"
     ],
-    "file": "assets/EmbeddedSignup-a0b18c6d.js",
+    "file": "assets/EmbeddedSignup-5f6ee165.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "_vendor-axios-853f16bf.js",
@@ -2751,13 +2754,13 @@
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
       "resources/js/app.js",
       "_overlay-libs-7df0e692.js",
       "_icon-libs-ebadc247.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "_LangToggle-1eafce58.js",
       "_useAdminPermission-ca2bfbaa.js",
       "resources/js/Pages/Admin/Layout/MobileSidebar.vue",
@@ -2777,12 +2780,12 @@
     "css": [
       "assets/AiAssistant-8359a321.css"
     ],
-    "file": "assets/AiAssistant-4e0a5adf.js",
+    "file": "assets/AiAssistant-ea713d5d.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/Admin/Setting/Layout/App.vue",
       "_FormInput-8cc8e95b.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormToggleSwitch-d5a8e6ce.js",
       "_UiPageHeader-afed99b0.js",
       "_UiSectionCard-aef7cf82.js",
@@ -2815,7 +2818,7 @@
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js",
       "_LangToggle-1eafce58.js",
       "_useAdminPermission-ca2bfbaa.js",
@@ -2840,7 +2843,7 @@
     "css": [
       "assets/FlowBuilder-32cdad92.css"
     ],
-    "file": "assets/FlowBuilder-076da969.js",
+    "file": "assets/FlowBuilder-479fa488.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/Admin/Setting/Layout/App.vue",
@@ -2876,14 +2879,14 @@
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormInput-8cc8e95b.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
       "resources/js/app.js",
       "_overlay-libs-7df0e692.js",
       "_icon-libs-ebadc247.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "_LangToggle-1eafce58.js",
       "_useAdminPermission-ca2bfbaa.js",
       "resources/js/Pages/Admin/Layout/MobileSidebar.vue",
@@ -2903,7 +2906,7 @@
     "css": [
       "assets/WebWidget-96f156e3.css"
     ],
-    "file": "assets/WebWidget-d8f40ba3.js",
+    "file": "assets/WebWidget-d4997128.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/Admin/Setting/Layout/App.vue",
@@ -2939,14 +2942,14 @@
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormInput-8cc8e95b.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
       "resources/js/app.js",
       "_overlay-libs-7df0e692.js",
       "_icon-libs-ebadc247.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "_LangToggle-1eafce58.js",
       "_useAdminPermission-ca2bfbaa.js",
       "resources/js/Pages/Admin/Layout/MobileSidebar.vue",
@@ -2967,7 +2970,7 @@
     "css": [
       "assets/ContactDetails-357e8ad6.css"
     ],
-    "file": "assets/ContactDetails-87ab278c.js",
+    "file": "assets/ContactDetails-13a44f89.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "_FormInput-8cc8e95b.js",
@@ -3005,13 +3008,13 @@
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
       "resources/js/app.js",
       "_overlay-libs-7df0e692.js",
       "_icon-libs-ebadc247.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "_LangToggle-1eafce58.js",
       "_useAdminPermission-ca2bfbaa.js",
       "resources/js/Pages/Admin/Layout/MobileSidebar.vue",
@@ -3031,7 +3034,7 @@
     "css": [
       "assets/Index-427918d8.css"
     ],
-    "file": "assets/Index-63a25c58.js",
+    "file": "assets/Index-6c8a0711.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/Admin/Setting/Layout/App.vue",
@@ -3066,14 +3069,14 @@
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormInput-8cc8e95b.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
       "resources/js/app.js",
       "_overlay-libs-7df0e692.js",
       "_icon-libs-ebadc247.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "_LangToggle-1eafce58.js",
       "_useAdminPermission-ca2bfbaa.js",
       "resources/js/Pages/Admin/Layout/MobileSidebar.vue",
@@ -3086,7 +3089,7 @@
     "src": "resources/js/Pages/Admin/Setting/Frontend/Index.vue"
   },
   "resources/js/Pages/Admin/Setting/Frontend/PremiumHome.vue": {
-    "file": "assets/PremiumHome-41ad1c1a.js",
+    "file": "assets/PremiumHome-4a571238.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "_FormImageAsset-af5e5436.js",
@@ -3120,14 +3123,14 @@
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormInput-8cc8e95b.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
       "resources/js/app.js",
       "_overlay-libs-7df0e692.js",
       "_icon-libs-ebadc247.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "_LangToggle-1eafce58.js",
       "_useAdminPermission-ca2bfbaa.js",
       "resources/js/Pages/Admin/Layout/MobileSidebar.vue",
@@ -3147,12 +3150,12 @@
     "css": [
       "assets/Seo-1596a00d.css"
     ],
-    "file": "assets/Seo-42e5b2b8.js",
+    "file": "assets/Seo-d6a9e479.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "_FormImageAsset-af5e5436.js",
       "_FormInput-8cc8e95b.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormTextArea-c33db6b7.js",
       "_FormToggleSwitch-d5a8e6ce.js",
       "_UiPageHeader-afed99b0.js",
@@ -3193,7 +3196,7 @@
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "_LangToggle-1eafce58.js",
       "_useAdminPermission-ca2bfbaa.js",
       "resources/js/Pages/Admin/Layout/MobileSidebar.vue",
@@ -3213,13 +3216,13 @@
     "css": [
       "assets/General-91c5fbb7.css"
     ],
-    "file": "assets/General-3c15beac.js",
+    "file": "assets/General-3a9fe64a.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/Admin/Setting/Layout/App.vue",
       "_FormImageLogo-0b8d0432.js",
       "_FormInput-8cc8e95b.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormToggleSwitch-d5a8e6ce.js",
       "_UiPageHeader-afed99b0.js",
       "_UiSectionCard-aef7cf82.js",
@@ -3252,7 +3255,7 @@
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js",
       "_LangToggle-1eafce58.js",
       "_useAdminPermission-ca2bfbaa.js",
@@ -3277,26 +3280,26 @@
     "css": [
       "assets/Index-95319103.css"
     ],
-    "file": "assets/Index-ce220879.js",
+    "file": "assets/Index-d09cd53c.js",
     "imports": [
       "resources/js/Pages/Admin/Setting/Layout/App.vue",
       "_vendor-axios-853f16bf.js",
       "_app-core-0ab0583c.js",
       "_AlertModal-5113dff9.js",
       "_useAlertModal-816ff71d.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormToggleSwitch-d5a8e6ce.js",
       "_Pagination-d77da97e.js",
       "_UiEmptyState-5f68b6e2.js",
       "__plugin-vue_export-helper-c27b6911.js",
-      "_FormModalModified-5d7b466d.js",
+      "_FormModalModified-bbba8b6b.js",
       "_UiPageHeader-afed99b0.js",
       "_useAdminPermission-ca2bfbaa.js",
       "resources/js/Pages/Admin/Layout/App.vue",
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js",
       "_LangToggle-1eafce58.js",
       "_icon-libs-ebadc247.js",
@@ -3347,7 +3350,7 @@
     "css": [
       "assets/Show-a1d7600d.css"
     ],
-    "file": "assets/Show-00aee370.js",
+    "file": "assets/Show-90fd6f24.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/Admin/Setting/Layout/App.vue",
@@ -3385,14 +3388,14 @@
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormInput-8cc8e95b.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
       "resources/js/app.js",
       "_overlay-libs-7df0e692.js",
       "_icon-libs-ebadc247.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "_LangToggle-1eafce58.js",
       "_useAdminPermission-ca2bfbaa.js",
       "resources/js/Pages/Admin/Layout/MobileSidebar.vue",
@@ -3405,7 +3408,7 @@
     "src": "resources/js/Pages/Admin/Setting/Language/Show.vue"
   },
   "resources/js/Pages/Admin/Setting/Layout/App.vue": {
-    "file": "assets/App-edc9d591.js",
+    "file": "assets/App-c6e0dd47.js",
     "imports": [
       "resources/js/Pages/Admin/Layout/App.vue",
       "resources/js/Pages/Admin/Setting/Layout/Sidebar.vue",
@@ -3413,7 +3416,7 @@
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormInput-8cc8e95b.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
@@ -3444,7 +3447,7 @@
       "resources/js/app.js",
       "_overlay-libs-7df0e692.js",
       "_icon-libs-ebadc247.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "_LangToggle-1eafce58.js",
       "_useAdminPermission-ca2bfbaa.js",
@@ -3506,20 +3509,20 @@
     "css": [
       "assets/Index-ad382b08.css"
     ],
-    "file": "assets/Index-36c4dc2c.js",
+    "file": "assets/Index-261de41d.js",
     "imports": [
       "resources/js/Pages/Admin/Setting/Layout/App.vue",
       "_app-core-0ab0583c.js",
       "_utility-libs-3859da4e.js",
       "_UiEmptyState-5f68b6e2.js",
       "__plugin-vue_export-helper-c27b6911.js",
-      "_FormModalModified-5d7b466d.js",
+      "_FormModalModified-bbba8b6b.js",
       "_UiPageHeader-afed99b0.js",
       "resources/js/Pages/Admin/Layout/App.vue",
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormInput-8cc8e95b.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
@@ -3550,7 +3553,7 @@
       "resources/js/app.js",
       "_overlay-libs-7df0e692.js",
       "_icon-libs-ebadc247.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "_LangToggle-1eafce58.js",
       "_useAdminPermission-ca2bfbaa.js",
       "resources/js/Pages/Admin/Layout/MobileSidebar.vue",
@@ -3573,7 +3576,7 @@
     "css": [
       "assets/Show-f67a918c.css"
     ],
-    "file": "assets/Show-fd81bf60.js",
+    "file": "assets/Show-6955fb00.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/Admin/Setting/Layout/App.vue",
@@ -3613,13 +3616,13 @@
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
       "resources/js/app.js",
       "_overlay-libs-7df0e692.js",
       "_icon-libs-ebadc247.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "_LangToggle-1eafce58.js",
       "_useAdminPermission-ca2bfbaa.js",
       "resources/js/Pages/Admin/Layout/MobileSidebar.vue",
@@ -3640,7 +3643,7 @@
     "css": [
       "assets/PaymentGateway-7fa8d2b9.css"
     ],
-    "file": "assets/PaymentGateway-1558cefd.js",
+    "file": "assets/PaymentGateway-4cb9c857.js",
     "imports": [
       "resources/js/Pages/Admin/Setting/Layout/App.vue",
       "_app-core-0ab0583c.js",
@@ -3650,7 +3653,7 @@
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormInput-8cc8e95b.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
@@ -3681,7 +3684,7 @@
       "resources/js/app.js",
       "_overlay-libs-7df0e692.js",
       "_icon-libs-ebadc247.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "_LangToggle-1eafce58.js",
       "_useAdminPermission-ca2bfbaa.js",
       "resources/js/Pages/Admin/Layout/MobileSidebar.vue",
@@ -3701,7 +3704,7 @@
     "css": [
       "assets/PaymentGatewayMoyasar-2b35cac0.css"
     ],
-    "file": "assets/PaymentGatewayMoyasar-0b2c57d4.js",
+    "file": "assets/PaymentGatewayMoyasar-d4e7cfcc.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/Admin/Setting/Layout/App.vue",
@@ -3737,13 +3740,13 @@
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
       "resources/js/app.js",
       "_overlay-libs-7df0e692.js",
       "_icon-libs-ebadc247.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "_LangToggle-1eafce58.js",
       "_useAdminPermission-ca2bfbaa.js",
       "resources/js/Pages/Admin/Layout/MobileSidebar.vue",
@@ -3763,7 +3766,7 @@
     "css": [
       "assets/Socials-2c1dbd18.css"
     ],
-    "file": "assets/Socials-11f21aa2.js",
+    "file": "assets/Socials-d45b7b0b.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/Admin/Setting/Layout/App.vue",
@@ -3800,13 +3803,13 @@
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
       "resources/js/app.js",
       "_overlay-libs-7df0e692.js",
       "_icon-libs-ebadc247.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "_LangToggle-1eafce58.js",
       "_useAdminPermission-ca2bfbaa.js",
       "resources/js/Pages/Admin/Layout/MobileSidebar.vue",
@@ -3826,12 +3829,12 @@
     "css": [
       "assets/Storage-05d30e4f.css"
     ],
-    "file": "assets/Storage-85b65bd8.js",
+    "file": "assets/Storage-81590eb4.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/Admin/Setting/Layout/App.vue",
       "_FormInput-8cc8e95b.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_UiPageHeader-afed99b0.js",
       "_UiSectionCard-aef7cf82.js",
       "__plugin-vue_export-helper-c27b6911.js",
@@ -3863,7 +3866,7 @@
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js",
       "_LangToggle-1eafce58.js",
       "_useAdminPermission-ca2bfbaa.js",
@@ -3888,7 +3891,7 @@
     "css": [
       "assets/Subscription-91900026.css"
     ],
-    "file": "assets/Subscription-8968f105.js",
+    "file": "assets/Subscription-b63adc85.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/Admin/Setting/Layout/App.vue",
@@ -3925,13 +3928,13 @@
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
       "resources/js/app.js",
       "_overlay-libs-7df0e692.js",
       "_icon-libs-ebadc247.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "_LangToggle-1eafce58.js",
       "_useAdminPermission-ca2bfbaa.js",
       "resources/js/Pages/Admin/Layout/MobileSidebar.vue",
@@ -3951,7 +3954,7 @@
     "css": [
       "assets/Tax-625ab312.css"
     ],
-    "file": "assets/Tax-6060974b.js",
+    "file": "assets/Tax-33be1868.js",
     "imports": [
       "resources/js/Pages/Admin/Setting/Layout/App.vue",
       "_vendor-axios-853f16bf.js",
@@ -3961,16 +3964,16 @@
       "_Table-8d9ffede.js",
       "_TableBodyRowItem-203b6f22.js",
       "_TableBodyRow-011854d2.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "__plugin-vue_export-helper-c27b6911.js",
-      "_FormModalModified-5d7b466d.js",
+      "_FormModalModified-bbba8b6b.js",
       "_UiPageHeader-afed99b0.js",
       "_UiSectionCard-aef7cf82.js",
       "resources/js/Pages/Admin/Layout/App.vue",
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js",
       "_LangToggle-1eafce58.js",
       "_useAdminPermission-ca2bfbaa.js",
@@ -4023,11 +4026,11 @@
     "css": [
       "assets/Timezone-70cf1ab5.css"
     ],
-    "file": "assets/Timezone-de6b7919.js",
+    "file": "assets/Timezone-e483a830.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/Admin/Setting/Layout/App.vue",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_UiPageHeader-afed99b0.js",
       "_UiSectionCard-aef7cf82.js",
       "_FormPhoneInput-179c8fb7.js",
@@ -4060,7 +4063,7 @@
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js",
       "_LangToggle-1eafce58.js",
       "_useAdminPermission-ca2bfbaa.js",
@@ -4085,7 +4088,7 @@
     "css": [
       "assets/Index-33ecfd0b.css"
     ],
-    "file": "assets/Index-7b07c1ff.js",
+    "file": "assets/Index-3719dce9.js",
     "imports": [
       "resources/js/Pages/Admin/Layout/App.vue",
       "_app-core-0ab0583c.js",
@@ -4093,7 +4096,7 @@
       "_AlertModal-5113dff9.js",
       "_useAlertModal-816ff71d.js",
       "_Modal-f78177f7.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_ui-vue-libs-8f4e681b.js",
       "_Pagination-d77da97e.js",
       "_UiEmptyState-5f68b6e2.js",
@@ -4103,7 +4106,7 @@
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js",
       "_vendor-axios-853f16bf.js",
       "_vendor-deepmerge-f3c756fb.js",
@@ -4150,12 +4153,12 @@
     "css": [
       "assets/Show-e53e1940.css"
     ],
-    "file": "assets/Show-5fa2aad5.js",
+    "file": "assets/Show-9ad0b807.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/Admin/Layout/App.vue",
       "_FormInput-8cc8e95b.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormToggleSwitch-d5a8e6ce.js",
       "_UiPageHeader-afed99b0.js",
       "_UiSectionCard-aef7cf82.js",
@@ -4187,7 +4190,7 @@
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js",
       "_LangToggle-1eafce58.js",
       "_useAdminPermission-ca2bfbaa.js",
@@ -4211,18 +4214,18 @@
     "css": [
       "assets/Index-5b9474d3.css"
     ],
-    "file": "assets/Index-089941c2.js",
+    "file": "assets/Index-4aff1fd7.js",
     "imports": [
       "resources/js/Pages/Admin/Layout/App.vue",
       "_app-core-0ab0583c.js",
-      "_UserTable-010e46e3.js",
+      "_UserTable-f19a1d0e.js",
       "_UiPageHeader-afed99b0.js",
       "_useAdminPermission-ca2bfbaa.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormInput-8cc8e95b.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
@@ -4253,7 +4256,7 @@
       "resources/js/app.js",
       "_overlay-libs-7df0e692.js",
       "_icon-libs-ebadc247.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "_LangToggle-1eafce58.js",
       "resources/js/Pages/Admin/Layout/MobileSidebar.vue",
       "_useRtl-b59a364f.js",
@@ -4278,14 +4281,14 @@
     "css": [
       "assets/Show-89f76cd8.css"
     ],
-    "file": "assets/Show-74e6bd66.js",
+    "file": "assets/Show-b26eada3.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/Admin/Layout/App.vue",
       "_FormImage-4ff8b646.js",
       "_FormInput-8cc8e95b.js",
       "_FormPhoneInput-179c8fb7.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_UiPageHeader-afed99b0.js",
       "_UiSectionCard-aef7cf82.js",
       "__plugin-vue_export-helper-c27b6911.js",
@@ -4316,7 +4319,7 @@
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js",
       "_LangToggle-1eafce58.js",
       "_useAdminPermission-ca2bfbaa.js",
@@ -4339,14 +4342,14 @@
     "css": [
       "assets/Index-870c10cb.css"
     ],
-    "file": "assets/Index-d7e5defe.js",
+    "file": "assets/Index-c1ba9b61.js",
     "imports": [
       "resources/js/Pages/Admin/Layout/App.vue",
       "_app-core-0ab0583c.js",
       "_utility-libs-3859da4e.js",
       "_AlertModal-5113dff9.js",
       "_useAlertModal-816ff71d.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_Pagination-d77da97e.js",
       "_UiEmptyState-5f68b6e2.js",
       "__plugin-vue_export-helper-c27b6911.js",
@@ -4355,7 +4358,7 @@
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js",
       "_vendor-axios-853f16bf.js",
       "_LangToggle-1eafce58.js",
@@ -4403,14 +4406,14 @@
     "css": [
       "assets/Show-a775780d.css"
     ],
-    "file": "assets/Show-c5214639.js",
+    "file": "assets/Show-4de708cc.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/Admin/Layout/App.vue",
       "_FormInput-8cc8e95b.js",
       "_FormImage-4ff8b646.js",
       "_FormTextArea-c33db6b7.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_UiPageHeader-afed99b0.js",
       "_UiSectionCard-aef7cf82.js",
       "__plugin-vue_export-helper-c27b6911.js",
@@ -4441,7 +4444,7 @@
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js",
       "_LangToggle-1eafce58.js",
       "_useAdminPermission-ca2bfbaa.js",
@@ -4465,12 +4468,12 @@
     "css": [
       "assets/Create-366e2536.css"
     ],
-    "file": "assets/Create-6bc371d7.js",
+    "file": "assets/Create-5afbc367.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/Admin/Layout/App.vue",
       "_FormInput-8cc8e95b.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormTextArea-c33db6b7.js",
       "_UiPageHeader-afed99b0.js",
       "_UiSectionCard-aef7cf82.js",
@@ -4502,7 +4505,7 @@
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js",
       "_LangToggle-1eafce58.js",
       "_useAdminPermission-ca2bfbaa.js",
@@ -4526,7 +4529,7 @@
     "css": [
       "assets/Index-61c3e46e.css"
     ],
-    "file": "assets/Index-70f9f248.js",
+    "file": "assets/Index-ac62b339.js",
     "imports": [
       "resources/js/Pages/Admin/Layout/App.vue",
       "_app-core-0ab0583c.js",
@@ -4537,7 +4540,7 @@
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormInput-8cc8e95b.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
@@ -4568,7 +4571,7 @@
       "resources/js/app.js",
       "_overlay-libs-7df0e692.js",
       "_icon-libs-ebadc247.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "_LangToggle-1eafce58.js",
       "resources/js/Pages/Admin/Layout/MobileSidebar.vue",
       "_useRtl-b59a364f.js",
@@ -4592,12 +4595,12 @@
     "css": [
       "assets/View-6d9e69e9.css"
     ],
-    "file": "assets/View-0e3c1caa.js",
+    "file": "assets/View-3675c529.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/Admin/Layout/App.vue",
       "_vendor-axios-853f16bf.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormTextArea-c33db6b7.js",
       "_UiPageHeader-afed99b0.js",
       "_UiSectionCard-aef7cf82.js",
@@ -4628,7 +4631,7 @@
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js",
       "_LangToggle-1eafce58.js",
       "_useAdminPermission-ca2bfbaa.js",
@@ -4653,13 +4656,13 @@
     "css": [
       "assets/Create-31c5931e.css"
     ],
-    "file": "assets/Create-32443b19.js",
+    "file": "assets/Create-4c91bb63.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/Admin/Layout/App.vue",
       "_FormInput-8cc8e95b.js",
       "_FormPhoneInput-179c8fb7.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_UiPageHeader-afed99b0.js",
       "_UiSectionCard-aef7cf82.js",
       "__plugin-vue_export-helper-c27b6911.js",
@@ -4690,7 +4693,7 @@
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js",
       "_LangToggle-1eafce58.js",
       "_useAdminPermission-ca2bfbaa.js",
@@ -4713,12 +4716,12 @@
     "css": [
       "assets/Directory-c091b57d.css"
     ],
-    "file": "assets/Directory-64a73022.js",
+    "file": "assets/Directory-0a39ed23.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/Admin/Layout/App.vue",
       "_AlertModal-5113dff9.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_TableBodyRowItem-203b6f22.js",
       "_TableBodyRow-011854d2.js",
       "_Pagination-d77da97e.js",
@@ -4755,7 +4758,7 @@
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js",
       "_LangToggle-1eafce58.js",
       "_overlay-libs-7df0e692.js",
@@ -4778,7 +4781,7 @@
     "css": [
       "assets/ShowDetails-053b4d2f.css"
     ],
-    "file": "assets/ShowDetails-32f1a257.js",
+    "file": "assets/ShowDetails-e6ca6227.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/Admin/Layout/App.vue",
@@ -4819,9 +4822,9 @@
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_overlay-libs-7df0e692.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "_LangToggle-1eafce58.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
       "resources/js/Pages/Admin/Layout/MobileSidebar.vue",
@@ -4833,7 +4836,7 @@
     "src": "resources/js/Pages/Admin/User/ShowDetails.vue"
   },
   "resources/js/Pages/Admin/UserLog/Email.vue": {
-    "file": "assets/Email-b9d85cd4.js",
+    "file": "assets/Email-04e81a9c.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/Admin/Layout/App.vue",
@@ -4865,14 +4868,14 @@
       "resources/js/Pages/Admin/Layout/Sidebar.vue",
       "resources/js/Pages/Admin/Layout/Menu.vue",
       "_NavBrandMark-21ce3bba.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormInput-8cc8e95b.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
       "resources/js/app.js",
       "_overlay-libs-7df0e692.js",
       "_icon-libs-ebadc247.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "_LangToggle-1eafce58.js",
       "_useAdminPermission-ca2bfbaa.js",
@@ -4885,10 +4888,10 @@
     "src": "resources/js/Pages/Admin/UserLog/Email.vue"
   },
   "resources/js/Pages/Auth/Forgot.vue": {
-    "file": "assets/Forgot-adcc2a30.js",
+    "file": "assets/Forgot-e70f1acd.js",
     "imports": [
       "_app-core-0ab0583c.js",
-      "_AuthFieldError-444830cf.js",
+      "_AuthFieldError-ed3cd568.js",
       "_FormInput-8cc8e95b.js",
       "_useRtl-b59a364f.js",
       "_icon-libs-ebadc247.js",
@@ -4918,17 +4921,17 @@
       "_vendor-lodash.isequal-858aa9e6.js",
       "_LangToggle-1eafce58.js",
       "__plugin-vue_export-helper-c27b6911.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js"
     ],
     "isDynamicEntry": true,
     "src": "resources/js/Pages/Auth/Forgot.vue"
   },
   "resources/js/Pages/Auth/ForgotVerify.vue": {
-    "file": "assets/ForgotVerify-7fac9d34.js",
+    "file": "assets/ForgotVerify-40ba46df.js",
     "imports": [
       "_app-core-0ab0583c.js",
-      "_AuthFieldError-444830cf.js",
+      "_AuthFieldError-ed3cd568.js",
       "_useRtl-b59a364f.js",
       "_icon-libs-ebadc247.js",
       "_vendor-axios-853f16bf.js",
@@ -4957,7 +4960,7 @@
       "_vendor-lodash.isequal-858aa9e6.js",
       "_LangToggle-1eafce58.js",
       "__plugin-vue_export-helper-c27b6911.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js"
     ],
     "isDynamicEntry": true,
@@ -4998,10 +5001,10 @@
     "src": "resources/js/Pages/Auth/Invite.vue"
   },
   "resources/js/Pages/Auth/Login.vue": {
-    "file": "assets/Login-528a96b5.js",
+    "file": "assets/Login-d491dbd0.js",
     "imports": [
       "_app-core-0ab0583c.js",
-      "_AuthFieldError-444830cf.js",
+      "_AuthFieldError-ed3cd568.js",
       "_FormInput-8cc8e95b.js",
       "_ui-vue-libs-8f4e681b.js",
       "_icon-libs-ebadc247.js",
@@ -5031,7 +5034,7 @@
       "_vendor-lodash.isequal-858aa9e6.js",
       "_LangToggle-1eafce58.js",
       "__plugin-vue_export-helper-c27b6911.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js",
       "_useRtl-b59a364f.js",
       "_vendor-sortablejs-9d2007a8.js"
@@ -5040,10 +5043,10 @@
     "src": "resources/js/Pages/Auth/Login.vue"
   },
   "resources/js/Pages/Auth/Register.vue": {
-    "file": "assets/Register-2267c08a.js",
+    "file": "assets/Register-57b65e3f.js",
     "imports": [
       "_app-core-0ab0583c.js",
-      "_AuthFieldError-444830cf.js",
+      "_AuthFieldError-ed3cd568.js",
       "_FormInput-8cc8e95b.js",
       "_FormPhoneInput-179c8fb7.js",
       "_vendor-axios-853f16bf.js",
@@ -5072,7 +5075,7 @@
       "_vendor-lodash.isequal-858aa9e6.js",
       "_LangToggle-1eafce58.js",
       "__plugin-vue_export-helper-c27b6911.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js",
       "_useRtl-b59a364f.js",
       "_icon-libs-ebadc247.js",
@@ -5082,10 +5085,10 @@
     "src": "resources/js/Pages/Auth/Register.vue"
   },
   "resources/js/Pages/Auth/RegisterDetails.vue": {
-    "file": "assets/RegisterDetails-b131588f.js",
+    "file": "assets/RegisterDetails-24fc6900.js",
     "imports": [
       "_app-core-0ab0583c.js",
-      "_AuthFieldError-444830cf.js",
+      "_AuthFieldError-ed3cd568.js",
       "_FormInput-8cc8e95b.js",
       "_icon-libs-ebadc247.js",
       "_vendor-axios-853f16bf.js",
@@ -5114,7 +5117,7 @@
       "_vendor-lodash.isequal-858aa9e6.js",
       "_LangToggle-1eafce58.js",
       "__plugin-vue_export-helper-c27b6911.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js",
       "_useRtl-b59a364f.js"
     ],
@@ -5122,10 +5125,10 @@
     "src": "resources/js/Pages/Auth/RegisterDetails.vue"
   },
   "resources/js/Pages/Auth/RegisterVerify.vue": {
-    "file": "assets/RegisterVerify-e2a3ddad.js",
+    "file": "assets/RegisterVerify-99587542.js",
     "imports": [
       "_app-core-0ab0583c.js",
-      "_AuthFieldError-444830cf.js",
+      "_AuthFieldError-ed3cd568.js",
       "_useRtl-b59a364f.js",
       "_icon-libs-ebadc247.js",
       "_vendor-axios-853f16bf.js",
@@ -5154,17 +5157,17 @@
       "_vendor-lodash.isequal-858aa9e6.js",
       "_LangToggle-1eafce58.js",
       "__plugin-vue_export-helper-c27b6911.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js"
     ],
     "isDynamicEntry": true,
     "src": "resources/js/Pages/Auth/RegisterVerify.vue"
   },
   "resources/js/Pages/Auth/Reset.vue": {
-    "file": "assets/Reset-6c4e202b.js",
+    "file": "assets/Reset-a9e350cb.js",
     "imports": [
       "_app-core-0ab0583c.js",
-      "_AuthFieldError-444830cf.js",
+      "_AuthFieldError-ed3cd568.js",
       "_FormInput-8cc8e95b.js",
       "_useRtl-b59a364f.js",
       "_icon-libs-ebadc247.js",
@@ -5194,7 +5197,7 @@
       "_vendor-lodash.isequal-858aa9e6.js",
       "_LangToggle-1eafce58.js",
       "__plugin-vue_export-helper-c27b6911.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js"
     ],
     "isDynamicEntry": true,
@@ -5673,19 +5676,19 @@
     "css": [
       "assets/ApiDocumentation-6c69fe4b.css"
     ],
-    "file": "assets/ApiDocumentation-dc9c587c.js",
+    "file": "assets/ApiDocumentation-5052b320.js",
     "imports": [
       "_apiDocumentationExamples-6434da33.js",
       "resources/js/Pages/FrontendPremium/FrontendLayout.vue",
       "_SectionBadge-d92de84d.js",
-      "_PageBreadcrumb-edc72425.js",
+      "_PageBreadcrumb-c30c6162.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "_app-core-0ab0583c.js",
       "_useRtl-b59a364f.js",
       "_CookieConsentBanner-c49a3b68.js",
       "_NavBrandMark-21ce3bba.js",
       "_LangToggle-1eafce58.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js",
       "_vendor-axios-853f16bf.js",
       "_vendor-deepmerge-f3c756fb.js",
@@ -5716,12 +5719,12 @@
     "src": "resources/js/Pages/FrontendPremium/ApiDocumentation.vue"
   },
   "resources/js/Pages/FrontendPremium/Contact.vue": {
-    "file": "assets/Contact-62be73f2.js",
+    "file": "assets/Contact-df4752e0.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/FrontendPremium/FrontendLayout.vue",
       "_SectionBadge-d92de84d.js",
-      "_PageBreadcrumb-edc72425.js",
+      "_PageBreadcrumb-c30c6162.js",
       "_useFrontendContactInfo-5c4863c6.js",
       "_vendor-axios-853f16bf.js",
       "_vendor-deepmerge-f3c756fb.js",
@@ -5752,7 +5755,7 @@
       "__plugin-vue_export-helper-c27b6911.js",
       "_NavBrandMark-21ce3bba.js",
       "_LangToggle-1eafce58.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js"
     ],
     "isDynamicEntry": true,
@@ -5766,12 +5769,12 @@
     "css": [
       "assets/CookiePolicy-d1e07f35.css"
     ],
-    "file": "assets/CookiePolicy-cd1353f0.js",
+    "file": "assets/CookiePolicy-e956d230.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/FrontendPremium/FrontendLayout.vue",
       "_SectionBadge-d92de84d.js",
-      "_PageBreadcrumb-edc72425.js",
+      "_PageBreadcrumb-c30c6162.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "_vendor-axios-853f16bf.js",
       "_vendor-deepmerge-f3c756fb.js",
@@ -5801,32 +5804,33 @@
       "_CookieConsentBanner-c49a3b68.js",
       "_NavBrandMark-21ce3bba.js",
       "_LangToggle-1eafce58.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js"
     ],
     "isDynamicEntry": true,
     "src": "resources/js/Pages/FrontendPremium/CookiePolicy.vue"
   },
   "resources/js/Pages/FrontendPremium/Dynamic.css": {
-    "file": "assets/Dynamic-73aac717.css",
+    "file": "assets/Dynamic-fab34a65.css",
     "src": "resources/js/Pages/FrontendPremium/Dynamic.css"
   },
   "resources/js/Pages/FrontendPremium/Dynamic.vue": {
     "css": [
-      "assets/Dynamic-73aac717.css"
+      "assets/Dynamic-fab34a65.css"
     ],
-    "file": "assets/Dynamic-e2198cf0.js",
+    "file": "assets/Dynamic-1c1438f2.js",
     "imports": [
       "resources/js/Pages/FrontendPremium/FrontendLayout.vue",
       "_SectionBadge-d92de84d.js",
-      "_PageBreadcrumb-edc72425.js",
+      "_PageBreadcrumb-c30c6162.js",
       "_app-core-0ab0583c.js",
+      "_content-04d50e48.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "_useRtl-b59a364f.js",
       "_CookieConsentBanner-c49a3b68.js",
       "_NavBrandMark-21ce3bba.js",
       "_LangToggle-1eafce58.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js",
       "_vendor-axios-853f16bf.js",
       "_vendor-deepmerge-f3c756fb.js",
@@ -5857,12 +5861,12 @@
     "src": "resources/js/Pages/FrontendPremium/Dynamic.vue"
   },
   "resources/js/Pages/FrontendPremium/Faqs.vue": {
-    "file": "assets/Faqs-60f0c342.js",
+    "file": "assets/Faqs-3dec6594.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/FrontendPremium/FrontendLayout.vue",
       "_SectionBadge-d92de84d.js",
-      "_PageBreadcrumb-edc72425.js",
+      "_PageBreadcrumb-c30c6162.js",
       "_FaqAccordion-927f3caf.js",
       "_vendor-axios-853f16bf.js",
       "_vendor-deepmerge-f3c756fb.js",
@@ -5893,7 +5897,7 @@
       "__plugin-vue_export-helper-c27b6911.js",
       "_NavBrandMark-21ce3bba.js",
       "_LangToggle-1eafce58.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js"
     ],
     "isDynamicEntry": true,
@@ -5907,14 +5911,14 @@
     "css": [
       "assets/FrontendLayout-63932ab6.css"
     ],
-    "file": "assets/FrontendLayout-570c8533.js",
+    "file": "assets/FrontendLayout-60375c20.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "_useRtl-b59a364f.js",
       "_CookieConsentBanner-c49a3b68.js",
       "_NavBrandMark-21ce3bba.js",
       "_LangToggle-1eafce58.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "_vendor-axios-853f16bf.js",
       "_vendor-deepmerge-f3c756fb.js",
@@ -5956,7 +5960,7 @@
     "dynamicImports": [
       "resources/js/Components/heroNetworkThree.js"
     ],
-    "file": "assets/Index-ffeb93c7.js",
+    "file": "assets/Index-ea326352.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/FrontendPremium/FrontendLayout.vue",
@@ -5996,7 +6000,7 @@
       "_CookieConsentBanner-c49a3b68.js",
       "_NavBrandMark-21ce3bba.js",
       "_LangToggle-1eafce58.js",
-      "_ThemeToggle-c376f81c.js"
+      "_ThemeToggle-3191abfc.js"
     ],
     "isDynamicEntry": true,
     "src": "resources/js/Pages/FrontendPremium/Index.vue"
@@ -6037,12 +6041,12 @@
     "src": "resources/js/Pages/FrontendPremium/Layout.vue"
   },
   "resources/js/Pages/FrontendPremium/MetaVerification.vue": {
-    "file": "assets/MetaVerification-6f31f087.js",
+    "file": "assets/MetaVerification-7f5db8ce.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/FrontendPremium/FrontendLayout.vue",
       "_SectionBadge-d92de84d.js",
-      "_PageBreadcrumb-edc72425.js",
+      "_PageBreadcrumb-c30c6162.js",
       "_overlay-libs-7df0e692.js",
       "_MetaVerificationStepper-671d462f.js",
       "_useWorkspaceAccess-0a3404a0.js",
@@ -6075,7 +6079,7 @@
       "__plugin-vue_export-helper-c27b6911.js",
       "_NavBrandMark-21ce3bba.js",
       "_LangToggle-1eafce58.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js",
       "_UiSectionCard-aef7cf82.js",
       "_icon-libs-ebadc247.js"
@@ -6124,7 +6128,7 @@
     "src": "resources/js/Pages/FrontendPremium/MetaVerificationAgreement.vue"
   },
   "resources/js/Pages/FrontendPremium/Pricing.vue": {
-    "file": "assets/Pricing-46e0d481.js",
+    "file": "assets/Pricing-d7e5f996.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/FrontendPremium/FrontendLayout.vue",
@@ -6160,14 +6164,14 @@
       "__plugin-vue_export-helper-c27b6911.js",
       "_NavBrandMark-21ce3bba.js",
       "_LangToggle-1eafce58.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js"
     ],
     "isDynamicEntry": true,
     "src": "resources/js/Pages/FrontendPremium/Pricing.vue"
   },
   "resources/js/Pages/FrontendPremium/Product.vue": {
-    "file": "assets/Product-11e4bee1.js",
+    "file": "assets/Product-e2548ea1.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/FrontendPremium/FrontendLayout.vue",
@@ -6200,7 +6204,7 @@
       "__plugin-vue_export-helper-c27b6911.js",
       "_NavBrandMark-21ce3bba.js",
       "_LangToggle-1eafce58.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js"
     ],
     "isDynamicEntry": true,
@@ -6214,10 +6218,11 @@
     "css": [
       "assets/Salla-e35f76c0.css"
     ],
-    "file": "assets/Salla-3459237b.js",
+    "file": "assets/Salla-74b8518e.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/FrontendPremium/FrontendLayout.vue",
+      "_content-04d50e48.js",
       "_vendor-axios-853f16bf.js",
       "_vendor-deepmerge-f3c756fb.js",
       "_vendor-qs-b384190a.js",
@@ -6247,7 +6252,7 @@
       "__plugin-vue_export-helper-c27b6911.js",
       "_NavBrandMark-21ce3bba.js",
       "_LangToggle-1eafce58.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js"
     ],
     "isDynamicEntry": true,
@@ -6261,12 +6266,12 @@
     "css": [
       "assets/Create-3ac0393b.css"
     ],
-    "file": "assets/Create-ee164b52.js",
+    "file": "assets/Create-e19a5821.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/User/Automation/Layout.vue",
       "_FormInput-8cc8e95b.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormTextArea-c33db6b7.js",
       "_Modal-f78177f7.js",
       "_UiPageHeader-afed99b0.js",
@@ -6299,12 +6304,12 @@
       "_vendor-lodash.isequal-858aa9e6.js",
       "resources/js/Pages/User/Layout/App.vue",
       "resources/js/Pages/User/Layout/Sidebar.vue",
-      "_Menu-caa086c6.js",
+      "_Menu-928a8d0e.js",
       "_OrganizationModal-1c7dce20.js",
       "_realtime-dab33215.js",
       "_LangToggle-1eafce58.js",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js",
       "_useWorkspaceAccess-0a3404a0.js",
       "_overlay-libs-7df0e692.js",
@@ -6327,13 +6332,13 @@
     "css": [
       "assets/Edit-fed3c12e.css"
     ],
-    "file": "assets/Edit-7692fe0c.js",
+    "file": "assets/Edit-ede92f74.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/User/Automation/Layout.vue",
       "_vendor-axios-853f16bf.js",
       "_FormInput-8cc8e95b.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormTextArea-c33db6b7.js",
       "_Modal-f78177f7.js",
       "_UiPageHeader-afed99b0.js",
@@ -6365,12 +6370,12 @@
       "_vendor-lodash.isequal-858aa9e6.js",
       "resources/js/Pages/User/Layout/App.vue",
       "resources/js/Pages/User/Layout/Sidebar.vue",
-      "_Menu-caa086c6.js",
+      "_Menu-928a8d0e.js",
       "_OrganizationModal-1c7dce20.js",
       "_realtime-dab33215.js",
       "_LangToggle-1eafce58.js",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js",
       "_useWorkspaceAccess-0a3404a0.js",
       "_overlay-libs-7df0e692.js",
@@ -6393,7 +6398,7 @@
     "css": [
       "assets/Index-c0c2f279.css"
     ],
-    "file": "assets/Index-3688c4ea.js",
+    "file": "assets/Index-d03db0b6.js",
     "imports": [
       "resources/js/Pages/User/Automation/Layout.vue",
       "_app-core-0ab0583c.js",
@@ -6403,14 +6408,14 @@
       "_ui-vue-libs-8f4e681b.js",
       "_TableBodyRowItem-203b6f22.js",
       "_TableBodyRow-011854d2.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_Pagination-d77da97e.js",
       "_UiEmptyState-5f68b6e2.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "_UiPageHeader-afed99b0.js",
       "resources/js/Pages/User/Layout/App.vue",
       "resources/js/Pages/User/Layout/Sidebar.vue",
-      "_Menu-caa086c6.js",
+      "_Menu-928a8d0e.js",
       "_Modal-f78177f7.js",
       "_overlay-libs-7df0e692.js",
       "_OrganizationModal-1c7dce20.js",
@@ -6419,7 +6424,7 @@
       "_realtime-dab33215.js",
       "_LangToggle-1eafce58.js",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js",
       "_useWorkspaceAccess-0a3404a0.js",
       "_vendor-deepmerge-f3c756fb.js",
@@ -6464,7 +6469,7 @@
     "css": [
       "assets/Builder-b10a0115.css"
     ],
-    "file": "assets/Builder-6a90207b.js",
+    "file": "assets/Builder-990f1665.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "_flow-builder-core-4882ae63.js",
@@ -6501,8 +6506,8 @@
       "_vendor-lodash.isequal-858aa9e6.js",
       "resources/js/Pages/User/Layout/App.vue",
       "resources/js/Pages/User/Layout/Sidebar.vue",
-      "_Menu-caa086c6.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_Menu-928a8d0e.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
       "resources/js/app.js",
@@ -6512,7 +6517,7 @@
       "_realtime-dab33215.js",
       "_LangToggle-1eafce58.js",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "_useWorkspaceAccess-0a3404a0.js",
       "resources/js/Pages/User/Layout/MobileSidebar.vue",
       "_useRtl-b59a364f.js",
@@ -6522,7 +6527,7 @@
     "src": "resources/js/Pages/User/Automation/Flows/Builder.vue"
   },
   "resources/js/Pages/User/Automation/Flows/Index.vue": {
-    "file": "assets/Index-2898521f.js",
+    "file": "assets/Index-c5b2b5c9.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "_vendor-axios-853f16bf.js",
@@ -6557,8 +6562,8 @@
       "_vendor-lodash.isequal-858aa9e6.js",
       "resources/js/Pages/User/Layout/App.vue",
       "resources/js/Pages/User/Layout/Sidebar.vue",
-      "_Menu-caa086c6.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_Menu-928a8d0e.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
       "resources/js/app.js",
@@ -6570,7 +6575,7 @@
       "_realtime-dab33215.js",
       "_LangToggle-1eafce58.js",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "_useWorkspaceAccess-0a3404a0.js",
       "resources/js/Pages/User/Layout/MobileSidebar.vue",
       "_useRtl-b59a364f.js",
@@ -6587,16 +6592,16 @@
     "css": [
       "assets/Layout-d9fcbfe7.css"
     ],
-    "file": "assets/Layout-9dbb6c9a.js",
+    "file": "assets/Layout-b42480fe.js",
     "imports": [
       "resources/js/Pages/User/Layout/App.vue",
       "_app-core-0ab0583c.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "resources/js/Pages/User/Layout/Sidebar.vue",
-      "_Menu-caa086c6.js",
+      "_Menu-928a8d0e.js",
       "_Modal-f78177f7.js",
       "_overlay-libs-7df0e692.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormInput-8cc8e95b.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
@@ -6632,7 +6637,7 @@
       "_realtime-dab33215.js",
       "_LangToggle-1eafce58.js",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "_useWorkspaceAccess-0a3404a0.js",
       "resources/js/Pages/User/Layout/MobileSidebar.vue",
       "_useRtl-b59a364f.js",
@@ -6649,7 +6654,7 @@
     "css": [
       "assets/Index-9f6ed53b.css"
     ],
-    "file": "assets/Index-d610f166.js",
+    "file": "assets/Index-d2b3a470.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/User/Layout/App.vue",
@@ -6685,8 +6690,8 @@
       "_vendor-lodash.clonedeep-7044835d.js",
       "_vendor-lodash.isequal-858aa9e6.js",
       "resources/js/Pages/User/Layout/Sidebar.vue",
-      "_Menu-caa086c6.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_Menu-928a8d0e.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
       "resources/js/app.js",
@@ -6697,7 +6702,7 @@
       "_vendor-sortablejs-9d2007a8.js",
       "_LangToggle-1eafce58.js",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "_useWorkspaceAccess-0a3404a0.js",
       "resources/js/Pages/User/Layout/MobileSidebar.vue",
       "_useRtl-b59a364f.js",
@@ -6709,16 +6714,16 @@
     "src": "resources/js/Pages/User/Billing/Index.vue"
   },
   "resources/js/Pages/User/Billing/InvoiceShow.vue": {
-    "file": "assets/InvoiceShow-802a3b7a.js",
+    "file": "assets/InvoiceShow-82f95fea.js",
     "imports": [
       "resources/js/Pages/User/Layout/App.vue",
       "_InvoiceDetailsShell-8e60a078.js",
       "_app-core-0ab0583c.js",
       "resources/js/Pages/User/Layout/Sidebar.vue",
-      "_Menu-caa086c6.js",
+      "_Menu-928a8d0e.js",
       "_Modal-f78177f7.js",
       "_overlay-libs-7df0e692.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormInput-8cc8e95b.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
@@ -6755,7 +6760,7 @@
       "_realtime-dab33215.js",
       "_LangToggle-1eafce58.js",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "_useWorkspaceAccess-0a3404a0.js",
       "resources/js/Pages/User/Layout/MobileSidebar.vue",
       "_useRtl-b59a364f.js",
@@ -6779,7 +6784,7 @@
     "css": [
       "assets/Plan-7d03528d.css"
     ],
-    "file": "assets/Plan-fe31ec23.js",
+    "file": "assets/Plan-f2ee2e66.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/User/Layout/App.vue",
@@ -6810,10 +6815,10 @@
       "_vendor-lodash.clonedeep-7044835d.js",
       "_vendor-lodash.isequal-858aa9e6.js",
       "resources/js/Pages/User/Layout/Sidebar.vue",
-      "_Menu-caa086c6.js",
+      "_Menu-928a8d0e.js",
       "_Modal-f78177f7.js",
       "_overlay-libs-7df0e692.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormInput-8cc8e95b.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
@@ -6825,7 +6830,7 @@
       "_realtime-dab33215.js",
       "_LangToggle-1eafce58.js",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "_useWorkspaceAccess-0a3404a0.js",
       "resources/js/Pages/User/Layout/MobileSidebar.vue",
       "_useRtl-b59a364f.js",
@@ -6842,7 +6847,7 @@
     "css": [
       "assets/Usage-1c86ba98.css"
     ],
-    "file": "assets/Usage-a271d3e0.js",
+    "file": "assets/Usage-e7bb0bea.js",
     "imports": [
       "resources/js/Pages/User/Layout/App.vue",
       "_app-core-0ab0583c.js",
@@ -6852,10 +6857,10 @@
       "_UiEmptyState-5f68b6e2.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "resources/js/Pages/User/Layout/Sidebar.vue",
-      "_Menu-caa086c6.js",
+      "_Menu-928a8d0e.js",
       "_Modal-f78177f7.js",
       "_overlay-libs-7df0e692.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormInput-8cc8e95b.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
@@ -6891,7 +6896,7 @@
       "_realtime-dab33215.js",
       "_LangToggle-1eafce58.js",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "_useWorkspaceAccess-0a3404a0.js",
       "resources/js/Pages/User/Layout/MobileSidebar.vue",
       "_useRtl-b59a364f.js",
@@ -6908,13 +6913,13 @@
     "css": [
       "assets/Create-b51eb980.css"
     ],
-    "file": "assets/Create-1eadef71.js",
+    "file": "assets/Create-35cb2d0b.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "_vendor-axios-853f16bf.js",
       "resources/js/Pages/User/Layout/App.vue",
       "_FormInput-8cc8e95b.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_WhatsappTemplate-e17a57c3.js",
       "_UiPageHeader-afed99b0.js",
       "__plugin-vue_export-helper-c27b6911.js",
@@ -6942,7 +6947,7 @@
       "_vendor-lodash.clonedeep-7044835d.js",
       "_vendor-lodash.isequal-858aa9e6.js",
       "resources/js/Pages/User/Layout/Sidebar.vue",
-      "_Menu-caa086c6.js",
+      "_Menu-928a8d0e.js",
       "_Modal-f78177f7.js",
       "_overlay-libs-7df0e692.js",
       "_OrganizationModal-1c7dce20.js",
@@ -6951,7 +6956,7 @@
       "_realtime-dab33215.js",
       "_LangToggle-1eafce58.js",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js",
       "_useWorkspaceAccess-0a3404a0.js",
       "_FormPhoneInput-179c8fb7.js",
@@ -6972,7 +6977,7 @@
     "css": [
       "assets/Index-51127e8f.css"
     ],
-    "file": "assets/Index-796b6db4.js",
+    "file": "assets/Index-115a3853.js",
     "imports": [
       "resources/js/Pages/User/Layout/App.vue",
       "_app-core-0ab0583c.js",
@@ -6981,13 +6986,13 @@
       "_AlertModal-5113dff9.js",
       "_useAlertModal-816ff71d.js",
       "_Pagination-d77da97e.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_UiEmptyState-5f68b6e2.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "_UiPageHeader-afed99b0.js",
       "_UiStatCard-76530dc8.js",
       "resources/js/Pages/User/Layout/Sidebar.vue",
-      "_Menu-caa086c6.js",
+      "_Menu-928a8d0e.js",
       "_Modal-f78177f7.js",
       "_overlay-libs-7df0e692.js",
       "_OrganizationModal-1c7dce20.js",
@@ -6998,7 +7003,7 @@
       "_realtime-dab33215.js",
       "_LangToggle-1eafce58.js",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "_useWorkspaceAccess-0a3404a0.js",
       "_vendor-deepmerge-f3c756fb.js",
       "_vendor-qs-b384190a.js",
@@ -7041,7 +7046,7 @@
     "css": [
       "assets/View-f29038e9.css"
     ],
-    "file": "assets/View-becc9475.js",
+    "file": "assets/View-8b6352ac.js",
     "imports": [
       "resources/js/Pages/User/Layout/App.vue",
       "_app-core-0ab0583c.js",
@@ -7059,8 +7064,8 @@
       "_AlertModal-5113dff9.js",
       "_useAlertModal-816ff71d.js",
       "resources/js/Pages/User/Layout/Sidebar.vue",
-      "_Menu-caa086c6.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_Menu-928a8d0e.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormInput-8cc8e95b.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
@@ -7095,7 +7100,7 @@
       "_realtime-dab33215.js",
       "_LangToggle-1eafce58.js",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "_useWorkspaceAccess-0a3404a0.js",
       "_vendor-sortablejs-9d2007a8.js",
       "resources/js/Pages/User/Layout/MobileSidebar.vue",
@@ -7114,13 +7119,13 @@
     "css": [
       "assets/Index-b6c56b79.css"
     ],
-    "file": "assets/Index-58baebc4.js",
+    "file": "assets/Index-9360b89b.js",
     "imports": [
       "resources/js/Pages/User/Layout/App.vue",
       "_vendor-axios-853f16bf.js",
       "_app-core-0ab0583c.js",
       "_FormInput-8cc8e95b.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_WhatsappTemplate-e17a57c3.js",
       "_ui-vue-libs-8f4e681b.js",
       "_media-tools-61be59ec.js",
@@ -7132,8 +7137,8 @@
       "_Modal-f78177f7.js",
       "_utility-libs-3859da4e.js",
       "_Pagination-d77da97e.js",
-      "_ContactInfo-d6875b28.js",
-      "_Menu-caa086c6.js",
+      "_ContactInfo-5a10e9c8.js",
+      "_Menu-928a8d0e.js",
       "resources/js/Pages/User/Layout/Sidebar.vue",
       "_vendor-deepmerge-f3c756fb.js",
       "_vendor-qs-b384190a.js",
@@ -7168,7 +7173,7 @@
       "_realtime-dab33215.js",
       "_LangToggle-1eafce58.js",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/Pages/User/Layout/MobileSidebar.vue",
       "_useRtl-b59a364f.js",
       "_vendor-driver.js-a7d784f9.js"
@@ -7177,7 +7182,7 @@
     "src": "resources/js/Pages/User/Chat/Index.vue"
   },
   "resources/js/Pages/User/Contact/Group.vue": {
-    "file": "assets/Group-d8f59e52.js",
+    "file": "assets/Group-1b98129a.js",
     "imports": [
       "resources/js/Pages/User/Layout/App.vue",
       "_app-core-0ab0583c.js",
@@ -7185,17 +7190,17 @@
       "_Modal-f78177f7.js",
       "_FormInput-8cc8e95b.js",
       "_FormImage-4ff8b646.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_ui-vue-libs-8f4e681b.js",
-      "_ContactTable-144fcdc7.js",
+      "_ContactTable-baa46845.js",
       "resources/js/Pages/User/Layout/Sidebar.vue",
-      "_Menu-caa086c6.js",
+      "_Menu-928a8d0e.js",
       "_OrganizationModal-1c7dce20.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "_realtime-dab33215.js",
       "_LangToggle-1eafce58.js",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js",
       "_useWorkspaceAccess-0a3404a0.js",
       "_overlay-libs-7df0e692.js",
@@ -7243,21 +7248,21 @@
     "css": [
       "assets/Index-c58308d9.css"
     ],
-    "file": "assets/Index-e51daac3.js",
+    "file": "assets/Index-b25ead26.js",
     "imports": [
       "resources/js/Pages/User/Layout/App.vue",
       "_app-core-0ab0583c.js",
       "_FormCheckbox-79a43980.js",
       "_FormInput-8cc8e95b.js",
       "_FormPhoneInput-179c8fb7.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormTextArea-c33db6b7.js",
       "_UiFormSection-35313bda.js",
       "__plugin-vue_export-helper-c27b6911.js",
-      "_ContactTable-144fcdc7.js",
-      "_ContactInfo-d6875b28.js",
+      "_ContactTable-baa46845.js",
+      "_ContactInfo-5a10e9c8.js",
       "resources/js/Pages/User/Layout/Sidebar.vue",
-      "_Menu-caa086c6.js",
+      "_Menu-928a8d0e.js",
       "_Modal-f78177f7.js",
       "_overlay-libs-7df0e692.js",
       "_OrganizationModal-1c7dce20.js",
@@ -7267,7 +7272,7 @@
       "_realtime-dab33215.js",
       "_LangToggle-1eafce58.js",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js",
       "_useWorkspaceAccess-0a3404a0.js",
       "_vendor-deepmerge-f3c756fb.js",
@@ -7312,7 +7317,7 @@
     "css": [
       "assets/Dashboard-7f7dc554.css"
     ],
-    "file": "assets/Dashboard-f492a96e.js",
+    "file": "assets/Dashboard-f9e21dad.js",
     "imports": [
       "resources/js/Pages/User/Layout/App.vue",
       "_UiSectionCard-aef7cf82.js",
@@ -7323,10 +7328,10 @@
       "_MetaVerificationStepper-671d462f.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "resources/js/Pages/User/Layout/Sidebar.vue",
-      "_Menu-caa086c6.js",
+      "_Menu-928a8d0e.js",
       "_Modal-f78177f7.js",
       "_overlay-libs-7df0e692.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormInput-8cc8e95b.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
@@ -7361,7 +7366,7 @@
       "_realtime-dab33215.js",
       "_LangToggle-1eafce58.js",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/Pages/User/Layout/MobileSidebar.vue",
       "_useRtl-b59a364f.js",
       "_vendor-driver.js-a7d784f9.js"
@@ -7377,7 +7382,7 @@
     "css": [
       "assets/Index-ef0878dd.css"
     ],
-    "file": "assets/Index-51e81479.js",
+    "file": "assets/Index-561aa5de.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/User/Layout/App.vue",
@@ -7413,10 +7418,10 @@
       "_vendor-lodash.clonedeep-7044835d.js",
       "_vendor-lodash.isequal-858aa9e6.js",
       "resources/js/Pages/User/Layout/Sidebar.vue",
-      "_Menu-caa086c6.js",
+      "_Menu-928a8d0e.js",
       "_Modal-f78177f7.js",
       "_overlay-libs-7df0e692.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormInput-8cc8e95b.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
@@ -7428,7 +7433,7 @@
       "_realtime-dab33215.js",
       "_LangToggle-1eafce58.js",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "_useWorkspaceAccess-0a3404a0.js",
       "resources/js/Pages/User/Layout/MobileSidebar.vue",
       "_useRtl-b59a364f.js",
@@ -7486,13 +7491,13 @@
     "css": [
       "assets/App-03162e4d.css"
     ],
-    "file": "assets/App-7572a616.js",
+    "file": "assets/App-d653f057.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/User/Layout/Sidebar.vue",
       "_ui-vue-libs-8f4e681b.js",
       "resources/js/Pages/User/Layout/MobileSidebar.vue",
-      "_Menu-caa086c6.js",
+      "_Menu-928a8d0e.js",
       "_useRtl-b59a364f.js",
       "_vendor-driver.js-a7d784f9.js",
       "_vendor-axios-853f16bf.js",
@@ -7522,7 +7527,7 @@
       "_vendor-lodash.isequal-858aa9e6.js",
       "_Modal-f78177f7.js",
       "_overlay-libs-7df0e692.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormInput-8cc8e95b.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
@@ -7533,18 +7538,18 @@
       "_realtime-dab33215.js",
       "_LangToggle-1eafce58.js",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "_useWorkspaceAccess-0a3404a0.js"
     ],
     "isDynamicEntry": true,
     "src": "resources/js/Pages/User/Layout/App.vue"
   },
   "resources/js/Pages/User/Layout/MobileSidebar.vue": {
-    "file": "assets/MobileSidebar-8ac40527.js",
+    "file": "assets/MobileSidebar-d0727e8a.js",
     "imports": [
       "_app-core-0ab0583c.js",
-      "_Menu-caa086c6.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_Menu-928a8d0e.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_useRtl-b59a364f.js",
       "_vendor-axios-853f16bf.js",
       "_vendor-deepmerge-f3c756fb.js",
@@ -7580,7 +7585,7 @@
       "_realtime-dab33215.js",
       "_LangToggle-1eafce58.js",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js",
       "_useWorkspaceAccess-0a3404a0.js",
       "_FormPhoneInput-179c8fb7.js",
@@ -7591,10 +7596,10 @@
     "src": "resources/js/Pages/User/Layout/MobileSidebar.vue"
   },
   "resources/js/Pages/User/Layout/Sidebar.vue": {
-    "file": "assets/Sidebar-505ad21a.js",
+    "file": "assets/Sidebar-50f33b80.js",
     "imports": [
       "_app-core-0ab0583c.js",
-      "_Menu-caa086c6.js",
+      "_Menu-928a8d0e.js",
       "_vendor-axios-853f16bf.js",
       "_vendor-deepmerge-f3c756fb.js",
       "_vendor-qs-b384190a.js",
@@ -7621,7 +7626,7 @@
       "_vendor-lodash.isequal-858aa9e6.js",
       "_Modal-f78177f7.js",
       "_overlay-libs-7df0e692.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormInput-8cc8e95b.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
@@ -7634,7 +7639,7 @@
       "_realtime-dab33215.js",
       "_LangToggle-1eafce58.js",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "_useWorkspaceAccess-0a3404a0.js"
     ],
     "isDynamicEntry": true,
@@ -7648,13 +7653,13 @@
     "css": [
       "assets/Index-998c6468.css"
     ],
-    "file": "assets/Index-4c2f91a9.js",
+    "file": "assets/Index-2a781fe7.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "_ui-vue-libs-8f4e681b.js",
       "resources/js/Pages/User/Layout/App.vue",
       "_UiPageHeader-afed99b0.js",
-      "_Menu-caa086c6.js",
+      "_Menu-928a8d0e.js",
       "_useRtl-b59a364f.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "_vendor-axios-853f16bf.js",
@@ -7685,7 +7690,7 @@
       "resources/js/Pages/User/Layout/Sidebar.vue",
       "_Modal-f78177f7.js",
       "_overlay-libs-7df0e692.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormInput-8cc8e95b.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
@@ -7695,7 +7700,7 @@
       "_realtime-dab33215.js",
       "_LangToggle-1eafce58.js",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "_useWorkspaceAccess-0a3404a0.js",
       "resources/js/Pages/User/Layout/MobileSidebar.vue",
       "_vendor-driver.js-a7d784f9.js"
@@ -7758,7 +7763,7 @@
     "css": [
       "assets/Index-8059f882.css"
     ],
-    "file": "assets/Index-95021a38.js",
+    "file": "assets/Index-1aae7730.js",
     "imports": [
       "resources/js/Pages/User/Settings/Layout.vue",
       "_app-core-0ab0583c.js",
@@ -7769,14 +7774,14 @@
       "_Table-8d9ffede.js",
       "_TableBodyRowItem-203b6f22.js",
       "_TableBodyRow-011854d2.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_Pagination-d77da97e.js",
       "_UiEmptyState-5f68b6e2.js",
       "_useWorkspaceAccess-0a3404a0.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "resources/js/Pages/User/Layout/App.vue",
       "resources/js/Pages/User/Layout/Sidebar.vue",
-      "_Menu-caa086c6.js",
+      "_Menu-928a8d0e.js",
       "_Modal-f78177f7.js",
       "_overlay-libs-7df0e692.js",
       "_OrganizationModal-1c7dce20.js",
@@ -7787,7 +7792,7 @@
       "_realtime-dab33215.js",
       "_LangToggle-1eafce58.js",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "_vendor-deepmerge-f3c756fb.js",
       "_vendor-qs-b384190a.js",
       "_vendor-side-channel-3440de78.js",
@@ -7830,7 +7835,7 @@
     "css": [
       "assets/Show-f7dcfef9.css"
     ],
-    "file": "assets/Show-53b5f6c5.js",
+    "file": "assets/Show-4ebb443a.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/User/Settings/Layout.vue",
@@ -7864,10 +7869,10 @@
       "_vendor-lodash.isequal-858aa9e6.js",
       "resources/js/Pages/User/Layout/App.vue",
       "resources/js/Pages/User/Layout/Sidebar.vue",
-      "_Menu-caa086c6.js",
+      "_Menu-928a8d0e.js",
       "_Modal-f78177f7.js",
       "_overlay-libs-7df0e692.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
       "_icon-libs-ebadc247.js",
@@ -7877,7 +7882,7 @@
       "_realtime-dab33215.js",
       "_LangToggle-1eafce58.js",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "_useWorkspaceAccess-0a3404a0.js",
       "resources/js/Pages/User/Layout/MobileSidebar.vue",
       "_useRtl-b59a364f.js",
@@ -7895,7 +7900,7 @@
     "css": [
       "assets/Automation-31a2baef.css"
     ],
-    "file": "assets/Automation-fdb3b69b.js",
+    "file": "assets/Automation-134c9b59.js",
     "imports": [
       "resources/js/Pages/User/Settings/Layout.vue",
       "_app-core-0ab0583c.js",
@@ -7904,10 +7909,10 @@
       "__plugin-vue_export-helper-c27b6911.js",
       "resources/js/Pages/User/Layout/App.vue",
       "resources/js/Pages/User/Layout/Sidebar.vue",
-      "_Menu-caa086c6.js",
+      "_Menu-928a8d0e.js",
       "_Modal-f78177f7.js",
       "_overlay-libs-7df0e692.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormInput-8cc8e95b.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
@@ -7941,7 +7946,7 @@
       "_realtime-dab33215.js",
       "_LangToggle-1eafce58.js",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "_useWorkspaceAccess-0a3404a0.js",
       "_vendor-sortablejs-9d2007a8.js",
       "resources/js/Pages/User/Layout/MobileSidebar.vue",
@@ -7960,7 +7965,7 @@
     "css": [
       "assets/Contact-b1953169.css"
     ],
-    "file": "assets/Contact-a53a43a9.js",
+    "file": "assets/Contact-e2362378.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/User/Settings/Layout.vue",
@@ -7968,7 +7973,7 @@
       "_ui-vue-libs-8f4e681b.js",
       "_Modal-f78177f7.js",
       "_FormInput-8cc8e95b.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormToggleSwitch-d5a8e6ce.js",
       "_AlertModal-5113dff9.js",
       "_useAlertModal-816ff71d.js",
@@ -8001,12 +8006,12 @@
       "_vendor-lodash.isequal-858aa9e6.js",
       "resources/js/Pages/User/Layout/App.vue",
       "resources/js/Pages/User/Layout/Sidebar.vue",
-      "_Menu-caa086c6.js",
+      "_Menu-928a8d0e.js",
       "_OrganizationModal-1c7dce20.js",
       "_realtime-dab33215.js",
       "_LangToggle-1eafce58.js",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js",
       "_useWorkspaceAccess-0a3404a0.js",
       "_overlay-libs-7df0e692.js",
@@ -8030,12 +8035,12 @@
     "css": [
       "assets/General-5aa62f1e.css"
     ],
-    "file": "assets/General-abf3dc0f.js",
+    "file": "assets/General-1237db27.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/User/Settings/Layout.vue",
       "_FormInput-8cc8e95b.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_ui-vue-libs-8f4e681b.js",
       "_FormToggleSwitch-d5a8e6ce.js",
       "_UiSectionCard-aef7cf82.js",
@@ -8068,14 +8073,14 @@
       "_vendor-lodash.isequal-858aa9e6.js",
       "resources/js/Pages/User/Layout/App.vue",
       "resources/js/Pages/User/Layout/Sidebar.vue",
-      "_Menu-caa086c6.js",
+      "_Menu-928a8d0e.js",
       "_Modal-f78177f7.js",
       "_overlay-libs-7df0e692.js",
       "_OrganizationModal-1c7dce20.js",
       "_realtime-dab33215.js",
       "_LangToggle-1eafce58.js",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
       "_icon-libs-ebadc247.js",
@@ -8096,7 +8101,7 @@
     "css": [
       "assets/Layout-c9e4921d.css"
     ],
-    "file": "assets/Layout-227bf17b.js",
+    "file": "assets/Layout-43100628.js",
     "imports": [
       "resources/js/Pages/User/Layout/App.vue",
       "_app-core-0ab0583c.js",
@@ -8104,10 +8109,10 @@
       "_UiPageHeader-afed99b0.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "resources/js/Pages/User/Layout/Sidebar.vue",
-      "_Menu-caa086c6.js",
+      "_Menu-928a8d0e.js",
       "_Modal-f78177f7.js",
       "_overlay-libs-7df0e692.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormInput-8cc8e95b.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
@@ -8143,7 +8148,7 @@
       "_realtime-dab33215.js",
       "_LangToggle-1eafce58.js",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/Pages/User/Layout/MobileSidebar.vue",
       "_useRtl-b59a364f.js",
       "_vendor-driver.js-a7d784f9.js"
@@ -8159,7 +8164,7 @@
     "css": [
       "assets/Ticket-3c22bd5b.css"
     ],
-    "file": "assets/Ticket-c928152e.js",
+    "file": "assets/Ticket-f08154ef.js",
     "imports": [
       "resources/js/Pages/User/Settings/Layout.vue",
       "_FormToggleSwitch-d5a8e6ce.js",
@@ -8168,10 +8173,10 @@
       "__plugin-vue_export-helper-c27b6911.js",
       "resources/js/Pages/User/Layout/App.vue",
       "resources/js/Pages/User/Layout/Sidebar.vue",
-      "_Menu-caa086c6.js",
+      "_Menu-928a8d0e.js",
       "_Modal-f78177f7.js",
       "_overlay-libs-7df0e692.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormInput-8cc8e95b.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
@@ -8207,7 +8212,7 @@
       "_realtime-dab33215.js",
       "_LangToggle-1eafce58.js",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "_useWorkspaceAccess-0a3404a0.js",
       "resources/js/Pages/User/Layout/MobileSidebar.vue",
       "_useRtl-b59a364f.js",
@@ -8225,7 +8230,7 @@
     "css": [
       "assets/Whatsapp-608fe05d.css"
     ],
-    "file": "assets/Whatsapp-52eaa39b.js",
+    "file": "assets/Whatsapp-3283a925.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/User/Settings/Layout.vue",
@@ -8235,7 +8240,7 @@
       "_overlay-libs-7df0e692.js",
       "_Modal-f78177f7.js",
       "_FormInput-8cc8e95b.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_ui-vue-libs-8f4e681b.js",
       "_FormImageLogo-0b8d0432.js",
       "_FormTextArea-c33db6b7.js",
@@ -8268,12 +8273,12 @@
       "_vendor-lodash.isequal-858aa9e6.js",
       "resources/js/Pages/User/Layout/App.vue",
       "resources/js/Pages/User/Layout/Sidebar.vue",
-      "_Menu-caa086c6.js",
+      "_Menu-928a8d0e.js",
       "_OrganizationModal-1c7dce20.js",
       "_realtime-dab33215.js",
       "_LangToggle-1eafce58.js",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "_useWorkspaceAccess-0a3404a0.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
@@ -8294,12 +8299,12 @@
     "css": [
       "assets/Create-2e5f65d5.css"
     ],
-    "file": "assets/Create-514c46c2.js",
+    "file": "assets/Create-25b059c3.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/User/Layout/App.vue",
       "_FormInput-8cc8e95b.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormTextArea-c33db6b7.js",
       "_UiPageHeader-afed99b0.js",
       "_UiSectionCard-aef7cf82.js",
@@ -8329,7 +8334,7 @@
       "_vendor-lodash.clonedeep-7044835d.js",
       "_vendor-lodash.isequal-858aa9e6.js",
       "resources/js/Pages/User/Layout/Sidebar.vue",
-      "_Menu-caa086c6.js",
+      "_Menu-928a8d0e.js",
       "_Modal-f78177f7.js",
       "_overlay-libs-7df0e692.js",
       "_OrganizationModal-1c7dce20.js",
@@ -8338,7 +8343,7 @@
       "_realtime-dab33215.js",
       "_LangToggle-1eafce58.js",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js",
       "_useWorkspaceAccess-0a3404a0.js",
       "_FormPhoneInput-179c8fb7.js",
@@ -8359,7 +8364,7 @@
     "css": [
       "assets/Index-0888d894.css"
     ],
-    "file": "assets/Index-0779b927.js",
+    "file": "assets/Index-5d460507.js",
     "imports": [
       "resources/js/Pages/User/Layout/App.vue",
       "_app-core-0ab0583c.js",
@@ -8368,10 +8373,10 @@
       "_UiStatCard-76530dc8.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "resources/js/Pages/User/Layout/Sidebar.vue",
-      "_Menu-caa086c6.js",
+      "_Menu-928a8d0e.js",
       "_Modal-f78177f7.js",
       "_overlay-libs-7df0e692.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormInput-8cc8e95b.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
@@ -8407,7 +8412,7 @@
       "_realtime-dab33215.js",
       "_LangToggle-1eafce58.js",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "_useWorkspaceAccess-0a3404a0.js",
       "resources/js/Pages/User/Layout/MobileSidebar.vue",
       "_useRtl-b59a364f.js",
@@ -8430,7 +8435,7 @@
     "css": [
       "assets/View-3ec85ae4.css"
     ],
-    "file": "assets/View-4d92378f.js",
+    "file": "assets/View-d6c92dc6.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/User/Layout/App.vue",
@@ -8464,10 +8469,10 @@
       "_vendor-lodash.clonedeep-7044835d.js",
       "_vendor-lodash.isequal-858aa9e6.js",
       "resources/js/Pages/User/Layout/Sidebar.vue",
-      "_Menu-caa086c6.js",
+      "_Menu-928a8d0e.js",
       "_Modal-f78177f7.js",
       "_overlay-libs-7df0e692.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormInput-8cc8e95b.js",
       "_FormPhoneInput-179c8fb7.js",
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
@@ -8479,7 +8484,7 @@
       "_realtime-dab33215.js",
       "_LangToggle-1eafce58.js",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "_useWorkspaceAccess-0a3404a0.js",
       "resources/js/Pages/User/Layout/MobileSidebar.vue",
       "_useRtl-b59a364f.js",
@@ -8496,7 +8501,7 @@
     "css": [
       "assets/CompanyIndex-08854855.css"
     ],
-    "file": "assets/CompanyIndex-e3789d45.js",
+    "file": "assets/CompanyIndex-6f678098.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "_utility-libs-3859da4e.js",
@@ -8504,7 +8509,7 @@
       "_AlertModal-5113dff9.js",
       "_Modal-f78177f7.js",
       "_FormInput-8cc8e95b.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "_FormToggleSwitch-d5a8e6ce.js",
       "resources/js/Pages/User/Settings/Layout.vue",
@@ -8543,14 +8548,14 @@
       "node_modules/vue-tel-input/dist/vue-tel-input.js",
       "resources/js/Pages/User/Layout/App.vue",
       "resources/js/Pages/User/Layout/Sidebar.vue",
-      "_Menu-caa086c6.js",
+      "_Menu-928a8d0e.js",
       "_OrganizationModal-1c7dce20.js",
       "_ui-vue-libs-8f4e681b.js",
       "_vendor-sortablejs-9d2007a8.js",
       "_realtime-dab33215.js",
       "_LangToggle-1eafce58.js",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "_useWorkspaceAccess-0a3404a0.js",
       "resources/js/Pages/User/Layout/MobileSidebar.vue",
       "_useRtl-b59a364f.js",
@@ -8562,7 +8567,7 @@
     "src": "resources/js/Pages/User/Team/CompanyIndex.vue"
   },
   "resources/js/Pages/User/Team/Index.vue": {
-    "file": "assets/Index-5c7ccee5.js",
+    "file": "assets/Index-ca9a80af.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "resources/js/Pages/User/Settings/Layout.vue",
@@ -8573,7 +8578,7 @@
       "_Table-8d9ffede.js",
       "_TableBodyRowItem-203b6f22.js",
       "_TableBodyRow-011854d2.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_Modal-f78177f7.js",
       "_FormInput-8cc8e95b.js",
       "_vendor-axios-853f16bf.js",
@@ -8602,7 +8607,7 @@
       "_vendor-lodash.isequal-858aa9e6.js",
       "resources/js/Pages/User/Layout/App.vue",
       "resources/js/Pages/User/Layout/Sidebar.vue",
-      "_Menu-caa086c6.js",
+      "_Menu-928a8d0e.js",
       "_OrganizationModal-1c7dce20.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "_ui-vue-libs-8f4e681b.js",
@@ -8610,7 +8615,7 @@
       "_realtime-dab33215.js",
       "_LangToggle-1eafce58.js",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js",
       "_overlay-libs-7df0e692.js",
       "_FormPhoneInput-179c8fb7.js",
@@ -8633,14 +8638,14 @@
     "css": [
       "assets/Add-48cd95f9.css"
     ],
-    "file": "assets/Add-bbbc411c.js",
+    "file": "assets/Add-a636524f.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "_vendor-axios-853f16bf.js",
       "resources/js/Pages/User/Layout/App.vue",
       "_FormCheckbox-79a43980.js",
       "_FormInput-8cc8e95b.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormTextArea-c33db6b7.js",
       "_FormToggleSwitch-d5a8e6ce.js",
       "_HeaderTextArea-42fee8c3.js",
@@ -8675,12 +8680,12 @@
       "_vendor-lodash.clonedeep-7044835d.js",
       "_vendor-lodash.isequal-858aa9e6.js",
       "resources/js/Pages/User/Layout/Sidebar.vue",
-      "_Menu-caa086c6.js",
+      "_Menu-928a8d0e.js",
       "_OrganizationModal-1c7dce20.js",
       "_realtime-dab33215.js",
       "_LangToggle-1eafce58.js",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js",
       "_useWorkspaceAccess-0a3404a0.js",
       "_overlay-libs-7df0e692.js",
@@ -8702,7 +8707,7 @@
     "css": [
       "assets/Edit-6f0069ce.css"
     ],
-    "file": "assets/Edit-17949d51.js",
+    "file": "assets/Edit-463d0422.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "_vendor-axios-853f16bf.js",
@@ -8710,7 +8715,7 @@
       "_HeaderTextArea-42fee8c3.js",
       "_FormCheckbox-79a43980.js",
       "_FormInput-8cc8e95b.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_FormTextArea-c33db6b7.js",
       "_FormToggleSwitch-d5a8e6ce.js",
       "_UiPageHeader-afed99b0.js",
@@ -8744,12 +8749,12 @@
       "_vendor-lodash.clonedeep-7044835d.js",
       "_vendor-lodash.isequal-858aa9e6.js",
       "resources/js/Pages/User/Layout/Sidebar.vue",
-      "_Menu-caa086c6.js",
+      "_Menu-928a8d0e.js",
       "_OrganizationModal-1c7dce20.js",
       "_realtime-dab33215.js",
       "_LangToggle-1eafce58.js",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "resources/js/app.js",
       "_useWorkspaceAccess-0a3404a0.js",
       "_overlay-libs-7df0e692.js",
@@ -8771,7 +8776,7 @@
     "css": [
       "assets/Index-b057964b.css"
     ],
-    "file": "assets/Index-545a7b40.js",
+    "file": "assets/Index-c560f7ee.js",
     "imports": [
       "resources/js/Pages/User/Layout/App.vue",
       "_app-core-0ab0583c.js",
@@ -8782,13 +8787,13 @@
       "resources/js/app.js",
       "_utility-libs-3859da4e.js",
       "_Pagination-d77da97e.js",
-      "_DropdownItemGroup-e778ded3.js",
+      "_DropdownItemGroup-c6e08712.js",
       "_UiEmptyState-5f68b6e2.js",
       "_WhatsappTemplate-e17a57c3.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "_UiPageHeader-afed99b0.js",
       "resources/js/Pages/User/Layout/Sidebar.vue",
-      "_Menu-caa086c6.js",
+      "_Menu-928a8d0e.js",
       "_Modal-f78177f7.js",
       "_overlay-libs-7df0e692.js",
       "_OrganizationModal-1c7dce20.js",
@@ -8796,7 +8801,7 @@
       "_realtime-dab33215.js",
       "_LangToggle-1eafce58.js",
       "_NavBrandMark-21ce3bba.js",
-      "_ThemeToggle-c376f81c.js",
+      "_ThemeToggle-3191abfc.js",
       "_useWorkspaceAccess-0a3404a0.js",
       "_vendor-deepmerge-f3c756fb.js",
       "_vendor-qs-b384190a.js",
@@ -8950,7 +8955,7 @@
       "resources/js/Pages/User/Developer/Index.vue",
       "resources/js/Pages/User/Developer/Menu.vue",
       "resources/js/Pages/User/Layout/App.vue",
-      "_Menu-caa086c6.js",
+      "_Menu-928a8d0e.js",
       "resources/js/Pages/User/Layout/MobileSidebar.vue",
       "resources/js/Pages/User/Layout/Sidebar.vue",
       "resources/js/Pages/User/Notifications/Index.vue",
@@ -8974,7 +8979,7 @@
       "modules/IntelliReply/Pages/User/Index.vue",
       "modules/IntelliReply/Pages/User/Widget.vue"
     ],
-    "file": "assets/app-bf2c8652.js",
+    "file": "assets/app-169de3af.js",
     "imports": [
       "_app-core-0ab0583c.js",
       "_vendor-axios-853f16bf.js",
