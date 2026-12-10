@@ -35,7 +35,8 @@ const TEXTS = { ar: {
     fromVisitor: 'الزائر',
     fromAssistant: 'موتشي',
     fromTeam: 'أنت',
-    showedProducts: (count) => `عرض ${count} منتج`,
+    // Arabic counts: one, two, three to ten, then eleven and up.
+    showedProducts: (count, n) => (n === 1 ? 'عرض منتج واحد' : n === 2 ? 'عرض منتجين' : n <= 10 ? `عرض ${count} منتجات` : `عرض ${count} منتج`),
     replyLabel: 'ردك على الزائر',
     replyPlaceholder: 'اكتب ردك هنا…',
     send: 'إرسال',
@@ -114,7 +115,7 @@ const TEXTS = { ar: {
     fromVisitor: 'Visitor',
     fromAssistant: 'Mochi',
     fromTeam: 'You',
-    showedProducts: (count) => `Showed ${count} products`,
+    showedProducts: (count, n) => `Showed ${count} ${n === 1 ? 'product' : 'products'}`,
     replyLabel: 'Your reply to the visitor',
     replyPlaceholder: 'Type your reply…',
     send: 'Send',
@@ -169,7 +170,9 @@ const API = '/api/salla/panel';
 const root = document.getElementById('panel');
 let AR = document.documentElement.lang !== 'en';
 let TEXT = AR ? TEXTS.ar : TEXTS.en;
-let LOCALE = AR ? 'ar-SA' : 'en-US';
+// Western digits in Arabic too, like Salla's dashboard and the visitor numbers next to them.
+const ARABIC_LOCALE = 'ar-SA-u-nu-latn';
+let LOCALE = AR ? ARABIC_LOCALE : 'en-US';
 let panelToken = null;
 
 function el(tag, attrs, children) {
@@ -446,7 +449,7 @@ function chatRow(item) {
             el('strong', {}, [el('bdi', { text: visitorName(item.name) })]),
             el('time', { datetime: item.at || '', text: item.at ? date(item.at, true) : '' }),
         ]),
-        el('span', { class: 'chat-last' }, [el('bdi', { text: item.last_message })]),
+        el('span', { class: 'chat-last', dir: 'auto', text: item.last_message }),
         item.needs_team ? el('span', { class: 'chat-new', text: TEXT.needsTeam }) : null,
     ]);
 }
@@ -476,7 +479,7 @@ function threadView() {
         el('div', { class: 'thread', tabindex: '0' }, open.messages.map((message) => el('div', { class: `bubble from-${message.from}` }, [
             el('span', { class: 'bubble-who', text: `${who[message.from]} · ${date(message.at, true)}` }),
             el('p', { dir: 'auto', text: message.text }),
-            message.products ? el('span', { class: 'bubble-who', text: TEXT.showedProducts(number(message.products)) }) : null,
+            message.products ? el('span', { class: 'bubble-who', text: TEXT.showedProducts(number(message.products), Number(message.products)) }) : null,
         ]))),
         el('form', { class: 'reply', onsubmit: async (event) => {
             event.preventDefault();
@@ -684,6 +687,7 @@ input[type=text],select,textarea{width:100%;min-height:44px;padding:10px 12px;bo
 input[type=color]{width:64px;height:44px;padding:4px;border:1px solid #6B7280;border-radius:10px;background:var(--surface);cursor:pointer}
 textarea{resize:vertical}
 ::placeholder{color:var(--muted)}
+html[dir=rtl] input:placeholder-shown,html[dir=rtl] textarea:placeholder-shown{direction:rtl;text-align:right}
 .check{display:flex;gap:12px;align-items:flex-start}
 .check input{width:22px;height:22px;margin:2px 0 0;flex-shrink:0;accent-color:var(--fill)}
 .field .hint,.check .hint{margin-top:0}
@@ -703,7 +707,7 @@ textarea{resize:vertical}
 .chat-row.is-open{background:var(--track)}
 .chat-top{display:flex;justify-content:space-between;gap:8px;font-size:14px}
 .chat-top time{flex-shrink:0;font-size:12px;color:var(--muted)}
-.chat-last{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-last{display:block;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:match-parent}
 .chat-new{align-self:flex-start;font-size:12px;font-weight:600;color:var(--on)}
 .chat-empty{color:var(--muted)}
 .thread-card{display:flex;flex-direction:column;gap:12px}
@@ -741,7 +745,7 @@ function followSalla(layout) {
     setTheme(layout.theme);
     AR = !String(layout.locale || (layout.dir === 'ltr' ? 'en' : 'ar')).toLowerCase().startsWith('en');
     TEXT = AR ? TEXTS.ar : TEXTS.en;
-    LOCALE = AR ? 'ar-SA' : 'en-US';
+    LOCALE = AR ? ARABIC_LOCALE : 'en-US';
     document.documentElement.lang = AR ? 'ar' : 'en';
     document.documentElement.dir = AR ? 'rtl' : 'ltr';
 }
