@@ -91,7 +91,7 @@ class WebWidgetAssistantContext
         }
 
         if ($this->offersPricingCard($widget)) {
-            $lines[] = 'When the visitor asks about prices or plans, answer briefly and end your reply with the marker [[CARD:pricing]] to show the pricing card under your message.';
+            $lines[] = 'When the visitor asks about prices or plans, answer briefly and end your reply with the marker [[CARD:pricing]] to show the pricing card under your message. The card shows Botzo\'s own plans only: for the prices of the Botzo app for Salla stores, answer from its document and do not add the card.';
             $lines[] = 'When the visitor wants a demo, a call, a consultation, or to talk to sales about subscribing, say one short line (for example: أبشر! عبّ بياناتك وفريقنا يتواصل معك على واتساب 👇) and end your reply with the marker [[CARD:demo]] to show the booking form. Do not ask for their name or number in the chat; the form collects them. Use this marker instead of opening a demo page.';
         }
 
