@@ -65,6 +65,15 @@ class PlatformMochiLoaderTest extends TestCase
         $this->get('/')->assertSee('data-key="'.$widget->public_key.'"', false);
     }
 
+    public function test_the_salla_page_and_its_privacy_policy_leave_the_site_assistant_out(): void
+    {
+        $widget = $this->siteWidget();
+        \App\Models\Page::create(['name' => 'salla-app-privacy-policy', 'content' => 'سياسة']);
+
+        $this->get('/salla')->assertOk()->assertDontSee('data-key="'.$widget->public_key.'"', false);
+        $this->get('/pages/salla-app-privacy-policy')->assertOk()->assertDontSee('data-key="'.$widget->public_key.'"', false);
+    }
+
     public function test_our_pages_ask_for_the_loader_by_its_content_so_an_old_browser_copy_is_skipped(): void
     {
         $this->siteWidget();

@@ -581,7 +581,12 @@
 
         @inertia
 
-        @if (($isPublicFrontendPage || str_starts_with((string) ($page['component'] ?? ''), 'User/')) && $siteWidgetKey)
+        @php
+            // The Salla page and its privacy policy show only what Salla merchants get (Salla's review),
+            // and Botzo's own site assistant talks about WhatsApp, so it stays off there.
+            $isSallaSitePage = ($page['component'] ?? '') === 'FrontendPremium/Salla' || ! empty($page['props']['sallaSite'] ?? null);
+        @endphp
+        @if (($isPublicFrontendPage || str_starts_with((string) ($page['component'] ?? ''), 'User/')) && $siteWidgetKey && ! $isSallaSitePage)
         <script src="{{ $siteWidgetSrc }}" data-key="{{ $siteWidgetKey }}" async></script>
         @endif
 

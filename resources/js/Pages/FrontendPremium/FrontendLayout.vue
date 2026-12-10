@@ -484,11 +484,18 @@
         }
     });
 
+    // Botzo's own site assistant talks about WhatsApp, so a page with its own site (the Salla page)
+    // hides it, also when the visitor arrives from another page without a reload.
+    const SITE_WIDGET_OFF = 'botzo-site-widget-off';
+    watch(() => !!props.site, (own) => document.documentElement.classList.toggle(SITE_WIDGET_OFF, own));
+
     onMounted(() => {
         parseSocials();
+        document.documentElement.classList.toggle(SITE_WIDGET_OFF, !!props.site);
     });
 
     onBeforeUnmount(() => {
+        document.documentElement.classList.remove(SITE_WIDGET_OFF);
         // Clean up: ensure body scroll is restored
         document.body.style.position = '';
         document.body.style.top = '';
@@ -497,6 +504,10 @@
         document.body.style.overflow = '';
     });
 </script>
+
+<style>
+html.botzo-site-widget-off #botzo-widget { display: none !important; }
+</style>
 
 <style scoped>
 .footer-social-icon {
