@@ -1,5 +1,5 @@
 <template>
-    <FrontendLayout :companyConfig="props.companyConfig" :pages="props.pages">
+    <FrontendLayout :companyConfig="props.companyConfig" :pages="props.pages" :site="site">
         <div class="sl" :dir="isAr ? 'rtl' : 'ltr'">
             <!-- Hero -->
             <section class="sl-hero" aria-labelledby="sl-hero-title">
@@ -205,7 +205,7 @@
             </section>
 
             <!-- FAQ -->
-            <section class="sl-section sl-soft" aria-labelledby="sl-faq-title">
+            <section id="sl-faq" class="sl-section sl-soft" aria-labelledby="sl-faq-title">
                 <div class="sl-wrap sl-split">
                     <div class="sl-split-head">
                         <p class="sl-label">{{ t.faqKicker }}</p>
@@ -250,6 +250,25 @@
     const isAr = computed(() => String(page.props.currentLanguage || 'ar').toLowerCase().startsWith('ar'));
     const t = computed(() => CONTENT[isAr.value ? 'ar' : 'en']);
     const installLabel = computed(() => (props.listed ? t.value.install : t.value.installSoon));
+
+    // Salla reviewers asked that this page show only what Salla merchants get: no links to the WhatsApp site.
+    const site = computed(() => ({
+        home: '/salla',
+        nav: [
+            { label: t.value.nav.features, href: '#sl-features' },
+            { label: t.value.nav.try, href: '#sl-try' },
+            { label: t.value.nav.pricing, href: '#sl-pricing' },
+            { label: t.value.nav.faq, href: '#sl-faq' },
+        ],
+        cta: { label: installLabel.value, href: props.installUrl },
+        footerTitle: t.value.nav.footerTitle,
+        footerLinks: [
+            { label: t.value.privacy, href: '/pages/salla-app-privacy-policy' },
+            { label: 'support@botzo.sa', href: 'mailto:support@botzo.sa', ltr: true },
+            { label: '0535200404', href: 'tel:+966535200404', ltr: true },
+        ],
+        tagline: t.value.nav.tagline,
+    }));
 
     const icon = (name, size) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
     const num = (n) => Number(n).toLocaleString('en-US');

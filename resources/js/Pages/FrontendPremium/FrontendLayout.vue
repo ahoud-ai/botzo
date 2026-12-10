@@ -5,13 +5,16 @@
             <div class="px-5 md:px-10 lg:px-20 2xl:px-32 py-6 lg:py-8">
                 <div class="flex justify-between items-center">
                     <!-- Group 1: logo -->
-                    <Link href="/" class="premium-brand-lockup shrink-0">
-                        <NavBrandMark class="hidden lg:block" variant="desktop" />
-                        <NavBrandMark class="lg:hidden" variant="mobile" />
+                    <Link :href="site ? site.home : '/'" class="premium-brand-lockup shrink-0">
+                        <NavBrandMark class="hidden lg:block" variant="desktop" :tagline="!site" />
+                        <NavBrandMark class="lg:hidden" variant="mobile" :tagline="!site" />
                     </Link>
 
-                    <!-- Group 2: desktop nav links -->
-                    <nav class="hidden lg:flex items-center gap-8">
+                    <!-- Group 2: desktop nav links (a page with its own site, like /salla, links within itself) -->
+                    <nav v-if="site" class="hidden lg:flex items-center gap-8">
+                        <a v-for="item in site.nav" :key="item.href" :href="item.href" class="text-base leading-6 text-black dark:text-white hover:opacity-70 transition-opacity">{{ item.label }}</a>
+                    </nav>
+                    <nav v-else class="hidden lg:flex items-center gap-8">
                         <Link href="/#section2" class="text-base leading-6 text-black dark:text-white hover:opacity-70 transition-opacity">{{ $t('Features') }}</Link>
                         <Link href="/#section3" class="text-base leading-6 text-black dark:text-white hover:opacity-70 transition-opacity">{{ $t('How it works') }}</Link>
                         <Link href="/pricing" class="text-base leading-6 text-black dark:text-white hover:opacity-70 transition-opacity" :class="page.url === '/pricing' ? 'font-semibold' : ''">{{ $t('Pricing') }}</Link>
@@ -57,7 +60,10 @@
                         <ThemeToggle />
                         <LangToggle v-if="page.props.languages && page.props.languages.length > 1" :languages="page.props.languages" :currentLanguage="currentLanguageCode" />
 
-                        <template v-if="!isAuthenticated">
+                        <a v-if="site" :href="site.cta.href" rel="noopener" class="hidden lg:inline-flex h-11 px-5 items-center justify-center rounded-xl bg-[#25d366] text-[#04130a] font-semibold text-base leading-5 hover:brightness-95 transition">
+                            {{ site.cta.label }}
+                        </a>
+                        <template v-else-if="!isAuthenticated">
                             <Link href="/login" class="hidden lg:inline-flex h-11 w-[140px] items-center justify-center rounded-xl bg-[#25d366] text-[#04130a] font-semibold text-base leading-5 hover:brightness-95 transition">
                                 {{ $t('Login') }}
                             </Link>
@@ -106,7 +112,12 @@
                         </div>
 
                         <!-- Navigation Links -->
-                        <nav class="space-y-2">
+                        <nav v-if="site" class="space-y-2">
+                            <a v-for="item in site.nav" :key="item.href" :href="item.href" @click="showMobileMenu = false" class="block px-4 py-3 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 transition-colors font-medium text-black dark:text-white">
+                                {{ item.label }}
+                            </a>
+                        </nav>
+                        <nav v-else class="space-y-2">
                             <Link href="/#section2" @click="showMobileMenu = false" class="block px-4 py-3 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 transition-colors font-medium text-black dark:text-white">
                                 {{ $t('Features') }}
                             </Link>
@@ -171,7 +182,10 @@
 
                         <!-- Action Buttons (Mobile) -->
                         <div class="mt-6 pt-6 border-t border-[#cfd8e3] dark:border-white/10 space-y-3">
-                            <template v-if="!isAuthenticated">
+                            <a v-if="site" :href="site.cta.href" rel="noopener" @click="showMobileMenu = false" class="block w-full text-center px-4 py-3 bg-[#25d366] text-[#04130a] hover:brightness-95 rounded-xl transition font-semibold">
+                                {{ site.cta.label }}
+                            </a>
+                            <template v-else-if="!isAuthenticated">
                                 <Link href="/login" @click="showMobileMenu = false" class="block w-full text-center px-4 py-3 border border-[#cfd8e3] dark:border-white/10 text-black dark:text-white hover:bg-black/5 dark:hover:bg-white/5 rounded-xl transition-colors font-medium">
                                     {{ $t('Login') }}
                                 </Link>
@@ -209,8 +223,18 @@
                  without having to hand-duplicate each of those colors. -->
             <div class="dark flex flex-col items-center gap-[72px]">
                 <div class="flex w-full flex-col items-center gap-10 lg:flex-row lg:items-center lg:justify-between lg:gap-0" dir="ltr">
+                    <!-- A page with its own site lists only its own links -->
+                    <div v-if="site" class="flex w-full flex-col items-end gap-[18px] text-right lg:w-[229.56px]">
+                        <h4 dir="auto" class="w-full text-base font-semibold leading-[20px] text-black dark:text-white">{{ site.footerTitle }}</h4>
+                        <ul class="flex w-full flex-col items-end gap-3">
+                            <li v-for="item in site.footerLinks" :key="item.href">
+                                <a :href="item.href" :dir="item.ltr ? 'ltr' : 'auto'" class="text-sm leading-6 text-[#8899aa] transition-colors hover:text-[#25d366]">{{ item.label }}</a>
+                            </li>
+                        </ul>
+                    </div>
+
                     <!-- More about Botzo -->
-                    <div class="flex w-full flex-col items-end gap-[18px] text-right lg:w-[229.56px]">
+                    <div v-if="!site" class="flex w-full flex-col items-end gap-[18px] text-right lg:w-[229.56px]">
                         <h4 dir="auto" class="w-full text-base font-semibold leading-[20px] text-black dark:text-white">{{ $t('More about Botzo') }}</h4>
                         <ul class="flex w-full flex-col items-end gap-3">
                             <li v-for="item in footerMoreLinks" :key="item.href">
@@ -220,7 +244,7 @@
                     </div>
 
                     <!-- Product -->
-                    <div class="flex w-full flex-col items-end gap-[18px] text-right lg:w-[229.56px]">
+                    <div v-if="!site" class="flex w-full flex-col items-end gap-[18px] text-right lg:w-[229.56px]">
                         <h4 dir="auto" class="w-full text-base font-semibold leading-[20px] text-black dark:text-white">{{ $t('Product') }}</h4>
                         <ul class="flex w-full flex-col items-end gap-3">
                             <li v-for="item in footerProductLinks" :key="item.href">
@@ -231,13 +255,13 @@
 
                     <!-- Logo, tagline, socials -->
                     <div class="flex w-full flex-col items-end gap-4 lg:w-[367.3px]">
-                        <NavBrandMark variant="desktop" />
+                        <NavBrandMark variant="desktop" :tagline="!site" />
                         <p dir="auto" class="w-full text-right text-sm leading-6 text-[#8899aa]">
-                            {{ $t('WhatsApp automation platform powered by AI for the Saudi market. Make WhatsApp sell for you — 24 hours a day.') }}
+                            {{ site ? site.tagline : $t('WhatsApp automation platform powered by AI for the Saudi market. Make WhatsApp sell for you — 24 hours a day.') }}
                         </p>
                         <div class="flex items-center justify-end gap-2 pt-1" dir="ltr">
                             <a
-                                v-if="whatsappSocialLink"
+                                v-if="whatsappSocialLink && !site"
                                 :href="whatsappSocialLink"
                                 target="_blank"
                                 rel="noopener noreferrer"
@@ -330,7 +354,12 @@
     import LangToggle from '@/Components/LangToggle.vue';
     import ThemeToggle from '@/Components/ThemeToggle.vue';
 
-    const props = defineProps(['companyConfig', 'pages']);
+    /**
+     * site: a page that stands as its own site (the Salla app page) replaces the header links, the
+     * login button and the footer links with its own: { home, nav: [{label, href}], cta: {label, href},
+     * footerTitle, footerLinks: [{label, href, ltr?}], tagline }.
+     */
+    const props = defineProps({ companyConfig: { default: null }, pages: { default: null }, site: { type: Object, default: null } });
 
     const page = usePage();
     const currentYear = new Date().getFullYear();

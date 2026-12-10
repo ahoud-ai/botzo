@@ -4,6 +4,11 @@
             type: String,
             default: 'desktop', // 'desktop' | 'mobile'
         },
+        // "WhatsApp & Meta Solutions" under the logo; off where WhatsApp is not offered (the Salla page).
+        tagline: {
+            type: Boolean,
+            default: true,
+        },
     });
 </script>
 
@@ -30,6 +35,7 @@
                 style="left: 0; top: 58.93%; width: 100%; height: 27.78%;"
             >
             <p
+                v-if="tagline"
                 class="absolute whitespace-nowrap leading-none"
                 :style="variant === 'mobile'
                     ? { left: '2.48px', top: '36.98px', fontSize: '2.791px', letterSpacing: '0.1116px' }
@@ -57,6 +63,7 @@
                 style="left: 0; top: 58.93%; width: 100%; height: 27.78%;"
             >
             <p
+                v-if="tagline"
                 class="absolute whitespace-nowrap leading-none"
                 :style="variant === 'mobile'
                     ? { left: '2.47px', top: '36.8px', fontSize: '2.777px', letterSpacing: '0.1111px' }

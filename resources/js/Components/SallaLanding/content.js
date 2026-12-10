@@ -15,6 +15,14 @@ export const CONTENT = {
         seeFeatures: 'شوف المزايا',
         chips: ['تجربة مجانية 7 أيام', 'تثبيت بضغطة', 'الدفع عن طريق سلة'],
         demoLabel: 'جرّب موتشي',
+        nav: {
+            features: 'المميزات',
+            try: 'جرّب موتشي',
+            pricing: 'الأسعار',
+            faq: 'الأسئلة الشائعة',
+            footerTitle: 'بوتزو لمتاجر سلة',
+            tagline: 'موتشي مساعد ذكي يرد على عملاء متجرك في سلة، ويرشّح لهم منتجاتك ويتابع طلباتهم، على مدار الساعة.',
+        },
         demoTitle: 'كدا يرد موتشي على عملاء متجرك',
         demoLead: 'ثلاث مواقف تصير كل يوم في أي متجر، وموتشي يتصرف فيها لحاله.',
         samples: {
@@ -135,6 +143,14 @@ export const CONTENT = {
         seeFeatures: 'See the features',
         chips: ['7-day free trial', 'One-click install', 'Billed through Salla'],
         demoLabel: 'Try Mochi',
+        nav: {
+            features: 'Features',
+            try: 'Try Mochi',
+            pricing: 'Pricing',
+            faq: 'FAQs',
+            footerTitle: 'Botzo for Salla',
+            tagline: 'Mochi is an AI assistant that answers your Salla store\'s customers, suggests your products and tracks their orders, around the clock.',
+        },
         demoTitle: 'How Mochi answers your customers',
         demoLead: 'Three moments that happen every day in any store, and Mochi handles them on its own.',
         samples: {
