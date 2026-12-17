@@ -1995,9 +1995,25 @@
         }
     }[LOCALE];
 
+    // A label such as "بوتزو botzo.sa" is for reading: the web address is not said aloud.
+    function spokenBusiness() {
+        var label = String(state.settings.business_label || '').replace(/\S+\.[a-z]{2,}\S*/gi, '').trim();
+        return label || (LOCALE === 'en' ? 'the team' : 'فريقنا');
+    }
+
     var RESUME_KEY = 'botzo_widget_resume_call_' + KEY;
     var IDLE_SECONDS = 60;
     var MAX_RECONNECTS = 2;
+    // Speech this long interrupts Mochi; a cough or a click does not.
+    var BARGE_IN_MS = 450;
+    // A short sound transcribed below this average certainty is a guess at noise. Longer unclear speech
+    // still gets an answer: Mochi hears the sound itself, better than the transcription does.
+    var MIN_CONFIDENCE = 0.5;
+    var SHORT_SOUND_MS = 1500;
+
+    function spokenWords(text) {
+        return String(text || '').toLowerCase().replace(new RegExp('[^\\p{L}\\p{M}\\p{N}\\s]', 'gu'), ' ').split(/\s+/).filter(Boolean);
+    }
     var DEBUG = readStore('localStorage', 'botzo_widget_debug') === '1';
 
     var call = null;
@@ -2021,7 +2037,7 @@
                 return voice.fallback(VOICE_TEXT.noMic);
             }
 
-            call = { id: null, pc: null, dc: null, mic: null, audio: null, startedAt: 0, muted: false, timers: [], lines: [], userLine: null, botLine: null, pendingNav: null, ended: false,
+            call = { id: null, pc: null, dc: null, mic: null, audio: null, startedAt: 0, muted: false, timers: [], lines: [], userLine: null, botLine: null, pendingNav: null, responding: false, speakNext: false, playing: false, overlap: false, sounds: {}, cut: false, resumes: 0, spoken: '', ended: false,
                 resume: !!options.resume, retries: options.retries || 0, stoppedSpeakingAt: 0 };
             // iOS plays call audio only from an element started inside the tap.
             call.audio = document.createElement('audio');
@@ -2047,7 +2063,8 @@
                     return request('POST', '/voice/start', {
                         page_url: window.location.href.slice(0, 2000),
                         page_title: (document.title || '').slice(0, 300),
-                        locale: LOCALE
+                        locale: LOCALE,
+                        gated: true
                     });
                 }, function () {
                     voice.stop(true);
@@ -2112,12 +2129,12 @@
             dc.onopen = function () {
                 call.startedAt = Date.now();
                 voice.status(VOICE_TEXT.listening);
-                // Mochi speaks first: a short greeting and an open question, then it listens.
+                // Mochi speaks first. The words are fixed: a described greeting came out with the roles reversed.
                 voice.send({ type: 'response.create', response: { instructions: call.resume ? (LOCALE === 'en'
-                    ? 'The call just continued after a page change or a short drop: say "We are back" in two or three words and continue from where you were. Then listen.'
-                    : 'المكالمة رجعت بعد ما انتقلتوا لصفحة ثانية أو قطع النت لحظة: قل «كمّلنا» بكلمة قصيرة وكمّل من حيث وقفتوا، بعدها اسمعه.') : LOCALE === 'en'
-                    ? 'Start the call now: greet the visitor warmly in one short sentence, say you are ' + (state.settings.assistant_name || 'the assistant') + ' from ' + (state.settings.business_label || 'us') + ', and ask how you can help. Then stop and listen.'
-                    : 'ابدأ المكالمة الحين: رحّب بالزائر بجملة وحدة قصيرة باللهجة السعودية الخفيفة، عرّف بنفسك إنك ' + (state.settings.assistant_name || 'المساعد') + ' من ' + (state.settings.business_label || 'فريقنا') + '، واسأله وش تقدر تساعده فيه. بعدها اسكت واسمعه.' } });
+                    ? 'The call just continued after a page change or a short drop: say exactly "We are back, go ahead." and nothing else. Then listen.'
+                    : 'المكالمة رجعت بعد ما انتقلتوا لصفحة ثانية أو قطع النت لحظة: قل «كمّلنا، تفضل» ولا تزد عليها شيئاً، بعدها اسمعه.') : LOCALE === 'en'
+                    ? 'Say exactly this, warmly, and nothing else: Hi! This is ' + (state.settings.assistant_name || 'the assistant') + ' from ' + spokenBusiness() + '. How can I help you?'
+                    : 'قل هذه الجملة كما هي بصوت ودود، ولا تزد عليها شيئاً: هلا والله! معك ' + (state.settings.assistant_name || 'المساعد') + ' من ' + spokenBusiness() + '، كيف أقدر أساعدك؟' } });
                 call.timers.push(setTimeout(function () {
                     voice.stop();
                 }, Math.max(30, session.max_seconds || 300) * 1000));
@@ -2173,24 +2190,41 @@
         event: function (data) {
             switch (data.type) {
                 case 'input_audio_buffer.speech_started':
-                    voice.idle();
-                    if (call.botLine && !call.botLine.done) {
-                        // Barge-in: stop Mochi right away and keep what was said so far.
-                        voice.send({ type: 'output_audio_buffer.clear' });
-                        call.botLine.done = true;
-                        call.botLine.interrupted = true;
-                        voice.saveLine('assistant', call.botLine.text);
-                        call.botLine = null;
+                    call.sounds[data.item_id] = data.audio_start_ms;
+                    call.overlap = call.playing || call.responding;
+                    clearTimeout(call.bargeTimer);
+                    if (call.overlap) {
+                        call.bargeTimer = setTimeout(voice.interrupt, BARGE_IN_MS);
+                        break;
                     }
-                    call.userLine = { text: '', partial: true };
                     voice.status(VOICE_TEXT.listening);
-                    voice.captions();
                     break;
                 case 'input_audio_buffer.speech_stopped':
+                    clearTimeout(call.bargeTimer);
                     call.stoppedSpeakingAt = Date.now();
-                    voice.status(VOICE_TEXT.thinking);
+                    call.sounds[data.item_id] = data.audio_end_ms - call.sounds[data.item_id];
+                    if (!call.playing && !call.responding) {
+                        voice.status(VOICE_TEXT.thinking);
+                    }
+                    break;
+                case 'error':
+                    if (DEBUG) {
+                        console.info('[botzo widget] error: ' + JSON.stringify(data.error));
+                    }
+                    if (data.error && data.error.code === 'conversation_already_has_active_response') {
+                        call.speakNext = true;
+                    } else {
+                        call.responding = false;
+                    }
+                    break;
+                case 'response.created':
+                    call.responding = true;
+                    break;
+                case 'output_audio_buffer.cleared':
+                    call.playing = false;
                     break;
                 case 'output_audio_buffer.started':
+                    call.playing = true;
                     if (DEBUG && call.stoppedSpeakingAt) {
                         console.info('[botzo widget] reply latency: ' + (Date.now() - call.stoppedSpeakingAt) + ' ms');
                     }
@@ -2202,13 +2236,33 @@
                     voice.captions();
                     break;
                 case 'conversation.item.input_audio_transcription.completed':
-                    var heard = String(data.transcript || (call.userLine && call.userLine.text) || '').trim();
+                    var heard = String(data.transcript || '').trim();
                     call.userLine = null;
-                    if (heard) {
-                        call.lines.push({ from: 'visitor', text: heard });
-                        voice.saveLine('user', heard);
+                    if (!voice.isSpeech(heard, data.logprobs, call.sounds[data.item_id])) {
+                        // Noise: forget it, so it never gets an answer.
+                        voice.send({ type: 'conversation.item.delete', item_id: data.item_id });
+                        if (!call.playing && !call.responding) {
+                            voice.status(VOICE_TEXT.listening);
+                        }
+                        voice.captions();
+                        // The noise had cut Mochi off: carry on rather than leave the visitor in silence.
+                        if (call.cut && call.resumes < 2) {
+                            call.resumes++;
+                            voice.speak();
+                        }
+                        call.cut = false;
+                        break;
                     }
+                    call.cut = false;
+                    call.lines.push({ from: 'visitor', text: heard });
+                    voice.saveLine('user', heard);
+                    voice.idle();
                     voice.captions();
+                    voice.speak();
+                    break;
+                case 'conversation.item.input_audio_transcription.failed':
+                    call.userLine = null;
+                    voice.speak();
                     break;
                 case 'response.output_audio_transcript.delta':
                     if (!call.botLine || call.botLine.done) {
@@ -2216,6 +2270,7 @@
                         call.lines.push({ from: 'assistant', line: call.botLine });
                     }
                     call.botLine.text += data.delta || '';
+                    call.spoken = call.botLine.text;
                     voice.status(VOICE_TEXT.speaking);
                     voice.captions();
                     break;
@@ -2228,25 +2283,91 @@
                     voice.captions();
                     break;
                 case 'output_audio_buffer.stopped':
+                    call.playing = false;
                     voice.status(VOICE_TEXT.listening);
                     voice.idle();
-                    if (call.pendingNav) {
-                        var action = call.pendingNav;
-                        call.pendingNav = null;
-                        voice.navigate(action);
-                    }
+                    voice.openPending();
                     break;
                 case 'response.done':
-                    ((data.response && data.response.output) || []).forEach(function (item) {
-                        if (item.type === 'function_call') {
-                            voice.tool(item);
+                    call.responding = false;
+                    var output = (data.response && data.response.output) || [];
+                    var spoke = output.some(function (item) { return item.type === 'message'; });
+                    output.forEach(function (item) {
+                        if (item.type === 'function_call' && data.response.status === 'completed') {
+                            voice.tool(item, spoke);
                         }
                     });
+                    if (call.speakNext) {
+                        call.speakNext = false;
+                        voice.speak();
+                    }
                     break;
             }
         },
 
-        tool: function (item) {
+        // One reply at a time: a request made during a reply waits for it to finish.
+        speak: function () {
+            if (!call || call.ended) {
+                return;
+            }
+            if (call.responding) {
+                call.speakNext = true;
+                return;
+            }
+            call.responding = true;
+            voice.status(VOICE_TEXT.thinking);
+            voice.send({ type: 'response.create' });
+        },
+
+        // Barge-in: the visitor keeps talking over Mochi, so it stops and what it said so far is kept.
+        interrupt: function () {
+            if (!call || call.ended) {
+                return;
+            }
+            if (call.responding) {
+                voice.send({ type: 'response.cancel' });
+            }
+            voice.send({ type: 'output_audio_buffer.clear' });
+            call.playing = false;
+            call.cut = true;
+            call.pendingNav = null;
+            if (call.botLine) {
+                call.botLine.interrupted = true;
+                if (!call.botLine.done) {
+                    call.botLine.done = true;
+                    voice.saveLine('assistant', call.botLine.text);
+                }
+                call.botLine = null;
+            }
+            voice.status(VOICE_TEXT.listening);
+            voice.captions();
+        },
+
+        // Words from a person, not a guess at background noise and not Mochi's own voice from the speaker.
+        isSpeech: function (text, logprobs, duration) {
+            var words = spokenWords(text);
+            if (!words.length) {
+                return false;
+            }
+            if (logprobs && logprobs.length) {
+                var sum = logprobs.reduce(function (total, token) { return total + token.logprob; }, 0);
+                var confidence = Math.exp(sum / logprobs.length);
+                if (DEBUG) {
+                    console.info('[botzo widget] heard: ' + text + ' (' + confidence.toFixed(2) + ', ' + duration + ' ms)');
+                }
+                if (confidence < MIN_CONFIDENCE && duration < SHORT_SOUND_MS) {
+                    return false;
+                }
+            }
+            if (call.overlap && words.length > 2) {
+                var said = spokenWords(call.spoken);
+                var same = words.filter(function (word) { return said.indexOf(word) !== -1; }).length;
+                return same / words.length < 0.6;
+            }
+            return true;
+        },
+
+        tool: function (item, spoke) {
             var args = {};
             try {
                 args = JSON.parse(item.arguments || '{}');
@@ -2256,7 +2377,7 @@
             var reply = function (output, speakAgain) {
                 voice.send({ type: 'conversation.item.create', item: { type: 'function_call_output', call_id: item.call_id, output: JSON.stringify(output) } });
                 if (speakAgain) {
-                    voice.send({ type: 'response.create' });
+                    voice.speak();
                 }
             };
 
@@ -2265,9 +2386,13 @@
                 var page = (state.settings.pages || []).filter(function (p) {
                     return p.key === args.page;
                 })[0];
-                reply({ ok: !!page }, false);
+                // The page opens when Mochi finishes its line, so a silent call to the tool needs one.
+                reply({ ok: !!page }, !page || !spoke);
                 if (page) {
                     call.pendingNav = { type: 'navigate', url: page.url, label: page.label };
+                    if (spoke && !call.playing) {
+                        call.timers.push(setTimeout(voice.openPending, 1500));
+                    }
                 }
                 return;
             }
@@ -2277,6 +2402,14 @@
             }).catch(function () {
                 reply({ result: 'Tool unavailable.' }, true);
             });
+        },
+
+        openPending: function () {
+            if (call && call.pendingNav && !call.playing && !call.responding) {
+                var action = call.pendingNav;
+                call.pendingNav = null;
+                voice.navigate(action);
+            }
         },
 
         // Same-page sections scroll during the call; another page ends the call first and offers
@@ -2403,6 +2536,7 @@
             ending.ended = true;
             clearTimeout(ending.idleTimer);
             clearTimeout(ending.dropTimer);
+            clearTimeout(ending.bargeTimer);
             ending.timers.forEach(function (timer) { clearTimeout(timer); });
             if (ending.botLine && !ending.botLine.done) {
                 voice.saveLine('assistant', ending.botLine.text);

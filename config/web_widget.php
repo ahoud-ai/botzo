@@ -68,18 +68,18 @@ return [
     // Voice calls run on the OpenAI Realtime API (WebRTC from the visitor's browser). The server
     // only hands out short-lived client secrets; the API key never leaves it.
     'voice' => [
-        'model' => env('WEB_WIDGET_VOICE_MODEL', 'gpt-realtime-2.1-mini'),
-        'transcription_model' => env('WEB_WIDGET_VOICE_TRANSCRIPTION_MODEL', 'gpt-4o-mini-transcribe'),
+        'model' => env('WEB_WIDGET_VOICE_MODEL', 'gpt-realtime-2.1'),
+        'transcription_model' => env('WEB_WIDGET_VOICE_TRANSCRIPTION_MODEL', 'gpt-4o-transcribe'),
         'calls_url' => 'https://api.openai.com/v1/realtime/calls',
         'client_secrets_url' => 'https://api.openai.com/v1/realtime/client_secrets',
         'secret_ttl_seconds' => 60,
         'silence_ms' => 700,
+        // Higher than OpenAI's 0.5, so background noise counts as speech less often.
+        'vad_threshold' => 0.6,
         'speed' => 1.05,
         // Spoken audio counts toward the output tokens; a low cap cuts replies off before their end.
         'max_output_tokens' => 4096,
         'transcript_lines_per_call' => 200,
-        // Words that help the transcription hear product names right.
-        'transcription_hint' => 'بوتزو، واتساب، باقة، ربط الرقم، عرض توضيحي، أتمتة، موتشي',
     ],
 
 ];

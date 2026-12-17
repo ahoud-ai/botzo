@@ -21,6 +21,8 @@ use Throwable;
  */
 class AiKnowledgeRetriever
 {
+    public const EXCERPTS_HEADING = 'Knowledge base excerpts:';
+
     public function __construct(private readonly AiEmbeddingService $embeddings)
     {
     }
@@ -221,7 +223,7 @@ class AiKnowledgeRetriever
         return $selected;
     }
 
-    private function format(Collection $faqs, array $chunks, string $chunksHeading = 'Knowledge base excerpts:'): ?string
+    private function format(Collection $faqs, array $chunks, string $chunksHeading = self::EXCERPTS_HEADING): ?string
     {
         $sections = [];
 

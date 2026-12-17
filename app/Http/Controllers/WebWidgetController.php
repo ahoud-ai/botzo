@@ -311,10 +311,11 @@ class WebWidgetController extends Controller
             'page_url' => ['nullable', 'string', 'max:2000'],
             'page_title' => ['nullable', 'string', 'max:300'],
             'locale' => ['nullable', 'string', 'max:10'],
+            'gated' => ['nullable', 'boolean'],
         ]);
 
         app(WebWidgetAssistantContext::class)->rememberPage($this->widgets->contactFor($session), $data['page_url'] ?? $session->page_url, $data['page_title'] ?? null);
-        $started = $voice->start($widget, $session, ($data['locale'] ?? 'ar') === 'en' ? 'en' : 'ar');
+        $started = $voice->start($widget, $session, ($data['locale'] ?? 'ar') === 'en' ? 'en' : 'ar', (bool) ($data['gated'] ?? false));
 
         if (isset($started['error'])) {
             return response()->json(['error' => $started['error']], $started['error'] === WebWidgetVoiceService::UNAVAILABLE_PROVIDER ? 502 : 409);

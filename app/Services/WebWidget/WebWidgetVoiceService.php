@@ -80,7 +80,7 @@ class WebWidgetVoiceService
      *
      * @return array{call: WebWidgetVoiceCall, client_secret: string, expires_at: ?int}|array{error: string}
      */
-    public function start(WebWidget $widget, WebWidgetSession $session, string $locale): array
+    public function start(WebWidget $widget, WebWidgetSession $session, string $locale, bool $gated = false): array
     {
         $availability = $this->availability($widget);
         if (! $availability['available']) {
@@ -106,19 +106,23 @@ class WebWidgetVoiceService
                 'type' => 'realtime',
                 'model' => $model,
                 'instructions' => $this->instructions($organization, $metadata, $contact, $apiKey),
+                'include' => ['item.input_audio_transcription.logprobs'],
                 'audio' => [
                     'input' => [
                         'noise_reduction' => ['type' => 'near_field'],
                         'transcription' => array_filter([
                             'model' => (string) config('web_widget.voice.transcription_model'),
                             'language' => $locale === 'en' ? 'en' : 'ar',
-                            'prompt' => $locale === 'en' ? null : (string) config('web_widget.voice.transcription_hint'),
                         ]),
                         'turn_detection' => [
                             'type' => 'server_vad',
                             'silence_duration_ms' => (int) config('web_widget.voice.silence_ms', 700),
-                            'create_response' => true,
-                            'interrupt_response' => true,
+                            'threshold' => (float) config('web_widget.voice.vad_threshold', 0.6),
+                            'prefix_padding_ms' => 300,
+                            // A gated widget decides itself: it answers only real words, so a cough, a fan
+                            // or Mochi's own echo never gets a reply. Older widgets rely on the automatic one.
+                            'create_response' => ! $gated,
+                            'interrupt_response' => ! $gated,
                         ],
                     ],
                     'output' => ['voice' => $voice, 'speed' => (float) config('web_widget.voice.speed', 1.05)],
@@ -206,6 +210,10 @@ class WebWidgetVoiceService
             $apiKey = app(AiKeyResolver::class)->resolveForOrganization($metadata, data_get($metadata, 'ai.key_source', 'auto'), (int) $call->organization_id)['key'] ?? null;
             $found = app(AiKnowledgeRetriever::class)->retrieve((int) $call->organization_id, $metadata, $apiKey, mb_substr((string) ($arguments['query'] ?? ''), 0, 300), false);
 
+            // The call already has the FAQs; first here, they pushed the documents past the length limit.
+            $excerpts = strpos((string) $found, AiKnowledgeRetriever::EXCERPTS_HEADING);
+            $found = $excerpts === false ? $found : substr((string) $found, $excerpts);
+
             return ['result' => $found ? mb_substr($found, 0, 6000) : 'No matching information. Offer to connect the visitor with the team.'];
         }
 
@@ -242,10 +250,22 @@ class WebWidgetVoiceService
         // Voice keeps the ranked excerpts: every input token of a realtime call costs far more.
         $faqs = app(AiKnowledgeRetriever::class)->retrieve((int) $organization?->id, $metadata, $apiKey, '', false);
         $parts = [
-            app(AiPersonaPromptBuilder::class)->replySystemPrompt($metadata, $organization?->name, $faqs),
+            app(AiPersonaPromptBuilder::class)->voiceSystemPrompt($metadata, $organization?->name, $faqs),
             (string) $this->context->instructions($contact),
-            'This is a live voice call. When the call opens, you speak first with a short warm greeting and ask how you can help. Speak naturally and briefly: one or two short sentences, one question at a time. Never read out links, lists, prices tables or emojis; say numbers simply. If you need details you do not have, call search_knowledge before answering. If the visitor wants a person, call request_human. To open a page of the website, say one short line and call navigate_to with its key instead of writing a marker.',
+            'This is a live voice call, not a text chat: the voice rules above win over any line about text messages, markers or cards. To open a page of the website, say one short line and call navigate_to with its key.',
         ];
+
+        $widget = $organization ? WebWidget::where('organization_id', $organization->id)->first() : null;
+        if ($widget && $this->context->isBotzoSite($widget)) {
+            // Prices are asked in most calls, and a search does not always bring them back.
+            $parts[] = "Botzo's current plans and prices (say the monthly prices when asked about prices):\n".app(SiteKnowledgeSync::class)->pricingDocument();
+            $parts[] = 'The demo booking form and the pricing card do not show during a call. When the customer wants a demo, do not open a page and do not mention a form on the screen: ask which they prefer and wait for the answer: you pass the request to the team now (call request_human only after they agree), or they write «أبي عرض توضيحي» in this chat after the call and a booking form appears. After request_human never mention the form: it no longer appears once the team takes over.';
+        }
+
+        $name = trim((string) ($widget?->settingsWithDefaults()['assistant_name'] ?? ''));
+        if ($name !== '') {
+            $parts[] = "Your name in this call is «{$name}». If another name is given to you above, it is not yours: never introduce yourself with it.";
+        }
 
         // The conversation so far (text and earlier calls), so a new call picks up where it was.
         $history = \App\Models\Chat::where('contact_id', $contact->id)->whereNull('deleted_at')->orderByDesc('id')->take(12)->get(['type', 'metadata'])

@@ -69,12 +69,35 @@ class WebWidgetVoiceTest extends TestCase
             $tools = array_column($request['session']['tools'], 'name');
 
             return $request->hasHeader('Authorization', 'Bearer sk-test')
-                && $request['session']['model'] === 'gpt-realtime-2.1-mini'
+                && $request['session']['model'] === 'gpt-realtime-2.1'
                 && $request['session']['audio']['output']['voice'] === 'alloy'
                 && $request['session']['audio']['input']['transcription']['language'] === 'ar'
                 && $tools === ['search_knowledge', 'request_human', 'navigate_to']
-                && str_contains($request['session']['instructions'], 'live voice call');
+                && str_contains($request['session']['instructions'], 'live voice call')
+                // Text-chat rules made the voice mix up who helps whom and read the marker aloud.
+                && str_contains($request['session']['instructions'], 'You are the one who helps')
+                && str_contains($request['session']['instructions'], 'Talk only about')
+                && str_contains($request['session']['instructions'], 'Your name in this call is')
+                && ! str_contains($request['session']['instructions'], '[[HANDOFF]]')
+                && ! str_contains($request['session']['instructions'], 'WhatsApp customer service assistant');
         });
+    }
+
+    public function test_only_a_gated_widget_decides_itself_when_to_answer(): void
+    {
+        $widget = $this->widget(voiceEnabled: true, planMinutes: 30);
+        $token = $this->openSession($widget);
+        $this->postJson($this->url($widget, 'voice/start'), [], $this->headers($token))->assertOk();
+        $this->postJson($this->url($widget, 'voice/start'), ['gated' => true], $this->headers($token))->assertOk();
+
+        $inputs = Http::recorded(fn ($request) => str_contains($request->url(), 'realtime/client_secrets'))
+            ->map(fn ($pair) => $pair[0]['session']['audio']['input'])->values();
+        // Older widgets cannot ask for the reply themselves, so they keep the automatic one.
+        $this->assertTrue($inputs[0]['turn_detection']['create_response']);
+        $this->assertFalse($inputs[1]['turn_detection']['create_response']);
+        $this->assertFalse($inputs[1]['turn_detection']['interrupt_response']);
+        // A word list here came back as the visitor's words whenever the microphone caught only noise.
+        $this->assertArrayNotHasKey('prompt', $inputs[1]['transcription']);
     }
 
     public function test_calls_stop_when_the_plan_minutes_or_the_platform_cap_run_out(): void
