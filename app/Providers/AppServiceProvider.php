@@ -30,6 +30,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
+        // Some servers write floats in JSON with 50+ decimals (1.05 as 1.0500000000000000444…), which
+        // OpenAI refuses, so voice calls never start. -1 writes the shortest exact form everywhere.
+        ini_set('serialize_precision', '-1');
+
         $this->app->singleton(QueueProfileContract::class, QueueProfileService::class);
         $this->app->singleton(FeatureGateContract::class, AddonStateService::class);
         $this->app->singleton(WebhookVerificationContract::class, WhatsappWebhookVerificationService::class);
