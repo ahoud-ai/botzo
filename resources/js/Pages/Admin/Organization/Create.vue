@@ -84,8 +84,8 @@
                             <FormInput v-model="form.last_name" :name="$t('Last name')" :error="form.errors.last_name" type="text" />
                             <FormInput v-model="form.email" :name="$t('Email')" :error="form.errors.email" type="email" />
                             <FormPhoneInput v-model="form.phone" :allowed-countries="allowedPhoneCountries" :name="$t('Phone')" :error="form.errors.phone" type="text" />
-                            <FormInput v-model="form.password" :name="$t('Password')" :error="form.errors.password" type="password" />
-                            <FormInput v-model="form.password_confirmation" :name="$t('Confirm password')" :error="form.errors.password_confirmation" type="password" />
+                            <FormInput v-model="form.password" :name="$t('Password')" :error="form.errors.password" type="password" revealable />
+                            <FormInput v-model="form.password_confirmation" :name="$t('Confirm password')" :error="form.errors.password_confirmation" type="password" revealable />
 
                             <label class="org-checkbox-row md:col-span-2">
                                 <input v-model="form.send_registration_email" type="checkbox" class="ui-checkbox-input">
