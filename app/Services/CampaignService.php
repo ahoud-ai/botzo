@@ -146,6 +146,7 @@ class CampaignService
                 $campaign['created_by'] = auth()->user()->id;
                 $campaign['status'] = $isReadyToSend ? 'ongoing' : 'scheduled'; // Set to ongoing if ready to send
                 $campaign['scheduled_at'] = $scheduledAt;
+                $campaign['created_at'] = now();
                 $campaign->save();
                 
                 // CRITICAL: Create campaign logs immediately

@@ -62,7 +62,7 @@ return [
     // Voice call limits shared by every organization; admin-editable.
     'voice_limits' => [
         'call_max_minutes' => 5,
-        'daily_minutes_cap' => 300,
+        'daily_minutes_cap' => 1000,
     ],
 
     // Voice calls run on the OpenAI Realtime API (WebRTC from the visitor's browser). The server

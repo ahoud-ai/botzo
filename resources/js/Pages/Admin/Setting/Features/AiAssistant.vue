@@ -41,6 +41,14 @@
                         </div>
                         <FormToggleSwitch v-model="form.settings.ai_allow_org_override"/>
                     </div>
+
+                    <div class="ai-toggle-row sm:col-span-2">
+                        <div class="min-w-0 flex-1">
+                            <p class="ai-toggle-title">{{ $t('Enforce plan reply limits') }}</p>
+                            <p class="ai-hint mt-1">{{ $t('The assistant stops answering when the monthly replies of the plan are used up. Replies on an organization key are not counted.') }}</p>
+                        </div>
+                        <FormToggleSwitch v-model="form.settings.enable_ai_billing"/>
+                    </div>
                 </div>
             </UiSectionCard>
 
@@ -93,6 +101,7 @@
             ai_global_api_key: '',
             ai_key_policy: getValueByKey('ai_key_policy', 'hybrid') || 'hybrid',
             ai_allow_org_override: ['1', 1, true, 'true', 'on'].includes(getValueByKey('ai_allow_org_override', '1')),
+            enable_ai_billing: ['1', 1, true, 'true', 'on'].includes(getValueByKey('enable_ai_billing', '0')),
         },
         is_active: Number(props.addon.is_active) === 1,
     });

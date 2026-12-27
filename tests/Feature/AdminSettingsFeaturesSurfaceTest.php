@@ -56,6 +56,25 @@ class AdminSettingsFeaturesSurfaceTest extends TestCase
             );
     }
 
+    public function test_admins_switch_the_plan_reply_limits_on_and_off(): void
+    {
+        $admin = $this->createAdminUser();
+        $addon = $this->createFeatureAddon('AI Assistant', 'ai');
+        $save = fn (array $settings) => $this->actingAs($admin, 'admin')
+            ->post('/admin/settings/features/ai-assistant', ['uuid' => $addon->uuid, 'is_active' => 1, 'settings' => $settings + ['ai_key_policy' => 'hybrid']])
+            ->assertRedirect();
+
+        $save(['enable_ai_billing' => true]);
+        $this->assertDatabaseHas('settings', ['key' => 'enable_ai_billing', 'value' => '1']);
+
+        // A form without the switch leaves it alone.
+        $save([]);
+        $this->assertDatabaseHas('settings', ['key' => 'enable_ai_billing', 'value' => '1']);
+
+        $save(['enable_ai_billing' => false]);
+        $this->assertDatabaseHas('settings', ['key' => 'enable_ai_billing', 'value' => '0']);
+    }
+
     public function test_feature_settings_routes_toggle_ai_assistant_and_flow_builder(): void
     {
         $admin = $this->createAdminUser();

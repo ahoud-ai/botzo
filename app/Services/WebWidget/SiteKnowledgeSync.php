@@ -118,7 +118,7 @@ class SiteKnowledgeSync
             $lines = array_merge($lines, [
                 '- المحادثات (الرسائل) شهرياً: '.$this->limit($meta['message_limit'] ?? null),
                 '- جهات الاتصال: '.$this->limit($meta['contacts_limit'] ?? null),
-                '- الحملات: '.$this->limit($meta['campaign_limit'] ?? null),
+                '- الحملات شهرياً: '.$this->limit($meta['campaign_limit'] ?? null),
                 '- المستخدمين (الموظفين): '.$this->limit($meta['team_limit'] ?? null),
                 '- الفروع: '.$this->limit($meta['branches_limit'] ?? null),
                 '- الردود الجاهزة: '.$this->limit($meta['canned_replies_limit'] ?? null),

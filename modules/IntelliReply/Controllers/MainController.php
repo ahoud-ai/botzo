@@ -9,6 +9,7 @@ use App\Models\ConversationHumanRequest;
 use App\Models\Organization;
 use App\Services\IntelliReply\AiEmbeddingService;
 use App\Services\IntelliReply\AiKeyResolver;
+use App\Services\IntelliReply\AiModelPolicy;
 use App\Services\IntelliReply\AiPersonaPromptBuilder;
 use App\Services\IntelliReply\HumanRequestService;
 use App\Services\Ai\AiProviderManager;
@@ -17,6 +18,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Modules\IntelliReply\Models\Document;
 use Modules\IntelliReply\Models\Faq;
@@ -68,7 +70,8 @@ class MainController extends BaseController
         $ai['organization_key_locked'] = !$canSetOrgKey;
 
         unset($ai['api_key'], $ai['api_key_encrypted']);
-        $ai['model'] = $ai['model'] ?? self::DEFAULT_MODEL;
+        $ai['has_org_key'] = (bool) ($resolvedKey['has_org_key'] ?? false);
+        $ai['model'] = app(AiModelPolicy::class)->modelFor($ai['model'] ?? self::DEFAULT_MODEL, $resolvedKey['source'] ?? null);
         $ai['max_tokens'] = $ai['max_tokens'] ?? self::DEFAULT_MAX_TOKENS;
         $ai['temperature'] = $ai['temperature'] ?? self::DEFAULT_TEMPERATURE;
         $ai['embedding_model'] = $ai['embedding_model'] ?? $this->defaultEmbeddingModel();
@@ -79,6 +82,7 @@ class MainController extends BaseController
         $data['rows'] = DocumentResource::collection((new Document())->listAll($organizationId, $searchTerm));
         $data['settings'] = $organization;
         $data['models'] = config('models');
+        $data['platformKeyModels'] = app(AiModelPolicy::class)->platformKeyModels();
         $data['embeddingModels'] = collect($this->availableEmbeddingModels())
             ->map(fn (string $value) => ['value' => $value, 'label' => $value])
             ->values()
@@ -344,6 +348,12 @@ class MainController extends BaseController
             return back()->with('status', [
                 'type' => 'error',
                 'message' => __('AI API key is missing for the selected key policy.'),
+            ]);
+        }
+
+        if (! app(AiModelPolicy::class)->allows($metadata['ai']['model'], $resolvedRuntime['source'] ?? null)) {
+            throw ValidationException::withMessages([
+                'model' => __('This model is available only with your own OpenAI key. Choose another model.'),
             ]);
         }
 

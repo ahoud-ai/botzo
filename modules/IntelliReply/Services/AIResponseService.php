@@ -16,6 +16,7 @@ use App\Services\IntelliReply\AiHumanHandoffService;
 use App\Services\IntelliReply\HumanRequestService;
 use App\Services\IntelliReply\AiKeyResolver;
 use App\Services\IntelliReply\AiKnowledgeRetriever;
+use App\Services\IntelliReply\AiModelPolicy;
 use App\Services\IntelliReply\AiPersonaPromptBuilder;
 use App\Services\IntelliReply\AiReplyFallbackService;
 use App\Services\IntelliReply\AiReplySafetyGuard;
@@ -427,7 +428,7 @@ class AIResponseService
             return null;
         }
 
-        $model = (string) data_get($organizationConfig, 'ai.model', 'gpt-4o-mini');
+        $model = app(AiModelPolicy::class)->modelFor((string) data_get($organizationConfig, 'ai.model', 'gpt-4o-mini'), $apiKeyBundle['source'] ?? null);
         $timeout = max(5, (int) config('intellireply.request_timeout_seconds', 20));
 
         try {
@@ -602,7 +603,7 @@ class AIResponseService
             $result = app(AiProviderManager::class)
                 ->chat(data_get($organizationConfig, 'ai.provider'), $apiKey)
                 ->chat(new AiChatRequest(
-                    model: (string) data_get($organizationConfig, 'ai.model', 'gpt-4o-mini'),
+                    model: app(AiModelPolicy::class)->modelFor((string) data_get($organizationConfig, 'ai.model', 'gpt-4o-mini'), $apiKeyBundle['source'] ?? null),
                     messages: $messages,
                     maxTokens: app(AiReplySafetyGuard::class)->maxOutputTokens((int) data_get($organizationConfig, 'ai.max_tokens', 512)),
                     temperature: (float) data_get($organizationConfig, 'ai.temperature', 0.7),

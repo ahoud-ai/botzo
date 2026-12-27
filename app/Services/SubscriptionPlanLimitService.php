@@ -9,6 +9,8 @@ use Illuminate\Support\Carbon;
 
 class SubscriptionPlanLimitService
 {
+    private const USAGE_WINDOW_LEFTOVER_DAYS = 7;
+
     public function __construct(
         private readonly OrganizationHierarchyService $organizationHierarchyService,
     ) {
@@ -157,6 +159,43 @@ class SubscriptionPlanLimitService
         }
 
         return $this->normalizeBoolean($addons[$addonName] ?? $default, $default);
+    }
+
+    /**
+     * The month that monthly limits are counted in: it starts on the subscription's own day,
+     * so a yearly plan gets its messages and replies again every month. A few leftover days at the
+     * end belong to the last month instead of opening a new allowance.
+     *
+     * @return array{start:Carbon,end:Carbon}|null null when the subscription has no dates
+     */
+    public function usageWindow(Subscription $subscription, ?Carbon $now = null): ?array
+    {
+        $startDate = $subscription->getRawOriginal('start_date') ?? $subscription->start_date;
+        $validUntil = $subscription->getRawOriginal('valid_until') ?? $subscription->valid_until;
+        if (!$startDate || !$validUntil) {
+            return null;
+        }
+
+        $anchor = Carbon::parse($startDate);
+        $end = Carbon::parse($validUntil);
+        $now ??= now();
+        $lastStart = $end->copy()->subDays(self::USAGE_WINDOW_LEFTOVER_DAYS);
+
+        $start = $anchor->copy();
+        // Counted from the first day each time, so the 31st does not drift after a short month.
+        for ($month = 1; ; $month++) {
+            $next = $anchor->copy()->addMonthsNoOverflow($month);
+            if ($next->gte($lastStart)) {
+                break;
+            }
+            if ($next->gt($now)) {
+                $end = $next->subSecond();
+                break;
+            }
+            $start = $next;
+        }
+
+        return ['start' => $start, 'end' => $end];
     }
 
     /**

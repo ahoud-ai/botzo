@@ -5767,5 +5767,11 @@
     "Subscription managed by Salla": "اشتراكك من سلة",
     "You subscribed through the Salla app store. To change or renew your plan, open Botzo in the Salla app store.": "اشتركت عن طريق متجر تطبيقات سلة. لتغيير الباقة أو تجديدها، افتح تطبيق بوتزو من متجر تطبيقات سلة.",
     "Plan changes and renewals are available from the Salla app store only.": "تغيير الباقة وتجديدها متاحان من متجر تطبيقات سلة فقط.",
-    "Your subscription is managed from Salla.": "تتم إدارة اشتراكك من سلة."
+    "Your subscription is managed from Salla.": "تتم إدارة اشتراكك من سلة.",
+    "Campaigns created in the current subscription month across all linked workspaces.": "الحملات التي أُنشئت خلال شهر الاشتراك الحالي عبر جميع مساحات العمل المرتبطة.",
+    "Active contacts across the company family. Website visitors are not counted.": "جهات الاتصال النشطة على مستوى الشركة وكل فروعها. زوار الموقع لا يُحتسبون.",
+    "Outbound messages in the current subscription month across the company family.": "الرسائل الصادرة خلال شهر الاشتراك الحالي على مستوى الشركة وكل فروعها.",
+    "This model is available only with your own OpenAI key. Choose another model.": "هذا النموذج متاح فقط مع مفتاح OpenAI الخاص بك. اختر نموذجًا آخر.",
+    "Enforce plan reply limits": "تطبيق حدود ردود الباقات",
+    "The assistant stops answering when the monthly replies of the plan are used up. Replies on an organization key are not counted.": "يتوقف المساعد عن الرد عند استهلاك ردود الباقة الشهرية. الردود على مفتاح المؤسسة الخاص لا تُحتسب."
 }

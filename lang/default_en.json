@@ -5304,5 +5304,11 @@
     "Subscription managed by Salla": "Subscription managed by Salla",
     "You subscribed through the Salla app store. To change or renew your plan, open Botzo in the Salla app store.": "You subscribed through the Salla app store. To change or renew your plan, open Botzo in the Salla app store.",
     "Plan changes and renewals are available from the Salla app store only.": "Plan changes and renewals are available from the Salla app store only.",
-    "Your subscription is managed from Salla.": "Your subscription is managed from Salla."
+    "Your subscription is managed from Salla.": "Your subscription is managed from Salla.",
+    "Campaigns created in the current subscription month across all linked workspaces.": "Campaigns created in the current subscription month across all linked workspaces.",
+    "Active contacts across the company family. Website visitors are not counted.": "Active contacts across the company family. Website visitors are not counted.",
+    "Outbound messages in the current subscription month across the company family.": "Outbound messages in the current subscription month across the company family.",
+    "This model is available only with your own OpenAI key. Choose another model.": "This model is available only with your own OpenAI key. Choose another model.",
+    "Enforce plan reply limits": "Enforce plan reply limits",
+    "The assistant stops answering when the monthly replies of the plan are used up. Replies on an organization key are not counted.": "The assistant stops answering when the monthly replies of the plan are used up. Replies on an organization key are not counted."
 }

@@ -104,6 +104,7 @@ class AddonController extends BaseController
                 'ai_global_api_key',
                 'ai_key_policy',
                 'ai_allow_org_override',
+                'enable_ai_billing',
             ],
             'Flow builder' => [],
         ];
@@ -157,6 +158,10 @@ class AddonController extends BaseController
             ?? DB::table('settings')->where('key', 'ai_allow_org_override')->value('value')
             ?? 1;
         $settings['ai_allow_org_override'] = in_array((string) $allowOverrideRaw, ['1', 'true', 'on'], true) ? 1 : 0;
+
+        if (array_key_exists('enable_ai_billing', $settings)) {
+            $settings['enable_ai_billing'] = in_array((string) $settings['enable_ai_billing'], ['1', 'true', 'on'], true) ? 1 : 0;
+        }
 
         $globalKeyInput = trim((string) ($settings['ai_global_api_key'] ?? ''));
         unset($settings['ai_global_api_key']);

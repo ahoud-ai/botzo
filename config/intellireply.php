@@ -25,6 +25,16 @@ return [
     ],
 
     // Bot disclosure, sent once at the start of each conversation before the first AI reply.
+    // Models organizations may use on Botzo's own key: Botzo pays for these replies, and a large model
+    // can cost more than the plan. With its own key, an organization picks any model.
+    'platform_key' => [
+        'models' => array_values(array_filter(array_map(
+            'trim',
+            explode(',', (string) env('INTELLIREPLY_PLATFORM_KEY_MODELS', 'gpt-4o-mini,gpt-4.1-mini,gpt-4.1-nano,gpt-5.4-nano'))
+        ))),
+        'fallback_model' => env('INTELLIREPLY_PLATFORM_KEY_FALLBACK_MODEL', 'gpt-4.1-mini'),
+    ],
+
     // Each organization can override the text from the AI settings page. {business} = organization name.
     'disclosure' => [
         'default_text' => env('INTELLIREPLY_DISCLOSURE_TEXT', 'مرحباً 👋 أنا المساعد الآلي لـ {business}. لو حابب تتكلم مع حد من فريقنا اكتب «موظف» في أي وقت.'),

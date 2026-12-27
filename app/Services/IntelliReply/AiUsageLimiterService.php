@@ -7,7 +7,6 @@ use App\Models\Setting;
 use App\Models\Subscription;
 use App\Services\OrganizationHierarchyService;
 use App\Services\SubscriptionPlanLimitService;
-use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 
 class AiUsageLimiterService
@@ -183,11 +182,15 @@ class AiUsageLimiterService
 
     private function resolveCounter(int $organizationId, Subscription $subscription, bool $lockForUpdate = false): OrganizationAiUsageCounter
     {
+        $window = $this->planLimitService->usageWindow($subscription) ?? $this->planLimitService->currentMonthWindow();
+        $periodStart = $window['start']->toDateTimeString();
+        $periodEnd = $window['end']->toDateTimeString();
+
         $query = OrganizationAiUsageCounter::query()
             ->where('organization_id', $organizationId)
             ->where('subscription_id', $subscription->id)
-            ->where('period_start', $this->periodStart($subscription))
-            ->where('period_end', $this->periodEnd($subscription));
+            ->where('period_start', $periodStart)
+            ->where('period_end', $periodEnd);
 
         if ($lockForUpdate) {
             $query->lockForUpdate();
@@ -201,8 +204,8 @@ class AiUsageLimiterService
         return OrganizationAiUsageCounter::create([
             'organization_id' => $organizationId,
             'subscription_id' => $subscription->id,
-            'period_start' => $this->periodStart($subscription),
-            'period_end' => $this->periodEnd($subscription),
+            'period_start' => $periodStart,
+            'period_end' => $periodEnd,
             'text_count' => 0,
             'audio_count' => 0,
         ]);
@@ -317,15 +320,5 @@ class AiUsageLimiterService
 
         $limit = (int) $value;
         return $limit < -1 ? -1 : $limit;
-    }
-
-    private function periodStart(Subscription $subscription): string
-    {
-        return Carbon::parse($subscription->start_date)->toDateTimeString();
-    }
-
-    private function periodEnd(Subscription $subscription): string
-    {
-        return Carbon::parse($subscription->valid_until)->toDateTimeString();
     }
 }

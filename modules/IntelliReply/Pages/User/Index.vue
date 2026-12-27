@@ -59,7 +59,7 @@
                         {{ $t('Organization API key is blocked by admin policy or your current plan.') }}
                     </div>
 
-                    <FormSelect v-model="form2.model" :error="form2.errors.model" :name="$t('Model')" :type="'text'" :options="models" :class="'sm:col-span-3'"/>
+                    <FormSelect v-model="form2.model" :error="form2.errors.model" :name="$t('Model')" :type="'text'" :options="modelOptions" :class="'sm:col-span-3'"/>
                     <FormSelect
                         v-model="form2.embedding_model"
                         :error="form2.errors.embedding_model"
@@ -358,7 +358,7 @@
     import FormToggleSwitch from '@/Components/FormToggleSwitch.vue';
     import Pagination from '@/Components/Pagination.vue';
 
-    const props = defineProps(['rows', 'filters', 'settings', 'aimodule', 'fbmodule', 'models', 'embeddingModels', 'voices', 'aiUsageSummary', 'maxOutputTokens', 'defaultDisclosureText', 'persona', 'personaLimits', 'faqs', 'faqLimits']);
+    const props = defineProps(['rows', 'filters', 'settings', 'aimodule', 'fbmodule', 'models', 'platformKeyModels', 'embeddingModels', 'voices', 'aiUsageSummary', 'maxOutputTokens', 'defaultDisclosureText', 'persona', 'personaLimits', 'faqs', 'faqLimits']);
     const config = ref(props.settings.metadata);
     const settings = ref(config.value ? JSON.parse(config.value) : null);
     const aiConfigured = computed(() => Boolean(settings.value?.ai?.has_api_key || settings.value?.ai?.api_key));
@@ -536,6 +536,23 @@
             }
         })
     }
+
+    // Large models are offered only when replies run on the organization's own key.
+    const usesPlatformKey = computed(() => {
+        if (keyPolicy.value === 'global_only' || form2.key_source === 'global') return true;
+        if (keyPolicy.value === 'organization_only') return false;
+
+        return !(canSetOrgKey.value && (settings.value?.ai?.has_org_key || form2.api_key));
+    });
+    const modelOptions = computed(() => usesPlatformKey.value
+        ? props.models.filter((model) => (props.platformKeyModels ?? []).includes(model.value))
+        : props.models);
+
+    watch(modelOptions, (options) => {
+        if (options.length && !options.some((option) => option.value === form2.model)) {
+            form2.model = options[0].value;
+        }
+    });
 
     watch([canSetOrgKey, hasGlobalKey, keyPolicy], ([allowed, globalKeyAvailable, policy]) => {
         if (allowed || form2.key_source !== 'organization') {

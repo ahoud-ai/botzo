@@ -5,7 +5,6 @@ namespace App\Services;
 use App\Models\AutoReply;
 use App\Models\AutomationFlow;
 use App\Models\AutomationFlowRun;
-use App\Models\Campaign;
 use App\Services\IntelliReply\AiUsageLimiterService;
 
 class OrganizationUsageSummaryService
@@ -30,6 +29,7 @@ class OrganizationUsageSummaryService
         $aiSnapshot = $this->aiUsageLimiterService->getSnapshot($organizationId);
         $teamSnapshot = $this->subscriptionFeatureUsageService->snapshot($organizationId, 'team_limit');
         $contactsSnapshot = $this->subscriptionFeatureUsageService->snapshot($organizationId, 'contacts_limit');
+        $campaignsSnapshot = $this->subscriptionFeatureUsageService->snapshot($organizationId, 'campaign_limit');
         $messagesSnapshot = $this->subscriptionFeatureUsageService->snapshot($organizationId, 'message_limit');
         $aiAssistantEnabled = $this->addonStateService->isModuleEnabledForOrganization('AI Assistant', $organizationId);
         $flowBuilderEnabled = $this->addonStateService->isModuleEnabledForOrganization('Flow builder', $organizationId);
@@ -55,21 +55,21 @@ class OrganizationUsageSummaryService
                 __('Contacts'),
                 (int) ($contactsSnapshot['used'] ?? 0),
                 (int) ($contactsSnapshot['limit'] ?? -1),
-                __('Active contacts across the company family.')
+                __('Active contacts across the company family. Website visitors are not counted.')
             ),
             $this->makeMetric(
                 'campaigns',
                 __('Campaigns'),
-                Campaign::query()->whereIn('organization_id', $usageOrganizationIds)->count(),
-                $this->planLimitService->limitForOrganization($organizationId, 'campaign_limit', -1),
-                __('Campaigns created across all linked workspaces.')
+                (int) ($campaignsSnapshot['used'] ?? 0),
+                (int) ($campaignsSnapshot['limit'] ?? -1),
+                __('Campaigns created in the current subscription month across all linked workspaces.')
             ),
             $this->makeMetric(
                 'messages',
                 __('Messages'),
                 (int) ($messagesSnapshot['used'] ?? 0),
                 (int) ($messagesSnapshot['limit'] ?? -1),
-                __('Current subscription-cycle outbound messages across the company family.')
+                __('Outbound messages in the current subscription month across the company family.')
             ),
             $this->makeMetric(
                 'canned_replies',
